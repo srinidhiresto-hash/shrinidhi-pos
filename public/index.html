@@ -1,0 +1,4459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<link rel="manifest" href="/manifest.json"/>
+<meta name="theme-color" content="#1A73E8"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+<meta name="apple-mobile-web-app-title" content="ShriNidhi"/>
+<link rel="apple-touch-icon" href="/icon-192.png"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shri Nidhi - North Indian Restaurant </title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  /* Brand — bright sky blue accent on navy */
+  --saffron: #1A73E8;
+  --saffron-light: #4D9FFF;
+  --saffron-glow: rgba(26,115,232,0.14);
+  --curry: #1558C0;
+  --gold: #4D9FFF;
+
+  /* Backgrounds — navy blue hierarchy */
+  --bg-deep: #EDF3FF;
+  --bg-card: #FFFFFF;
+  --bg-elevated: #E0EAFF;
+  --bg-hover: #D0DEFF;
+
+  /* Borders */
+  --border: rgba(10,40,120,0.10);
+  --border-accent: rgba(26,115,232,0.35);
+
+  /* Text */
+  --text-primary: #0A1E4A;
+  --text-secondary: #3A5080;
+  --text-muted: #8AAAD0;
+
+  /* Semantic colours */
+  --green: #00B87A;
+  --green-bg: rgba(0,184,122,0.12);
+  --red: #FF3355;
+  --red-bg: rgba(255,51,85,0.10);
+  --blue: #0055CC;
+  --blue-bg: rgba(0,85,204,0.10);
+  --purple: #7B2FE0;
+  --purple-bg: rgba(123,47,224,0.10);
+  --yellow: #FF9900;
+  --yellow-bg: rgba(255,153,0,0.12);
+
+  /* Shape & elevation */
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 4px 24px rgba(10,40,120,0.12);
+
+  /* Typography */
+  --font: 'Inter', sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:var(--font);background:var(--bg-deep);color:var(--text-primary);min-height:100vh;overflow-x:hidden;}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--saffron)}
+
+/* ── Auth Screen ── */
+#auth-screen{
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:100vh;
+  background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(26,115,232,0.08) 0%, var(--bg-deep) 70%);
+}
+.auth-card{
+  width:420px;padding:48px 40px;
+  background:var(--bg-card);border:1px solid var(--border-accent);
+  border-radius:20px;box-shadow:var(--shadow), 0 0 0 1px rgba(26,115,232,0.08), 0 24px 60px rgba(26,115,232,0.12);position:relative;overflow:hidden;
+}
+.auth-logo{display:flex;align-items:center;gap:12px;margin-bottom:32px;}
+.auth-logo-icon{
+  width:48px;height:48px;background:linear-gradient(135deg,var(--saffron),var(--curry));
+  border-radius:14px;display:flex;align-items:center;justify-content:center;
+  font-size:22px;box-shadow:0 4px 20px rgba(26,115,232,0.30);
+}
+.auth-logo-text{font-size:24px;font-weight:800;letter-spacing:-0.5px;}
+.auth-logo-text span{color:var(--saffron-light);}
+.auth-heading{font-size:22px;font-weight:700;margin-bottom:6px;}
+.auth-sub{font-size:14px;color:var(--text-secondary);margin-bottom:28px;}
+.field-label{font-size:12px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:7px;}
+.field-input{
+  width:100%;padding:12px 16px;
+  background:var(--bg-elevated);border:1px solid var(--border);
+  border-radius:var(--radius-sm);color:var(--text-primary);font-family:var(--font);font-size:15px;
+  transition:border-color 0.2s,box-shadow 0.2s;outline:none;margin-bottom:18px;
+}
+.field-input:focus{border-color:var(--saffron);box-shadow:0 0 0 3px var(--saffron-glow);}
+.role-select-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px;}
+.role-option{
+  position:relative;
+  padding:14px 12px;background:var(--bg-elevated);border:1px solid var(--border);
+  border-radius:var(--radius-sm);cursor:pointer;text-align:center;font-size:14px;
+  font-weight:600;transition:all 0.2s;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+}
+.role-option:hover{border-color:var(--saffron-light);}
+.role-option.active{background:var(--saffron-glow);border-color:var(--saffron);color:var(--saffron-light);}
+
+.btn-primary{
+  width:100%;padding:14px;
+  background:linear-gradient(135deg,var(--saffron),var(--curry));
+  border:none;border-radius:var(--radius-sm);color:#fff;font-family:var(--font);
+  font-size:15px;font-weight:700;cursor:pointer;transition:all 0.2s;
+  box-shadow:0 4px 166px rgba(26,115,232,0.25);
+}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(26,115,232,0.45);}
+
+/* ── App Layout ── */
+.sidebar{
+  width:240px;height:100vh;position:fixed;left:0;top:0;
+  background:var(--bg-card);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;z-index:100;
+}
+.sidebar-header{
+  padding:20px;display:flex;align-items:center;gap:12px;
+  border-bottom:1px solid var(--border);padding-bottom:18px;
+}
+.sidebar-logo-icon{
+  width:38px;height:38px;background:linear-gradient(135deg,var(--saffron),var(--curry));
+  border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:18px;box-shadow:0 4px 12px rgba(26,115,232,0.25);
+}
+.sidebar-logo-text{font-size:18px;font-weight:800;letter-spacing:-0.5px;}
+.sidebar-logo-text span{color:var(--saffron-light);}
+.sidebar-nav{flex:1;padding:14px 12px;overflow-y:auto;}
+.nav-section{margin-bottom:16px;}
+.nav-section-label{
+  font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;
+  color:var(--text-muted);padding:6px 10px;margin-bottom:4px;
+}
+.nav-item{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;
+  border-radius:var(--radius-sm);cursor:pointer;font-size:13.5px;font-weight:500;
+  color:var(--text-secondary);transition:all 0.15s;margin-bottom:2px;position:relative;
+}
+.nav-item:hover{background:var(--bg-elevated);color:var(--text-primary);}
+.nav-item.active{background:var(--saffron-glow);color:var(--saffron-light);font-weight:600;}
+.nav-item.active::before{
+  content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);
+  width:3px;height:20px;background:var(--saffron);border-radius:0 3px 3px 0;
+}
+.nav-icon{font-size:17px;width:22px;text-align:center;}
+.sidebar-footer{padding:14px 16px;border-top:1px solid var(--border);}
+.user-card{
+  display:flex;align-items:center;gap:10px;padding:10px;
+  background:var(--bg-elevated);border-radius:var(--radius-sm);
+}
+.user-avatar{
+  width:36px;height:36px;border-radius:10px;
+  background:linear-gradient(135deg,var(--saffron),var(--curry));
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;
+}
+.user-name{font-size:13px;font-weight:600;}
+.user-role{font-size:11px;color:var(--text-secondary);}
+
+/* ── Main Content ── */
+.main{margin-left:240px;min-height:100vh;display:flex;flex-direction:column;}
+.topbar{
+  height:60px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 28px;background:var(--bg-card);border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:50;
+}
+.topbar-right{
+  display:flex;align-items:center;gap:20px;
+}
+.page-title{font-size:18px;font-weight:700;}
+.time-display{font-family:var(--mono);font-size:13px;color:var(--text-secondary);}
+.dashboard-logout-btn {
+  background: var(--red-bg);
+  border: 1px solid rgba(255, 75, 110, 0.2);
+  color: var(--red);
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+.dashboard-logout-btn:hover {
+  background: var(--red);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255, 75, 110, 0.2);
+}
+.content{padding:24px 28px;flex:1;}
+
+/* ── Cards & Grids ── */
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+.card-title{font-size:14px;font-weight:700;}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px;}
+.stat-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;position:relative;}
+.stat-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:14px;}
+.stat-card.orange .stat-icon{background:var(--saffron-glow);color:var(--saffron-light);}
+.stat-card.green .stat-icon{background:var(--green-bg);color:var(--green);}
+.stat-card.blue .stat-icon{background:var(--blue-bg);color:var(--blue);}
+.stat-card.purple .stat-icon{background:var(--purple-bg);color:var(--purple);}
+.stat-label{font-size:12px;color:var(--text-secondary);font-weight:500;margin-bottom:6px;}
+.stat-value{font-size:26px;font-weight:800;line-height:1;}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;}
+.grid-3{display:grid;grid-template-columns:repeat(3, 1fr);gap:14px;margin-top:12px;}
+.grid-7-5{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;}
+
+/* ── Reports UI Elements ── */
+.report-item{
+  background:var(--bg-elevated);padding:14px;border-radius:var(--radius-sm);
+  border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;
+}
+.report-item span{font-size:13px;color:var(--text-secondary);font-weight:500;}
+.report-item b{font-size:16px;font-family:var(--mono);color:var(--text-primary);}
+
+/* ── Tables Grid ── */
+.tables-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;}
+.restaurant-table{
+  background:var(--bg-elevated);border:2px solid var(--border);
+  border-radius:14px;padding:16px;cursor:pointer;transition:all 0.2s;
+  text-align:center;position:relative;
+}
+.restaurant-table:hover{transform:translateY(-2px);box-shadow:var(--shadow);}
+.restaurant-table.available{border-color:rgba(46,204,136,0.3);}
+.restaurant-table.available:hover{border-color:var(--green);background:rgba(46,204,136,0.05);}
+.restaurant-table.occupied{border-color:rgba(26,115,232,0.30);background:rgba(26,115,232,0.08);}
+.restaurant-table.occupied:hover{border-color:var(--saffron-light);}
+.restaurant-table.reserved{border-color:rgba(75,158,255,0.4);background:rgba(75,158,255,0.05);}
+.restaurant-table.cleaning{border-color:rgba(255,209,102,0.4);background:rgba(255,209,102,0.05);}
+.table-number{font-size:22px;font-weight:800;margin-bottom:4px;}
+.table-seats{font-size:11px;color:var(--text-secondary);margin-bottom:4px;}
+.table-waiter{font-size:11px;font-weight:600;color:var(--yellow);margin-bottom:8px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;}
+.table-status-badge{font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;display:inline-block;}
+.available .table-status-badge{background:var(--green-bg);color:var(--green);}
+.occupied .table-status-badge{background:var(--saffron-glow);color:var(--saffron-light);}
+.reserved .table-status-badge{background:var(--blue-bg);color:var(--blue);}
+.cleaning .table-status-badge{background:var(--yellow-bg);color:var(--yellow);}
+.table-amount{font-size:12px;font-weight:700;color:var(--saffron-light);margin-top:6px;}
+
+/* ── Staff & Attendance Elements ── */
+.staff-table {
+  width: 100%; border-collapse: collapse; margin-top: 12px; text-align: left;
+}
+.staff-table th, .staff-table td {
+  padding: 14px 16px; border-bottom: 1px solid var(--border); font-size: 14px;
+}
+.staff-table th {
+  background: var(--bg-elevated); color: var(--text-secondary); font-weight: 600; text-transform: uppercase; font-size: 11px; letter-spacing: 0.5px;
+}
+.status-pill {
+  padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; display: inline-block;
+}
+.status-pill.active { background: var(--green-bg); color: var(--green); }
+.status-pill.break { background: var(--yellow-bg); color: var(--yellow); }
+.status-pill.offline { background: var(--red-bg); color: var(--red); }
+.timestamp-log { font-family: var(--mono); font-size: 12px; color: var(--text-secondary); }
+
+/* ── POS Order Panel ── */
+.order-panel{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);
+  display:flex;flex-direction:column;height:calc(100vh - 110px);position:sticky;top:80px;
+}
+.order-panel-header{padding:18px 20px;border-bottom:1px solid var(--border);}
+.order-panel-body{flex:1;overflow-y:auto;padding:16px;}
+.order-panel-footer{padding:16px 20px;border-top:1px solid var(--border);}
+.order-item{
+  display:flex;align-items:center;gap:12px;padding:10px;
+  background:var(--bg-elevated);border-radius:var(--radius-sm);margin-bottom:8px;
+}
+.order-item-name{font-size:13px;font-weight:600;flex:1;}
+.order-item-qty{display:flex;align-items:center;gap:8px;}
+.qty-btn{
+  width:26px;height:26px;border-radius:6px;background:var(--bg-hover);
+  border:none;color:var(--text-primary);cursor:pointer;font-size:15px;font-weight:600;
+  display:flex;align-items:center;justify-content:center;
+}
+.qty-btn:hover{background:var(--saffron);color:#fff;}
+.qty-val{font-size:14px;font-weight:700;min-width:20px;text-align:center;}
+.order-item-price{font-size:13px;font-weight:700;color:var(--saffron-light);}
+.bill-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px;}
+.bill-row.total{font-size:16px;font-weight:800;color:var(--saffron-light);margin-top:4px;}
+.bill-divider{border:none;border-top:1px dashed var(--border);margin:10px 0;}
+
+/* ── Menu Grid ── */
+.menu-categories{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;}
+.menu-cat-btn{
+  padding:7px 16px;border-radius:20px;font-size:13px;font-weight:600;
+  cursor:pointer;background:var(--bg-elevated);border:1px solid var(--border);
+  color:var(--text-secondary);transition:all 0.15s;
+}
+.menu-cat-btn.active{background:var(--saffron-glow);border-color:var(--saffron);color:var(--saffron-light);}
+.menu-grid{display:flex;flex-direction:column;gap:6px;}
+.menu-item-card{
+  background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-sm);
+  overflow:hidden;transition:all 0.15s;
+  display:flex;align-items:center;gap:10px;padding:6px 10px 6px 6px;
+}
+.menu-item-card:hover{border-color:var(--saffron);background:var(--bg-hover);}
+.menu-item-img{
+  height:36px;width:36px;flex:none;border-radius:7px;
+  background:linear-gradient(135deg,#E0EAFF,#D0DEFF);
+  display:flex;align-items:center;justify-content:center;font-size:16px;
+}
+.menu-item-body{padding:0;flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.menu-item-name{
+  font-size:13px;font-weight:600;margin-bottom:0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  display:flex;align-items:center;gap:6px;flex:1;min-width:0;
+}
+.menu-item-name-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;}
+.menu-item-footer{display:flex;align-items:center;gap:10px;margin-top:0;flex:none;}
+.menu-item-price{font-size:13px;font-weight:800;color:var(--saffron-light);white-space:nowrap;}
+.add-btn{
+  width:26px;height:26px;flex:none;background:var(--saffron);border:none;border-radius:7px;
+  color:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  outline:none;
+}
+.add-btn:hover{background:var(--saffron-light);}
+.add-btn:focus,.add-btn:focus-visible{outline:none;box-shadow:none;}
+.menu-item-card:focus,.menu-item-card:focus-within{outline:none;}
+
+/* ── Buttons ── */
+.btn{padding:8px 16px;border-radius:var(--radius-sm);font-family:var(--font);font-size:13px;font-weight:600;cursor:pointer;border:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;}
+.btn-orange{background:linear-gradient(135deg,var(--saffron),var(--curry));color:#fff;}
+.btn-blue{background:linear-gradient(135deg,#3B82F6,#1D4ED8);color:#fff;}
+.btn-red{background:linear-gradient(135deg,var(--red),#C53030);color:#fff;}
+.btn-purple{background:linear-gradient(135deg,#8B5CF6,#6D28D9);color:#fff;}
+.btn-ghost{background:transparent;color:var(--text-secondary);border:1px solid var(--border);}
+.btn-ghost:hover{background:var(--bg-elevated);color:var(--text-primary);}
+.btn-sm{padding:5px 12px;font-size:12px;}
+
+/* ── Modals & Utilities ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:1000;align-items:center;justify-content:center;backdrop-filter:blur(4px);}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;padding:28px;max-width:540px;width:90%;box-shadow:var(--shadow);}
+.modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
+.modal-title{font-size:18px;font-weight:700;}
+.modal-close{width:30px;height:30px;border-radius:8px;background:var(--bg-elevated);border:none;color:var(--text-secondary);cursor:pointer;}
+.form-group{margin-bottom:14px;}
+.form-group select, .form-group input{width:100%;padding:10px 14px;background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text-primary);font-family:var(--font);outline:none;}
+.pay-methods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px;}
+.pay-btn{padding:12px 8px;border-radius:var(--radius-sm);background:var(--bg-elevated);border:2px solid var(--border);cursor:pointer;text-align:center;font-size:12px;font-weight:600;}
+.pay-btn.active{background:var(--saffron-glow);border-color:var(--saffron);color:var(--saffron-light);}
+
+#toast-container{position:fixed;top:20px;right:20px;z-index:2000;display:flex;flex-direction:column;gap:8px;}
+.toast{padding:12px 18px;border-radius:var(--radius-sm);font-size:14px;font-weight:500;min-width:260px;animation:slideIn 0.2s ease;}
+.toast-success{background:var(--green);color:#fff;}
+.toast-error{background:var(--red);color:#fff;}
+.toast-info{background:var(--saffron);color:#fff;}
+@keyframes slideIn{from{transform:translateX(100%);opacity:0;}to{transform:translateX(0);opacity:1;}}
+
+.section{display:none;}
+.section.active{display:block;}
+.tag-veg{color:var(--green);background:var(--green-bg);padding:2px 6px;border-radius:4px;font-size:11px;font-weight:600;flex:none;}
+.tag-nonveg{color:var(--red);background:var(--red-bg);padding:2px 6px;border-radius:4px;font-size:11px;font-weight:600;flex:none;}
+
+/* ── KOT Board ── */
+.kot-board{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px;}
+.kot-lane{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;}
+.kot-lane-header{padding:12px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);}
+.kot-lane-title{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;display:flex;align-items:center;gap:8px;}
+.kot-lane-count{font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;}
+.kot-lane.lane-new .kot-lane-header{background:rgba(255,75,110,0.06);border-bottom-color:rgba(255,75,110,0.2);}
+.kot-lane.lane-new .kot-lane-title{color:var(--red);}
+.kot-lane.lane-new .kot-lane-count{background:var(--red-bg);color:var(--red);}
+.kot-lane.lane-prep .kot-lane-header{background:rgba(255,209,102,0.06);border-bottom-color:rgba(255,209,102,0.2);}
+.kot-lane.lane-prep .kot-lane-title{color:var(--yellow);}
+.kot-lane.lane-prep .kot-lane-count{background:var(--yellow-bg);color:var(--yellow);}
+.kot-lane.lane-ready .kot-lane-header{background:rgba(46,204,136,0.06);border-bottom-color:rgba(46,204,136,0.2);}
+.kot-lane.lane-ready .kot-lane-title{color:var(--green);}
+.kot-lane.lane-ready .kot-lane-count{background:var(--green-bg);color:var(--green);}
+.kot-lane-body{padding:12px;display:flex;flex-direction:column;gap:10px;flex:1;min-height:120px;overflow-y:auto;max-height:320px;}
+.kot-card{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;transition:all 0.2s;}
+.kot-card:hover{border-color:rgba(26,115,232,0.20);}
+.kot-card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.kot-ticket-id{font-size:12px;font-weight:700;font-family:var(--mono);color:var(--saffron-light);}
+.kot-table-tag{font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--blue-bg);color:var(--blue);}
+.kot-time{font-size:11px;color:var(--text-muted);font-family:var(--mono);}
+.kot-items-list{list-style:none;padding:0;margin:0 0 10px 0;border-top:1px dashed var(--border);padding-top:8px;display:flex;flex-direction:column;gap:4px;}
+.kot-items-list li{font-size:12px;color:var(--text-secondary);display:flex;align-items:center;gap:6px;}
+.kot-items-list li::before{content:'•';color:var(--saffron-light);}
+.kot-qty{font-weight:700;color:var(--text-primary);font-family:var(--mono);}
+.kot-actions{display:flex;gap:6px;}
+.kot-btn{flex:1;padding:5px 8px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;border:none;transition:all 0.15s;font-family:var(--font);}
+.kot-btn-advance{background:var(--saffron-glow);color:var(--saffron-light);border:1px solid rgba(26,115,232,0.25);}
+.kot-btn-advance:hover{background:var(--saffron);color:#fff;}
+.kot-btn-done{background:var(--green-bg);color:var(--green);border:1px solid rgba(46,204,136,0.3);}
+.kot-btn-done:hover{background:var(--green);color:#fff;}
+.kot-btn-cancel{background:var(--red-bg);color:var(--red);border:1px solid rgba(255,75,110,0.25);}
+.kot-btn-cancel:hover{background:var(--red);color:#fff;}
+.kot-empty{text-align:center;padding:28px 16px;color:var(--text-muted);font-size:12px;}
+.mini-chart{height:60px;display:flex;align-items:flex-end;gap:4px;margin-top:10px;}
+.bar{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(to top,var(--saffron),var(--saffron-light));min-height:4px;}
+.inv-item{display:flex;align-items:center;gap:14px;padding:12px;background:var(--bg-elevated);border-radius:var(--radius-sm);margin-bottom:8px;}
+.inv-info{flex:1;}
+.inv-name{font-size:14px;font-weight:600;}
+.inv-stock{text-align:right;font-family:var(--mono);font-size:14px;}
+.progress-bar{height:6px;background:var(--bg-hover);border-radius:3px;overflow:hidden;margin-top:4px;}
+.progress-fill{height:100%;background:var(--green);border-radius:3px;}
+.progress-fill.red{background:var(--red);}
+
+/* ═══ RECENT BILL HISTORY STYLES ═══ */
+.bill-status-badge {
+  display:inline-block;
+  padding:4px 10px;
+  border-radius:12px;
+  font-size:12px;
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:0.5px;
+}
+
+.bill-status-settled {
+  background:var(--green-bg);
+  color:var(--green);
+}
+
+.bill-status-pending {
+  background:var(--yellow-bg);
+  color:var(--yellow);
+}
+
+.bill-status-cancelled {
+  background:var(--red-bg);
+  color:var(--red);
+}
+
+.bill-action-btn {
+  padding:6px 12px;
+  border:none;
+  border-radius:6px;
+  background:var(--saffron);
+  color:white;
+  cursor:pointer;
+  font-size:12px;
+  font-weight:600;
+  transition:all 0.2s ease;
+}
+
+.bill-action-btn:hover {
+  background:var(--saffron-light);
+  transform:translateY(-2px);
+  box-shadow:0 4px 12px rgba(26,115,232,0.25);
+}
+
+.bill-row-hover:hover {
+  background:var(--bg-elevated);
+  cursor:pointer;
+}
+
+.bill-detail-popup {
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%, -50%);
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:24px;
+  max-width:500px;
+  width:90%;
+  max-height:80vh;
+  overflow-y:auto;
+  z-index:1001;
+  box-shadow:0 20px 60px rgba(0,0,0,0.5);
+}
+
+.bill-detail-overlay {
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  bottom:0;
+  background:rgba(0,0,0,0.5);
+  z-index:1000;
+  display:none;
+}
+
+.bill-detail-overlay.active {
+  display:block;
+}
+
+.bill-items-list {
+  background:var(--bg-elevated);
+  border-radius:8px;
+  padding:12px;
+  margin:12px 0;
+  max-height:200px;
+  overflow-y:auto;
+}
+
+.bill-item-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:8px 0;
+  border-bottom:1px solid var(--border);
+  font-size:13px;
+}
+
+.bill-item-row:last-child {
+  border-bottom:none;
+}
+
+.bill-summary-row {
+  display:flex;
+  justify-content:space-between;
+  padding:8px 0;
+  font-weight:600;
+  border-top:2px solid var(--border);
+  margin-top:8px;
+  padding-top:12px;
+}
+
+/* ── Mobile Responsive ── */
+.hamburger-btn {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  flex-direction: column;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+}
+.hamburger-btn:hover { background: var(--bg-elevated); }
+.hamburger-btn span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--text-primary);
+  border-radius: 2px;
+}
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(10,30,80,0.35);
+  backdrop-filter: blur(2px);
+  z-index: 90;
+}
+.sidebar-overlay.open { display: block; }
+
+@media (max-width: 900px) {
+  .hamburger-btn { display: flex; }
+  .sidebar {
+    position: fixed;
+    left: -260px;
+    transition: left 0.28s cubic-bezier(0.4,0,0.2,1);
+    z-index: 200;
+    width: 260px;
+  }
+  .sidebar.open {
+    left: 0;
+    box-shadow: 4px 0 32px rgba(10,40,120,0.18);
+  }
+  .main { margin-left: 0 !important; }
+  .content { padding: 14px 12px !important; }
+  .topbar { padding: 0 14px !important; }
+  .tables-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)) !important; }
+  .order-layout { flex-direction: column !important; }
+  .menu-panel { border-right: none !important; border-bottom: 1px solid var(--border); }
+  .order-panel { height: 420px; min-width: unset !important; width: 100% !important; max-width: 100% !important; }
+  .auth-card { width: 96vw; padding: 28px 18px; }
+  .role-select-grid { grid-template-columns: 1fr 1fr 1fr !important; }
+  .modal-card { width: 96vw !important; max-width: 96vw !important; }
+}
+@media (max-width: 480px) {
+  .role-select-grid { grid-template-columns: 1fr 1fr !important; }
+  .table-number { font-size: 18px !important; }
+}
+
+</style>
+<script>
+// Auto-load XLSX library from multiple CDN fallbacks
+(function() {
+  var cdns = [
+    'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js',
+    'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.min.js',
+    'https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js'
+  ];
+  var idx = 0;
+  function tryLoad() {
+    if (idx >= cdns.length) {
+      console.error('XLSX library failed to load from all CDNs. Excel export may not work.');
+      return;
+    }
+    var s = document.createElement('script');
+    s.src = cdns[idx];
+    var currentIdx = idx;
+    s.onerror = function() { 
+      console.warn('Failed to load XLSX from: ' + cdns[currentIdx]);
+      idx++; 
+      tryLoad(); 
+    };
+    s.onload = function() { 
+      console.log('✓ XLSX library successfully loaded from: ' + cdns[currentIdx]); 
+    };
+    s.timeout = 10000;
+    document.head.appendChild(s);
+    idx++;
+  }
+  tryLoad();
+})();
+</script>
+<!-- Local sync server client (served by our own Node server at /socket.io/socket.io.js) -->
+<script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+
+<div id="toast-container"></div>
+<div id="pwa-install-banner" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#1A73E8;color:#fff;padding:12px 20px;z-index:9999;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -4px 20px rgba(26,115,232,0.3);">
+  <div style="display:flex;align-items:center;gap:10px;">
+    <span style="font-size:24px;">🍛</span>
+    <div>
+      <div style="font-weight:700;font-size:14px;">Install Shri Nidhi POS</div>
+      <div style="font-size:12px;opacity:0.85;">Add to your home screen for quick access</div>
+    </div>
+  </div>
+  <div style="display:flex;gap:8px;">
+    <button onclick="installPWA()" style="background:#fff;color:#1A73E8;border:none;padding:8px 16px;border-radius:8px;font-weight:700;cursor:pointer;font-size:13px;">Install App</button>
+    <button onclick="document.getElementById('pwa-install-banner').style.display='none'" style="background:rgba(255,255,255,0.2);color:#fff;border:none;padding:8px 10px;border-radius:8px;cursor:pointer;">✕</button>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════ -->
+<!-- AUTH SCREEN                            -->
+<!-- ══════════════════════════════════════ -->
+<div id="auth-screen">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="auth-logo-icon">🍛</div>
+      <div class="auth-logo-text">Shri Nidhi  </div>
+    </div>
+    <h1 class="auth-heading">Welcome Back</h1>
+    <p class="auth-sub">Enter credentials to access terminal</p>
+    
+    <div class="field-label">Select Terminal Role</div>
+    <div class="role-select-grid">
+      <div class="role-option active" id="role-opt-Owner" onclick="setRole('Owner', this)">
+        <span>👑 Owner</span>
+      </div>
+      <div class="role-option" id="role-opt-Cashier" onclick="setRole('Cashier', this)">
+        <span>💰 Cashier</span>
+      </div>
+      <div class="role-option" id="role-opt-Manager" onclick="setRole('Manager', this)">
+        <span>💰 Manager</span>
+      </div>
+      <div class="role-option" id="role-opt-Captain Geeta" onclick="setRole('Captain Geeta', this)">
+        <span>🪑 Captain Geeta</span>
+      </div>
+      <div class="role-option" id="role-opt-Captain Lata" onclick="setRole('Captain Lata', this)">
+        <span>🪑 Captain Lata</span>
+      </div>
+      <div class="role-option" id="role-opt-Kitchen" onclick="setRole('Kitchen', this)">
+        <span>🍳 Kitchen</span>
+      </div>
+    </div>
+    
+    <div class="form-group">
+      <label class="field-label">Passcode / Password</label>
+      <input type="password" class="field-input" id="auth-pass" value="1234" placeholder="">
+    </div>
+    
+    <button class="btn btn-primary" onclick="login()">Initialize System →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- MAIN SYSTEM APPLICATION APPARATUS      -->
+<!-- ══════════════════════════════════════ -->
+<div id="app" style="display:none;">
+  <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+  <!-- SIDEBAR NAVIGATION -->
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo-icon">🍛</div>
+      <div class="sidebar-logo-text">Shri Nidhi </div>
+    </div>
+    <div class="sidebar-nav">
+      <div class="nav-section">
+        <div class="nav-section-label">Main</div>
+        <div class="nav-item active" id="nav-dashboard" onclick="navigate('dashboard')"><span class="nav-icon">📊</span> Dashboard</div>
+        <div class="nav-item" id="nav-tables" onclick="navigate('tables')"><span class="nav-icon">🪑</span> Digital Tables</div>
+        <div class="nav-item" id="nav-orders" onclick="navigate('orders')"><span class="nav-icon">🛒</span> POS Order / Menu</div>
+        <div class="nav-item" id="nav-kot" onclick="navigate('kot')"><span class="nav-icon">🎫</span> Kitchen KOT Board</div>
+        <div class="nav-item" id="nav-inventory" onclick="navigate('inventory')"><span class="nav-icon">📦</span> Inventory Stock</div>
+        <div class="nav-item" id="nav-online" onclick="navigate('online')"><span class="nav-icon">🛵</span> Online Orders</div>
+        <div class="nav-item" id="nav-reports" onclick="navigate('reports')"><span class="nav-icon">📈</span> Sales Reports</div>
+      </div>
+      
+      <!-- EXCLUSIVE OWNER BACKOFFICE CONTROL OPTIONS -->
+      <div class="nav-section" id="sidebar-owner-controls">
+        <div class="nav-section-label">🛡️ Owner 
+
+
+        </div>
+        <div class="nav-item" id="nav-staff" onclick="navigate('staff')"><span class="nav-icon">👥</span> Manage Staff</div>
+        <div class="nav-item" id="nav-menu-manage" onclick="navigate('menu-manage')"><span class="nav-icon">📋</span> Manage Menu</div>
+        <div class="nav-item" id="nav-security" onclick="navigate('security')"><span class="nav-icon">🔑</span> Password Reset</div>
+      </div>
+    </div>
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <div class="user-avatar" id="user-initials">OW</div>
+        <div>
+          <div class="user-name" id="user-display-name"> Admin</div>
+          <div class="user-role" id="user-display-role">Owner Mode</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN VIEWPORT CONTAINER -->
+  <div class="main">
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button class="hamburger-btn" id="hamburger-btn" onclick="toggleSidebar()" aria-label="Menu"><span></span><span></span><span></span></button>
+        <h2 class="page-title" id="topbar-title">Dashboard Overview</h2>
+      </div>
+      <div class="topbar-right">
+        <span id="fs-status" title="Local sync: initialising…" style="font-size:16px;cursor:default;line-height:1;user-select:none;">⚪</span>
+        <div class="time-display" id="clock">Thursday, 02:28:00 PM</div>
+        <button class="dashboard-logout-btn" onclick="logout()">🔒 Logout</button>
+      </div>
+    </div>
+    
+    <div class="content">
+      
+      <!-- ── DASHBOARD SECTION ── -->
+      <div id="sec-dashboard" class="section active">
+        <div class="stats-grid">
+          <div class="stat-card orange">
+            <div class="stat-icon">💰</div>
+            <div class="stat-label">Today's Gross Sales</div>
+            <div class="stat-value" id="stat-revenue">₹0</div>
+          </div>
+          <div class="stat-card green">
+            <div class="stat-icon">🍽️</div>
+            <div class="stat-label">Active Serving Tables</div>
+            <div class="stat-value" id="stat-active-tables">0 / 8</div>
+          </div>
+          <div class="stat-card blue">
+            <div class="stat-icon">🏃🏽‍♂️</div>
+            <div class="stat-label">Staff Present On Floor</div>
+            <div class="stat-value" id="stat-staff-count">0 / 0</div>
+          </div>
+          <div class="stat-card purple">
+            <div class="stat-icon">📑</div>
+            <div class="stat-label">Today's Settled Bills</div>
+            <div class="stat-value" id="stat-bill-count">0 Bills</div>
+          </div>
+        </div>
+        
+        <!-- ── HISTORICAL ANALYTICS REPORT SECTION ── -->
+        <div class="card" style="margin-bottom: 20px;">
+          <div class="card-header">
+            <h3 class="card-title">📈 Daily Performance Analytics Ledger (Persistent)</h3>
+          </div>
+          <div class="grid-3">
+            <div class="report-item">
+              <span>💵 Cash Settlements:</span>
+              <b id="report-cash">₹0</b>
+            </div>
+            <div class="report-item">
+              <span>💳 Card Settlements:</span>
+              <b id="report-card">₹0</b>
+            </div>
+            <div class="report-item">
+              <span>📱 UPI App Sales:</span>
+              <b id="report-upi">₹0</b>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">Hourly Transaction Load</h3></div>
+            <p style="font-size:12px; color:var(--text-secondary)">Live terminal billing frequencies</p>
+            <div class="mini-chart">
+              <div class="bar" style="height: 30%"></div>
+              <div class="bar" style="height: 45%"></div>
+              <div class="bar" style="height: 20%"></div>
+              <div class="bar" style="height: 65%"></div>
+              <div class="bar" style="height: 85%"></div>
+              <div class="bar" style="height: 100%"></div>
+              <div class="bar" style="height: 50%"></div>
+            </div>
+          </div>
+          
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">High Speed Quick Actions</h3></div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px;">
+              <button class="btn btn-orange" onclick="startTakeawayMode()">🛍️ New Takeaway Order</button>
+              <button class="btn btn-ghost" onclick="navigate('tables')">🪑 View Floor Map Layout</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── LIVE KOT BOARD SECTION ── -->
+      <div id="sec-kot" class="section">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+          <h2 style="font-size:16px;font-weight:700;">🎫 Kitchen Order Tickets</h2>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span style="font-size:12px;color:var(--text-secondary);" id="kot-last-updated"></span>
+            <button class="btn btn-ghost btn-sm" onclick="renderKOTBoard()">↻ Refresh</button>
+          </div>
+        </div>
+
+        <!-- INCOMING ORDERS — full width, horizontal scroll of individual item cards -->
+        <div class="kot-lane lane-new" style="margin-bottom:16px;border-radius:var(--radius);">
+          <div class="kot-lane-header">
+            <div class="kot-lane-title">🔴 Incoming Orders</div>
+            <span class="kot-lane-count" id="kot-count-new">0</span>
+          </div>
+          <div id="kot-lane-new" style="padding:14px;display:flex;flex-wrap:wrap;gap:12px;min-height:80px;"></div>
+        </div>
+
+        <!-- PREP + READY — side by side -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div class="kot-lane lane-prep" style="border-radius:var(--radius);">
+            <div class="kot-lane-header">
+              <div class="kot-lane-title">🟡 In Preparation</div>
+              <span class="kot-lane-count" id="kot-count-prep">0</span>
+            </div>
+            <div class="kot-lane-body" id="kot-lane-prep"></div>
+          </div>
+          <div class="kot-lane lane-ready" style="border-radius:var(--radius);">
+            <div class="kot-lane-header">
+              <div class="kot-lane-title">🟢 Ready to Serve</div>
+              <span class="kot-lane-count" id="kot-count-ready">0</span>
+            </div>
+            <div class="kot-lane-body" id="kot-lane-ready"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── DIGITAL TABLES MAP SECTION ── -->
+      <div id="sec-tables" class="section">
+        <div class="card" style="margin-bottom:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <h3 class="card-title">Restaurant Floor Map Grid</h3>
+              <p style="font-size:12px; color:var(--text-secondary)">Click an available table to assign a waiter, or control active tables directly.</p>
+            </div>
+            <button class="btn btn-orange btn-sm" onclick="openModal('modal-add-table')">➕ Add New Table Card</button>
+          </div>
+        </div>
+        <div class="tables-grid" id="tables-container"></div>
+      </div>
+
+      <!-- ── POS MENU AND CART CHECKOUT SECTION ── -->
+      <div id="sec-orders" class="section">
+        <div class="grid-7-5">
+          <div>
+            <input
+  type="text"
+  id="menu-search"
+  placeholder="🔍 Search Menu Item..."
+  onkeyup="renderPOSGridItems()"
+  style="
+    width:100%;
+    padding:12px;
+    margin-bottom:12px;
+    background:var(--bg-elevated);
+    border:1px solid var(--border);
+    border-radius:10px;
+    color:var(--text-primary);
+    font-size:14px;
+  "
+>
+            <div class="menu-categories" id="menu-cat-container"></div>
+            <div class="menu-grid" id="menu-items-container"></div>
+          </div>
+          
+          <div class="order-panel">
+            <div class="order-panel-header">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h3 class="card-title" id="order-table-label">Select Table</h3>
+                <button class="btn btn-ghost btn-sm" onclick="clearOrder()">Clear</button>
+              </div>
+              <div class="form-group" style="margin-top:12px;">
+                <label class="field-label">Target Serving Table ID</label>
+                <select id="table-select" onchange="assignTableDropdown(this.value)">
+                  <option value="">Select Table</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="order-panel-body" id="order-items">
+              <div id="order-empty" style="text-align:center; padding:40px 20px; color:var(--text-muted);">
+                <span style="font-size:40px; display:block; margin-bottom:10px;">🛒</span>
+                Cart is Empty.<br>Choose items from left menu grid layout.
+              </div>
+            </div>
+            
+            <div class="order-panel-footer" id="order-footer" style="display:none;">
+              <div class="bill-row"><span>Subtotal Amount</span><span id="bill-subtotal">₹0</span></div>
+              <div class="bill-row" style="color:var(--text-secondary);"><span>GST (5%)</span><span id="bill-gst">₹0</span></div>
+              <div class="bill-row total"><span>Grand Total Due</span><span id="bill-total">₹0</span></div>
+              
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px;">
+                <button class="btn btn-blue" onclick="printKitchenOrderTicket()">🖨️ Print KOT</button>
+                <button class="btn btn-purple" onclick="printBillPreview()">🧾 Print Bill</button>
+              </div>
+              <div style="margin-top: 8px;">
+                <button class="btn btn-orange" style="width:100%;" onclick="triggerPaymentModal()">💳 Settlement</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── INVENTORY CONTROL SYSTEM ── -->
+      <div id="sec-inventory" class="section">
+        <div class="card" style="margin-bottom:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <h3 class="card-title">Raw Material Ingredient Stock Ledger</h3>
+              <p style="font-size:12px; color:var(--text-secondary); margin-top:3px;">Add or remove ingredients from your inventory.</p>
+            </div>
+            <button class="btn btn-orange btn-sm" onclick="openModal('modal-add-inventory-item')">➕ Add New Item</button>
+          </div>
+        </div>
+        <div id="inventory-container"></div>
+      </div>
+
+      <!-- ── MENU MANAGEMENT: ADD / REMOVE MENU ITEMS ── -->
+      <div id="sec-menu-manage" class="section">
+        <div class="card" style="margin-bottom:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+              <h3 class="card-title">Restaurant Menu Catalogue</h3>
+              <p style="font-size:12px; color:var(--text-secondary); margin-top:3px;">Add new dishes, edit prices, or remove items from the live POS menu.</p>
+            </div>
+            <button class="btn btn-orange btn-sm" onclick="openAddMenuItemModal()">➕ Add New Dish</button>
+          </div>
+        </div>
+        <input
+          type="text"
+          id="menu-manage-search"
+          placeholder="🔍 Search dish to edit or remove..."
+          onkeyup="renderMenuManagementList()"
+          style="width:100%;padding:12px;margin-bottom:12px;background:var(--bg-elevated);border:1px solid var(--border);border-radius:10px;color:var(--text-primary);font-size:14px;"
+        >
+        <div class="menu-categories" id="menu-manage-cat-container"></div>
+        <div id="menu-manage-container" style="margin-top:12px;"></div>
+      </div>
+
+
+      <!-- ── SALES REPORTS: WEEKLY / MONTHLY ── -->
+      <div id="sec-reports" class="section">
+        <div class="card" style="margin-bottom:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+            <div>
+              <h3 class="card-title">📈 Sales Report</h3>
+              <p style="font-size:12px; color:var(--text-secondary); margin-top:4px;" id="report-range-label">This Week</p>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-orange btn-sm" id="report-tab-weekly" onclick="setReportPeriod('weekly')">🗓️ Weekly</button>
+              <button class="btn btn-ghost btn-sm" id="report-tab-monthly" onclick="setReportPeriod('monthly')">📆 Monthly</button>
+              <button class="btn btn-orange btn-sm" onclick="exportReportToExcel()">📊 Export to Excel</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card orange">
+            <div class="stat-icon">💰</div>
+            <div class="stat-label">Total Revenue (incl. GST)</div>
+            <div class="stat-value" id="rep-revenue">₹0</div>
+          </div>
+          <div class="stat-card blue">
+            <div class="stat-icon">📑</div>
+            <div class="stat-label">Total Bills Settled</div>
+            <div class="stat-value" id="rep-bill-count">0</div>
+          </div>
+          <div class="stat-card green">
+            <div class="stat-icon">🧾</div>
+            <div class="stat-label">GST Collected (5%)</div>
+            <div class="stat-value" id="rep-gst">₹0</div>
+          </div>
+          <div class="stat-card purple">
+            <div class="stat-icon">📊</div>
+            <div class="stat-label">Net Sales (excl. GST)</div>
+            <div class="stat-value" id="rep-subtotal">₹0</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:20px;">
+          <div class="card-header"><h3 class="card-title">Payment Mode Split</h3></div>
+          <div class="grid-3">
+            <div class="report-item">
+              <span>💵 Cash:</span>
+              <b id="rep-cash">₹0</b>
+            </div>
+            <div class="report-item">
+              <span>💳 Card:</span>
+              <b id="rep-card">₹0</b>
+            </div>
+            <div class="report-item">
+              <span>📱 UPI:</span>
+              <b id="rep-upi">₹0</b>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h3 class="card-title">Day-wise Breakdown</h3></div>
+          <table class="staff-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th style="text-align:right;">Bills</th>
+                <th style="text-align:right;">Subtotal</th>
+                <th style="text-align:right;">GST</th>
+                <th style="text-align:right;">Total</th>
+              </tr>
+            </thead>
+            <tbody id="report-daywise-body"></tbody>
+          </table>
+          <div id="report-empty-state" style="display:none; text-align:center; padding:30px; color:var(--text-muted);">
+            No settled bills in this period yet.
+          </div>
+        </div>
+
+        <!-- ★ RECENT BILL HISTORY SECTION ★ -->
+        <div class="card">
+          <div class="card-header" style="display:flex; justify-content:space-between; align-items:center;">
+            <h3 class="card-title">📋 Recent Bill History</h3>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <input type="number" id="bill-history-limit" value="10" min="1" max="50" 
+                style="width:60px; padding:6px; border-radius:6px; border:1px solid var(--border); 
+                        background:var(--bg-elevated); color:var(--text-primary); text-align:center;"
+                onchange="renderRecentBillHistory()">
+              <span style="font-size:12px; color:var(--text-secondary);">entries</span>
+            </div>
+          </div>
+
+          <!-- Filter Controls -->
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px; margin-bottom:16px; padding:12px; background:var(--bg-elevated); border-radius:var(--radius-sm);">
+            <div>
+              <label style="font-size:12px; color:var(--text-secondary); display:block; margin-bottom:6px;">Payment Mode</label>
+              <select id="bill-filter-payment" onchange="renderRecentBillHistory()" style="width:100%; padding:8px; border-radius:6px; border:1px solid var(--border); background:var(--bg-card); color:var(--text-primary);">
+                <option value="">All Methods</option>
+                <option value="Cash">💵 Cash</option>
+                <option value="Card">💳 Card</option>
+                <option value="UPI">📱 UPI</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:12px; color:var(--text-secondary); display:block; margin-bottom:6px;">Status</label>
+              <select id="bill-filter-status" onchange="renderRecentBillHistory()" style="width:100%; padding:8px; border-radius:6px; border:1px solid var(--border); background:var(--bg-card); color:var(--text-primary);">
+                <option value="">All Status</option>
+                <option value="Settled">✓ Settled</option>
+                <option value="Pending">⏳ Pending</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:12px; color:var(--text-secondary); display:block; margin-bottom:6px;">Sort By</label>
+              <select id="bill-sort-order" onchange="renderRecentBillHistory()" style="width:100%; padding:8px; border-radius:6px; border:1px solid var(--border); background:var(--bg-card); color:var(--text-primary);">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="highest">Highest Amount</option>
+                <option value="lowest">Lowest Amount</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Recent Bills Table -->
+          <div style="overflow-x:auto;">
+            <table class="staff-table" style="width:100%;">
+              <thead>
+                <tr>
+                  <th style="min-width:100px;">Bill #</th>
+                  <th style="min-width:120px;">Date & Time</th>
+                  <th style="min-width:100px;">Table / Order</th>
+                  <th style="min-width:100px;">Items</th>
+                  <th style="text-align:right; min-width:90px;">Subtotal</th>
+                  <th style="text-align:right; min-width:70px;">GST (5%)</th>
+                  <th style="text-align:right; min-width:90px;">Total</th>
+                  <th style="min-width:80px;">Payment</th>
+                  <th style="text-align:center; min-width:70px;">Status</th>
+                  <th style="text-align:center; min-width:60px;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="recent-bills-table-body">
+                <tr style="text-align:center; color:var(--text-muted);">
+                  <td colspan="10" style="padding:40px;">Loading recent bills...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Empty State -->
+          <div id="recent-bills-empty" style="display:none; text-align:center; padding:40px; color:var(--text-muted);">
+            <div style="font-size:48px; margin-bottom:12px;">🧾</div>
+            <div style="font-size:14px;">No bills match your filter criteria</div>
+            <div style="font-size:12px; margin-top:8px;">Try adjusting the filters or increasing the number of entries shown</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── OWNER MODULE: STAFF MANAGEMENT & ATTENDANCE ── -->
+      <div id="sec-staff" class="section">
+        <div class="card" style="margin-bottom: 16px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <h3 class="card-title">Employee & Attendance Tracking </h3>
+              <p style="font-size:12px; color:var(--text-secondary)">Manage serving crew, operational shifts, and real-time punch clock attendance tracking records.</p>
+            </div>
+            <button class="btn btn-orange btn-sm" onclick="openModal('modal-add-staff')">👥 Add Staff Member</button>
+          </div>
+        </div>
+        <div class="card" style="padding: 0; overflow: hidden;">
+          <table class="staff-table">
+            <thead>
+              <tr>
+                <th>Staff Name</th>
+                <th>Assigned Role</th>
+                <th>Attendance State</th>
+                <th>Clock In / Out History</th>
+                <th>Elapsed Duration</th>
+                <th style="text-align: center;">Action Controls</th>
+              </tr>
+            </thead>
+            <tbody id="staff-table-body">
+              <!-- Dynamically Populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── OWNER MODULE: PASSWORD CONTROL ENGINE ── -->
+      <div id="sec-security" class="section">
+        <div class="card" style="max-width: 500px; margin: 0 auto;">
+          <div class="card-header">
+            <h3 class="card-title">🔐 Security Passcode Adjustment</h3>
+          </div>
+          <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 20px;">
+            Update internal terminal lock authentications. Ensure secure passwords to avoid unauthorized cash register adjustments.
+          </p>
+          
+          <div class="form-group">
+            <label class="field-label">Select User Profile</label>
+            <select id="reset-target-role">
+              <option value="Owner">👑  Owner </option>
+              <option value="Cashier">💰 Cashier </option>
+              <option value="Manager">💼  Manager  </option>
+              <option value="Captain Geeta">🪑 Captain Geeta</option>
+              <option value="Captain Lata">🪑 Captain Lata</option>
+              <option value="Kitchen">🍳 Kitchen</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label class="field-label">New Profile Access Passcode</label>
+            <input type="password" id="reset-new-pass" class="field-input" placeholder="Enter numerical/text key">
+          </div>
+          
+          <div class="form-group">
+            <label class="field-label">Confirm New Passcode Key</label>
+            <input type="password" id="reset-confirm-pass" class="field-input" placeholder="Re-enter passcode configuration">
+          </div>
+          
+          <button class="btn btn-orange" style="width: 100%; padding: 12px; margin-top: 10px;" onclick="executePasswordReset()">💾 Update Secure Encryption Keys</button>
+        </div>
+
+        <!-- FRESH START RESET CARD -->
+        <div id="card-fresh-start" class="card" style="max-width: 500px; margin: 20px auto 0;">
+          <div class="card-header">
+            <h3 class="card-title">🗑️ Fresh Start — Clear All Data</h3>
+          </div>
+          <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 16px;">
+            Wipe all billing history, KOT records, sales reports, and reset all tables to available. Passwords and staff records are kept. Use this before starting a new day.
+          </p>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
+            <div style="background:var(--bg-elevated);border-radius:var(--radius-sm);padding:12px;font-size:12px;">
+              <div style="font-weight:700;margin-bottom:4px;color:var(--red);">Will be cleared</div>
+              <div style="color:var(--text-secondary);line-height:1.8;">✕ Bill history<br>✕ Sales reports<br>✕ KOT tickets<br>✕ Bill &amp; KOT counters<br>✕ Table orders &amp; status</div>
+            </div>
+            <div style="background:var(--bg-elevated);border-radius:var(--radius-sm);padding:12px;font-size:12px;">
+              <div style="font-weight:700;margin-bottom:4px;color:var(--green);">Will be kept</div>
+              <div style="color:var(--text-secondary);line-height:1.8;">✓ Passwords<br>✓ Staff records<br>✓ Menu items<br>✓ Inventory stock<br>✓ Table layout</div>
+            </div>
+          </div>
+          <button class="btn btn-red" style="width:100%;padding:12px;margin-top:6px;background:linear-gradient(135deg,var(--red),#C53030);" onclick="freshStartReset()">⚠️ Clear All & Fresh Start</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+      <!-- ── ONLINE ORDERS SECTION ── -->
+      <div id="sec-online" class="section">
+
+        <!-- New Order Form -->
+        <div class="card" style="margin-bottom:18px;">
+          <div class="card-header" style="display:flex;justify-content:space-between;align-items:center;">
+            <h3 class="card-title">🛵 New Online Order</h3>
+            <div style="display:flex;gap:8px;">
+              <button id="online-platform-swiggy" class="btn btn-orange btn-sm" onclick="setOnlinePlatform('Swiggy')" style="background:#fc8019;">🟠 Swiggy</button>
+              <button id="online-platform-zomato" class="btn btn-ghost btn-sm" onclick="setOnlinePlatform('Zomato')">🔴 Zomato</button>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
+            <div>
+              <label style="font-size:12px;color:var(--text-secondary);display:block;margin-bottom:5px;">Customer Name</label>
+              <input type="text" id="online-customer-name" class="field-input" placeholder="e.g. Rahul Kumar">
+            </div>
+            <div>
+              <label style="font-size:12px;color:var(--text-secondary);display:block;margin-bottom:5px;">Order ID (from app)</label>
+              <input type="text" id="online-order-ref" class="field-input" placeholder="e.g. #SW123456">
+            </div>
+          </div>
+
+          <!-- Item Picker -->
+          <div style="margin-bottom:12px;">
+            <label style="font-size:12px;color:var(--text-secondary);display:block;margin-bottom:5px;">Add Items</label>
+            <div style="display:flex;gap:8px;">
+              <select id="online-item-select" class="field-input" style="flex:1;" onchange="updateOnlineItemPrice()">
+                <option value="">— Pick item from menu —</option>
+              </select>
+              <input type="number" id="online-item-qty" min="1" value="1" style="width:70px;padding:8px;border-radius:8px;border:1px solid var(--border);background:var(--bg-elevated);color:var(--text-primary);text-align:center;">
+              <button class="btn btn-orange" onclick="addOnlineItem()">+ Add</button>
+            </div>
+          </div>
+
+          <!-- Online Cart -->
+          <div id="online-cart-items" style="min-height:60px;margin-bottom:12px;"></div>
+
+          <!-- Totals -->
+          <div style="background:var(--bg-elevated);border-radius:8px;padding:12px;margin-bottom:14px;">
+            <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;">
+              <span style="color:var(--text-secondary);">Subtotal</span><span id="online-subtotal">₹0.00</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;">
+              <span style="color:var(--yellow);">GST (5%)</span><span id="online-gst" style="color:var(--yellow);">₹0.00</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:15px;font-weight:700;border-top:1px solid var(--border);padding-top:8px;margin-top:4px;">
+              <span>Grand Total</span><span id="online-total" style="color:var(--green);">₹0.00</span>
+            </div>
+          </div>
+
+          <!-- Payment & Submit -->
+          <div style="display:flex;gap:8px;align-items:center;">
+            <select id="online-payment" class="field-input" style="flex:1;">
+              <option value="Cash">💵 Cash on Delivery</option>
+              <option value="UPI">📱 UPI / Online Paid</option>
+              <option value="Card">💳 Card</option>
+            </select>
+            <button class="btn btn-orange" style="flex:2;padding:12px;font-size:15px;" onclick="placeOnlineOrder()">✅ Place Order & Send to Kitchen</button>
+          </div>
+        </div>
+
+        <!-- Active Online Orders -->
+        <div class="card">
+          <div class="card-header" style="display:flex;justify-content:space-between;align-items:center;">
+            <h3 class="card-title">📋 Active Online Orders</h3>
+            <span id="online-active-count" style="background:var(--saffron);color:#fff;border-radius:20px;padding:2px 10px;font-size:12px;font-weight:700;">0</span>
+          </div>
+          <div id="online-orders-list">
+            <div style="text-align:center;padding:40px;color:var(--text-muted);">
+              <div style="font-size:40px;margin-bottom:10px;">🛵</div>
+              No active online orders
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+
+<!-- OWNER MODULE: NEW STAFF ENROLLMENT MODAL -->
+<div class="modal-overlay" id="modal-add-staff">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title">👥 Register New Team Member</h3>
+      <button class="modal-close" onclick="closeModal('modal-add-staff')">✕</button>
+    </div>
+    <div class="form-group">
+      <label class="field-label">Full Employee Name</label>
+      <input type="text" id="new-staff-name" class="field-input" placeholder="e.g. Rohan Verma">
+    </div>
+    <div class="form-group">
+      <label class="field-label">Operational Role Type</label>
+      <select id="new-staff-role">
+        <option value="Steward">Steward</option>
+        <option value="Captain">Captain</option>
+        <option value="Kitchen Chef">Kitchen Chef</option>
+        <option value="Cashier Standby">Cashier Standby</option>
+      </select>
+    </div>
+    <div style="display:flex; gap:10px; margin-top:14px;">
+      <button class="btn btn-ghost" style="flex:1;" onclick="closeModal('modal-add-staff')">Cancel</button>
+      <button class="btn btn-orange" style="flex:2;" onclick="addNewStaffMember()">Add to Active Directory</button>
+    </div>
+  </div>
+</div>
+
+<!-- MANUAL TABLE CONTROL MODAL -->
+<div class="modal-overlay" id="modal-table-control">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title" id="control-modal-title">Table Management</h3>
+      <button class="modal-close" onclick="closeModal('modal-table-control')">✕</button>
+    </div>
+    
+    <div id="control-status-box" style="text-align:center; padding:12px 0; background:var(--bg-elevated); border-radius:var(--radius); margin-bottom:18px;">
+      <div class="field-label" style="margin-bottom:2px;">Current Status</div>
+      <div style="font-size:16px; font-weight:700;" id="control-modal-status">AVAILABLE</div>
+    </div>
+
+    <div id="control-assign-section">
+      <div class="form-group">
+        <label class="field-label">Select Waiter / Server</label>
+        <select id="control-waiter-select">
+          <!-- Dynamically pulled from live staff lists -->
+        </select>
+      </div>
+      <button class="btn btn-orange" style="width:100%; padding:12px; margin-top:8px;" onclick="manualOccupyTable()">🪑 Set Table to Occupied</button>
+    </div>
+
+    <div id="control-manage-section" style="display:none;">
+      <div style="margin-bottom:18px; font-size:14px; display:flex; justify-content:space-between; background:var(--bg-elevated); padding:10px; border-radius:6px;">
+        <span style="color:var(--text-secondary)">Assigned Waiter:</span>
+        <strong id="control-modal-waiter-name" style="color:var(--yellow)">-</strong>
+      </div>
+      
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <button class="btn btn-ghost" onclick="manualOpenOrder()">🛒 Open POS Cart</button>
+        <button class="btn btn-red" onclick="manualEmptyTable()">🗑️ Vacant / Empty Table</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAYMENT BILL MODAL WINDOW -->
+<div class="modal-overlay" id="modal-payment">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title" id="pay-modal-title">Complete Checkout Transaction</h3>
+      <button class="modal-close" onclick="closeModal('modal-payment')">✕</button>
+    </div>
+    
+    <div style="text-align:center; padding:14px 0; background:var(--bg-elevated); border-radius:var(--radius); margin-bottom:18px;">
+      <div class="field-label" style="margin-bottom:2px;">Billing Target Unit</div>
+      <div style="font-size:20px; font-weight:800; color:var(--saffron-light);" id="pay-modal-table-label">Table: T-01</div>
+    </div>
+
+    <div class="form-group">
+      <div style="display:flex; justify-content:space-between; font-size:13px; color:var(--text-secondary); padding:2px 4px;">
+        <span>Subtotal</span><span id="pay-modal-subtotal">₹0</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; font-size:13px; color:var(--text-secondary); padding:2px 4px;">
+        <span>GST (5%)</span><span id="pay-modal-gst">₹0</span>
+      </div>
+      <label class="field-label" style="margin-top:10px; display:block;">Total Outstanding Amount Due</label>
+      <div style="font-size:32px; font-weight:800; font-family:var(--mono); text-align:center; margin:10px 0; color:var(--green);" id="pay-modal-amount">₹0.00</div>
+    </div>
+
+    <div class="field-label">Choose Settlement Mode</div>
+    <div class="pay-methods">
+      <div class="pay-btn" id="pay-method-Cash" onclick="selectPaymentAndSettle('Cash')">💵 Cash</div>
+      <div class="pay-btn" id="pay-method-Card" onclick="selectPaymentAndSettle('Card')">💳 Card</div>
+      <div class="pay-btn" id="pay-method-UPI" onclick="selectPaymentAndSettle('UPI')">📱 UPI App</div>
+    </div>
+
+    <div style="display:flex; gap:10px; margin-top:24px;">
+      <button class="btn btn-ghost" style="flex:1;" onclick="closeModal('modal-payment')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD NEW TABLE MODAL -->
+<div class="modal-overlay" id="modal-add-table">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title">⚙️ Add Floor Table</h3>
+      <button class="modal-close" onclick="closeModal('modal-add-table')">✕</button>
+    </div>
+    <div class="form-group">
+      <label class="field-label">Table Reference ID Name</label>
+      <input type="text" id="new-table-id" class="field-input" placeholder="e.g. T-09">
+    </div>
+    <div class="form-group">
+      <label class="field-label">Seating Count Load Capacity</label>
+      <input type="number" id="new-table-seats" class="field-input" value="4">
+    </div>
+    <div style="display:flex; gap:10px; margin-top:10px;">
+      <button class="btn btn-ghost" style="flex:1;" onclick="closeModal('modal-add-table')">Cancel</button>
+      <button class="btn btn-orange" style="flex:2;" onclick="addTableCardSubmit()">Add to Digital Grid Layout</button>
+    </div>
+  </div>
+</div>
+
+<!-- INVENTORY ADD NEW ITEM MODAL -->
+<div class="modal-overlay" id="modal-add-inventory-item">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title">➕ Add Inventory Item</h3>
+      <button class="modal-close" onclick="closeModal('modal-add-inventory-item')">✕</button>
+    </div>
+    <div class="form-group">
+      <label class="field-label">Ingredient Name</label>
+      <input type="text" id="inv-new-name" class="field-input" placeholder="e.g. Tomato Puree">
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;">
+      <div class="form-group">
+        <label class="field-label">Unit</label>
+        <select id="inv-new-unit" style="width:100%;padding:10px 14px;background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text-primary);font-family:var(--font);outline:none;">
+          <option value="kg">kg</option>
+          <option value="g">g</option>
+          <option value="l">L</option>
+          <option value="ml">ml</option>
+          <option value="pcs">pcs</option>
+          <option value="box">box</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="field-label">Current Stock</label>
+        <input type="number" id="inv-new-stock" class="field-input" placeholder="e.g. 20" min="0">
+      </div>
+      <div class="form-group">
+        <label class="field-label">Max Capacity</label>
+        <input type="number" id="inv-new-max" class="field-input" placeholder="e.g. 50" min="1">
+      </div>
+    </div>
+    <div style="display:flex; gap:10px; margin-top:6px;">
+      <button class="btn btn-ghost" style="flex:1;" onclick="closeModal('modal-add-inventory-item')">Cancel</button>
+      <button class="btn btn-orange" style="flex:2;" onclick="addInventoryItem()">Add to Ledger</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── ADD / EDIT MENU ITEM MODAL ── -->
+<div class="modal-overlay" id="modal-add-menu-item">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title" id="menu-item-modal-title">➕ Add Menu Item</h3>
+      <button class="modal-close" onclick="closeModal('modal-add-menu-item')">✕</button>
+    </div>
+    <input type="hidden" id="menu-item-edit-idx" value="">
+    <div class="form-group">
+      <label class="field-label">Dish Name</label>
+      <input type="text" id="menu-item-name" class="field-input" placeholder="e.g. Paneer Tikka">
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+      <div class="form-group">
+        <label class="field-label">Price (₹)</label>
+        <input type="number" id="menu-item-price" class="field-input" placeholder="e.g. 190" min="0">
+      </div>
+      <div class="form-group">
+        <label class="field-label">Type</label>
+        <select id="menu-item-type" style="width:100%;padding:10px 14px;background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text-primary);font-family:var(--font);outline:none;">
+          <option value="veg">Veg</option>
+          <option value="non-veg">Non-Veg</option>
+        </select>
+      </div>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+      <div class="form-group">
+        <label class="field-label">Category</label>
+        <select id="menu-item-cat" style="width:100%;padding:10px 14px;background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text-primary);font-family:var(--font);outline:none;"></select>
+      </div>
+    </div>
+    <div style="display:flex; gap:10px; margin-top:6px;">
+      <button class="btn btn-ghost" style="flex:1;" onclick="closeModal('modal-add-menu-item')">Cancel</button>
+      <button class="btn btn-orange" style="flex:2;" id="menu-item-save-btn" onclick="saveMenuItem()">Add to Menu</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════ -->
+
+<script>
+function toggleSidebar() {
+  const sb = document.querySelector('.sidebar');
+  const ov = document.getElementById('sidebar-overlay');
+  if (!sb) return;
+  sb.classList.toggle('open');
+  ov.classList.toggle('open');
+}
+function closeSidebar() {
+  document.querySelector('.sidebar')?.classList.remove('open');
+  document.getElementById('sidebar-overlay')?.classList.remove('open');
+}
+</script>
+
+<!-- CORE JAVASCRIPT SYSTEM ENGINE          -->
+<!-- ══════════════════════════════════════ -->
+<script>
+// --- LOCALSTORAGE SEED & INTEGRITY ENGINE ---
+function getSavedModel(key, defaultFallback) {
+  const data = localStorage.getItem(key);
+  return data ? JSON.parse(data) : defaultFallback;
+}
+
+// ── saveModel: writes localStorage immediately, then pushes to the sync server ──
+function saveModel(key, obj) {
+  localStorage.setItem(key, JSON.stringify(obj));
+  _syncSave(key, obj);
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// LOCAL SERVER REAL-TIME SYNC LAYER (Socket.IO)
+// Every device connects to whichever address loaded this page — the same code
+// works for the restaurant WiFi address (http://<PC-IP>:3000) and for the
+// remote tunnel URL when checking in from outside.
+// ─────────────────────────────────────────────────────────────────────────────
+
+// Maps each localStorage key to the field name used by the sync server
+const _SYNC_FIELD = {
+  idc_tables:          'tables',
+  idc_kot:              'kot',
+  idc_staff:            'staff',
+  idc_inventory:        'inventory',
+  idc_menu:              'menu',
+  idc_menu_categories:  'categories',
+  idc_bill_history:    'billHistory',
+  idc_reports:          'reports',
+  idc_passwords:        'passwords',
+  idc_kot_counter:      'kotCounter',
+  idc_bill_counter:    'billCounter',
+  idc_online_orders:   'onlineOrders',
+};
+
+let _syncReady = false;
+
+function _setSyncStatus(emoji, hint) {
+  const el = document.getElementById('fs-status');
+  if (el) { el.textContent = emoji; el.title = hint; }
+}
+
+function _syncSave(key, obj) {
+  if (!_syncReady || !window._socket) return;
+  const field = _SYNC_FIELD[key];
+  if (!field) return;
+  window._socket.emit('save', { field, value: obj });
+}
+
+// Applies one incoming field to DB + localStorage, then re-renders only what's
+// relevant — mirrors what each screen already does for local edits.
+function _applyField(field, value) {
+  switch (field) {
+    case 'tables':
+      if (JSON.stringify(value) === JSON.stringify(DB.tables)) return;
+      DB.tables = value;
+      localStorage.setItem('idc_tables', JSON.stringify(value));
+      renderTablesGridLayout();
+      populateTableDropdownSelector();
+      calculateDashboardMetrics();
+      break;
+    case 'kot':
+      if (JSON.stringify(value) === JSON.stringify(DB.kot)) return;
+      DB.kot = value;
+      localStorage.setItem('idc_kot', JSON.stringify(value));
+      renderKOTBoard();
+      break;
+    case 'staff':
+      if (JSON.stringify(value) === JSON.stringify(DB.staff)) return;
+      DB.staff = value;
+      localStorage.setItem('idc_staff', JSON.stringify(value));
+      renderStaffManagementDirectory();
+      populateTableWaiterSelectionLists();
+      calculateDashboardMetrics();
+      break;
+    case 'inventory':
+      if (JSON.stringify(value) === JSON.stringify(DB.inventory)) return;
+      DB.inventory = value;
+      localStorage.setItem('idc_inventory', JSON.stringify(value));
+      renderInventorySystemMatrix();
+      break;
+    case 'menu':
+      if (JSON.stringify(value) === JSON.stringify(DB.menu)) return;
+      DB.menu = value;
+      localStorage.setItem('idc_menu', JSON.stringify(value));
+      renderMenuManagementList();
+      if (document.getElementById('menu-items-container')) {
+        renderMenuCategorySelectors();
+        renderPOSGridItems();
+      }
+      break;
+    case 'categories':
+      if (JSON.stringify(value) === JSON.stringify(DB.categories)) return;
+      DB.categories = value;
+      localStorage.setItem('idc_menu_categories', JSON.stringify(value));
+      if (document.getElementById('menu-items-container')) {
+        renderMenuCategorySelectors();
+        renderPOSGridItems();
+      }
+      break;
+    case 'billHistory':
+      if (JSON.stringify(value) === JSON.stringify(DB.billHistory)) return;
+      DB.billHistory = value;
+      localStorage.setItem('idc_bill_history', JSON.stringify(value));
+      if (document.getElementById('sec-reports')?.classList.contains('active')) {
+        renderSalesReport();
+      }
+      break;
+    case 'reports': {
+      const { totalRevenue = 0, billCount = 0, cashTotal = 0, cardTotal = 0, upiTotal = 0 } = value || {};
+      const remote = { totalRevenue, billCount, cashTotal, cardTotal, upiTotal };
+      if (JSON.stringify(remote) === JSON.stringify(DB.reports)) return;
+      DB.reports = remote;
+      localStorage.setItem('idc_reports', JSON.stringify(remote));
+      calculateDashboardMetrics();
+      break;
+    }
+    case 'passwords':
+      if (JSON.stringify(value) === JSON.stringify(DB.passwords)) return;
+      DB.passwords = value;
+      localStorage.setItem('idc_passwords', JSON.stringify(value));
+      break;
+    case 'kotCounter':
+      if (value > DB.kotCounter) {
+        DB.kotCounter = value;
+        localStorage.setItem('idc_kot_counter', JSON.stringify(value));
+      }
+      break;
+    case 'billCounter':
+      if (value > DB.billCounter) {
+        DB.billCounter = value;
+        localStorage.setItem('idc_bill_counter', JSON.stringify(value));
+      }
+      break;
+  }
+}
+
+function _initSync() {
+  _setSyncStatus('⚪', 'Local sync: connecting…');
+  if (typeof io === 'undefined') {
+    _setSyncStatus('🔴', 'Local sync: server not found — open this page using the server address (e.g. http://<PC-LAN-IP>:3000), not as a local file.');
+    return;
+  }
+
+  const socket = io();
+  window._socket = socket;
+
+  socket.on('connect', () => {
+    _syncReady = true;
+    _setSyncStatus('🟢', 'Local sync: live — connected to ' + window.location.host);
+  });
+
+  socket.on('disconnect', () => {
+    _syncReady = false;
+    _setSyncStatus('🔴', 'Local sync: disconnected — retrying…');
+  });
+
+  socket.on('connect_error', err => {
+    _syncReady = false;
+    _setSyncStatus('🔴', 'Local sync error: ' + err.message);
+  });
+
+  // Full snapshot sent right after connecting (and after every reconnect)
+  socket.on('state', remoteState => {
+    Object.keys(remoteState).forEach(field => _applyField(field, remoteState[field]));
+  });
+
+  // Live updates pushed whenever another device saves something
+  socket.on('fieldUpdate', ({ field, value }) => _applyField(field, value));
+
+  console.log('✓ Local sync layer initialised');
+}
+
+window.addEventListener('DOMContentLoaded', _initSync);
+
+const DB = {
+  currentUser: null,
+  currentRole: 'Owner',
+  passwords: getSavedModel('idc_passwords', { Owner: '1234', Cashier: '5555', Manager: '7777', 'Captain Geeta': '1111', 'Captain Lata': '2222', Kitchen: '3333' }),
+  orderItems: [], 
+  orderType: 'dine-in',
+  selectedPayment: 'Cash',
+  activeTable: '', 
+  selectedControlTableId: '',
+  
+  // Historical Report Metrics Sub-ledger
+  reports: getSavedModel('idc_reports', {
+    totalRevenue: 0,
+    billCount: 0,
+    cashTotal: 0,
+    cardTotal: 0,
+    upiTotal: 0
+  }),
+
+  // Per-bill log used to compile Weekly / Monthly reports
+  billHistory: getSavedModel('idc_bill_history', [
+    { billId: 'INV-0001', dateTime: '2026-06-19T13:10:00.000Z', subtotal: 620, gst: 31, total: 651, paymentMethod: 'Cash' },
+    { billId: 'INV-0002', dateTime: '2026-06-19T19:45:00.000Z', subtotal: 980, gst: 49, total: 1029, paymentMethod: 'UPI' },
+    { billId: 'INV-0003', dateTime: '2026-06-18T13:30:00.000Z', subtotal: 540, gst: 27, total: 567, paymentMethod: 'Card' },
+    { billId: 'INV-0004', dateTime: '2026-06-17T20:05:00.000Z', subtotal: 1150, gst: 58, total: 1208, paymentMethod: 'Cash' },
+    { billId: 'INV-0005', dateTime: '2026-06-14T12:50:00.000Z', subtotal: 760, gst: 38, total: 798, paymentMethod: 'UPI' },
+    { billId: 'INV-0006', dateTime: '2026-06-10T19:20:00.000Z', subtotal: 890, gst: 45, total: 935, paymentMethod: 'Card' }
+  ]),
+
+  tables: getSavedModel('idc_tables', [
+    {id:'T-01', seats:2, status:'available', waiter: '', amount:0, items:[]},
+    {id:'T-02', seats:4, status:'occupied', waiter: 'Rahul Sharma', amount:966, items:[{id:102, name:'Butter Chicken Loaded', price:340, qty:2}, {id:104, name:'Garlic Butter Naan Flat', price:60, qty:4}]},
+    {id:'T-03', seats:4, status:'occupied', waiter: 'Amit Patel', amount:441, items:[{id:103, name:'Dal Makhani Slow Cook', price:240, qty:1}, {id:109, name:'Mango Lassi Creamy Yogurt', price:80, qty:2}]},
+    {id:'T-04', seats:6, status:'reserved', waiter: '', amount:0, items:[]},
+    {id:'T-05', seats:4, status:'occupied', waiter: 'Priya Singh', amount:389, items:[{id:101, name:'Paneer Tikka Masala', price:280, qty:1}, {id:105, name:'Tandoori Roti Whole', price:30, qty:3}]},
+    {id:'T-06', seats:2, status:'available', waiter: '', amount:0, items:[]},
+    {id:'T-07', seats:4, status:'cleaning', waiter: '', amount:0, items:[]},
+    {id:'T-08', seats:8, status:'available', waiter: '', amount:0, items:[]}
+  ]),
+
+    menu: getSavedModel('idc_menu', [
+    {id:2001,name:'Manchow Soup',price:95,cat:'soup',type:'veg'},
+    {id:2002,name:'Hot & Sour Soup',price:95,cat:'soup',type:'veg'},
+    {id:2003,name:'Sweet Corn Soup',price:95,cat:'soup',type:'veg'},
+    {id:2004,name:'Burnt Garlic Soup',price:100,cat:'soup',type:'veg'},
+    {id:2005,name:'Lemon Coriander Soup',price:100,cat:'soup',type:'veg'},
+    {id:2006,name:'Cream of Tomato',price:90,cat:'soup',type:'veg'},
+    {id:2007,name:'Cream of Spinach',price:100,cat:'soup',type:'veg'},
+    {id:2008,name:'Cream of Mushroom',price:100,cat:'soup',type:'veg'},
+    {id:2009,name:'Fry Papad',price:30,cat:'papad',type:'veg'},
+    {id:2010,name:'Roasted Papad',price:30,cat:'papad',type:'veg'},
+    {id:2011,name:'Masala Papad',price:45,cat:'papad',type:'veg'},
+    {id:2012,name:'Green Salad',price:70,cat:'papad',type:'veg'},
+    {id:2013,name:'Veg Raita',price:70,cat:'raita',type:'veg'},
+    {id:2014,name:'Bundi Raita',price:80,cat:'raita',type:'veg'},
+    {id:2015,name:'Pineapple Raita',price:90,cat:'raita',type:'veg'},
+    {id:2016,name:'Curd',price:50,cat:'raita',type:'veg'},
+    {id:2017,name:'Sweet Lassi',price:60,cat:'raita',type:'veg'},
+    {id:2018,name:'Salted Lassi',price:60,cat:'raita',type:'veg'},
+    {id:2019,name:'Butter Milk',price:40,cat:'raita',type:'veg'},
+    {id:2020,name:'Masala Butter Milk',price:45,cat:'raita',type:'veg'},
+    {id:2021,name:'Veg Crispy',price:170,cat:'starter',type:'veg'},
+    {id:2022,name:'Veg 65',price:170,cat:'starter',type:'veg'},
+    {id:2023,name:'Veg Manchurian',price:170,cat:'starter',type:'veg'},
+    {id:2024,name:'Paneer Chilly',price:210,cat:'starter',type:'veg'},
+    {id:2025,name:'Paneer Crispy',price:210,cat:'starter',type:'veg'},
+    {id:2026,name:'Paneer Manchurian',price:200,cat:'starter',type:'veg'},
+    {id:2027,name:'Paneer 65',price:210,cat:'starter',type:'veg'},
+    {id:2028,name:'Paneer Schezwan',price:220,cat:'starter',type:'veg'},
+    {id:2029,name:'Babycorn Chilly',price:200,cat:'starter',type:'veg'},
+    {id:2030,name:'Babycorn Manchurian',price:190,cat:'starter',type:'veg'},
+    {id:2031,name:'Gobi Manchurian',price:170,cat:'starter',type:'veg'},
+    {id:2032,name:'Gobi 65',price:180,cat:'starter',type:'veg'},
+    {id:2033,name:'Honey Chilly Potato',price:190,cat:'starter',type:'veg'},
+    {id:2034,name:'Chilli Garlic Potato',price:190,cat:'starter',type:'veg'},
+    {id:2035,name:'French Fries',price:110,cat:'starter',type:'veg'},
+    {id:2036,name:'Peri-Peri French Fries',price:140,cat:'starter',type:'veg'},
+    {id:2037,name:'Idly Chilly',price:190,cat:'starter',type:'veg'},
+    {id:2038,name:'Peri-Peri Bullet Idly',price:200,cat:'starter',type:'veg'},
+    {id:2039,name:'Paneer Tikka',price:210,cat:'tandoor',type:'veg'},
+    {id:2040,name:'Paneer Pahadi Tikka',price:230,cat:'tandoor',type:'veg'},
+    {id:2041,name:'Paneer Banjara Tikka',price:220,cat:'tandoor',type:'veg'},
+    {id:2042,name:'Hill Top Paneer',price:220,cat:'tandoor',type:'veg'},
+    {id:2043,name:'Tandoori Gobi',price:190,cat:'tandoor',type:'veg'},
+    {id:2044,name:'Tandoori Mushroom',price:200,cat:'tandoor',type:'veg'},
+    {id:2045,name:'Tandoori Aaloo',price:180,cat:'tandoor',type:'veg'},
+    {id:2046,name:'Stuffed Potato',price:190,cat:'tandoor',type:'veg'},
+    {id:2047,name:'Hara Bhara Kabab',price:210,cat:'tandoor',type:'veg'},
+    {id:2048,name:'Veg Hakka Noodles',price:160,cat:'noodles',type:'veg'},
+    {id:2049,name:'Veg Schezwan Noodles',price:170,cat:'noodles',type:'veg'},
+    {id:2050,name:'Burnt Garlic Noodles',price:180,cat:'noodles',type:'veg'},
+    {id:2051,name:'Chilli Garlic Noodles',price:180,cat:'noodles',type:'veg'},
+    {id:2052,name:'Triple Schezwan Noodles',price:190,cat:'noodles',type:'veg'},
+    {id:2053,name:'Veg Fried Rice',price:160,cat:'noodles',type:'veg'},
+    {id:2054,name:'Veg Schezwan Fried Rice',price:170,cat:'noodles',type:'veg'},
+    {id:2055,name:'Triple Schezwan Fried Rice',price:190,cat:'noodles',type:'veg'},
+    {id:2056,name:'Mix Fried Rice',price:200,cat:'noodles',type:'veg'},
+    {id:2057,name:'Paneer Fried Rice',price:190,cat:'noodles',type:'veg'},
+    {id:2058,name:'Mix Veg',price:160,cat:'main',type:'veg'},
+    {id:2059,name:'Veg Kadhai',price:160,cat:'main',type:'veg'},
+    {id:2060,name:'Veg Kolhapuri',price:160,cat:'main',type:'veg'},
+    {id:2061,name:'Veg Handi',price:170,cat:'main',type:'veg'},
+    {id:2062,name:'Veg Korma',price:170,cat:'main',type:'veg'},
+    {id:2063,name:'Veg Hyderabadi',price:170,cat:'main',type:'veg'},
+    {id:2064,name:'Veg Tiranga',price:170,cat:'main',type:'veg'},
+    {id:2065,name:'Paneer Butter Masala',price:190,cat:'main',type:'veg'},
+    {id:2066,name:'Paneer Kadhai',price:190,cat:'main',type:'veg'},
+    {id:2067,name:'Paneer Kolhapuri',price:190,cat:'main',type:'veg'},
+    {id:2068,name:'Paneer Matar',price:180,cat:'main',type:'veg'},
+    {id:2069,name:'Paneer Tikka Masala',price:200,cat:'main',type:'veg'},
+    {id:2070,name:'Paneer Handi',price:190,cat:'main',type:'veg'},
+    {id:2071,name:'Paneer Lababdar',price:210,cat:'main',type:'veg'},
+    {id:2072,name:'Palak Paneer',price:200,cat:'main',type:'veg'},
+    {id:2073,name:'Kaju Paneer',price:200,cat:'main',type:'veg'},
+    {id:2074,name:'Kaju Masala',price:180,cat:'main',type:'veg'},
+    {id:2075,name:'Kaju Kolhapuri',price:180,cat:'main',type:'veg'},
+    {id:2076,name:'Methi Masala',price:160,cat:'main',type:'veg'},
+    {id:2077,name:'Methi Lasooni',price:160,cat:'main',type:'veg'},
+    {id:2078,name:'Lasooni Palak',price:180,cat:'main',type:'veg'},
+    {id:2079,name:'Sabji Navratan',price:200,cat:'main',type:'veg'},
+    {id:2080,name:'Do Ratan',price:200,cat:'main',type:'veg'},
+    {id:2081,name:'Sev Bhaji',price:160,cat:'main',type:'veg'},
+    {id:2082,name:'Tawa Besan',price:160,cat:'main',type:'veg'},
+    {id:2083,name:'Tomato Chutney',price:150,cat:'main',type:'veg'},
+    {id:2084,name:'Thecha',price:100,cat:'main',type:'veg'},
+    {id:2085,name:'Singhdanadana Chutney',price:120,cat:'main',type:'veg'},
+    {id:2086,name:'Akkha Masoor',price:160,cat:'main',type:'veg'},
+    {id:2087,name:'Dal Fry',price:130,cat:'main',type:'veg'},
+    {id:2088,name:'Dal Tadka',price:140,cat:'main',type:'veg'},
+    {id:2089,name:'Dal Methi',price:140,cat:'main',type:'veg'},
+    {id:2090,name:'Dal Kolhapuri',price:150,cat:'main',type:'veg'},
+    {id:2091,name:'Tandoori Roti',price:20,cat:'bread',type:'veg'},
+    {id:2092,name:'Butter Roti',price:25,cat:'bread',type:'veg'},
+    {id:2093,name:'Naan',price:35,cat:'bread',type:'veg'},
+    {id:2094,name:'Butter Naan',price:40,cat:'bread',type:'veg'},
+    {id:2095,name:'Butter Garlic Naan',price:55,cat:'bread',type:'veg'},
+    {id:2096,name:'Kulcha',price:30,cat:'bread',type:'veg'},
+    {id:2097,name:'Butter Kulcha',price:35,cat:'bread',type:'veg'},
+    {id:2098,name:'Lachha Paratha',price:40,cat:'bread',type:'veg'},
+    {id:2099,name:'Aaloo Paratha',price:80,cat:'bread',type:'veg'},
+    {id:2100,name:'Paneer Paratha',price:90,cat:'bread',type:'veg'},
+    {id:2101,name:'Steam Rice',price:90,cat:'rice',type:'veg'},
+    {id:2102,name:'Jeera Rice',price:140,cat:'rice',type:'veg'},
+    {id:2103,name:'Masala Rice',price:160,cat:'rice',type:'veg'},
+    {id:2104,name:'Dal Khichdi',price:150,cat:'rice',type:'veg'},
+    {id:2105,name:'Veg Pulao',price:160,cat:'rice',type:'veg'},
+    {id:2106,name:'Ghee Rice',price:160,cat:'rice',type:'veg'},
+    {id:2107,name:'Curd Rice',price:130,cat:'rice',type:'veg'},
+    {id:2108,name:'Lemon Rice',price:150,cat:'rice',type:'veg'},
+    {id:2109,name:'Veg Biryani',price:170,cat:'rice',type:'veg'},
+    {id:2110,name:'Cold Coffee',price:90,cat:'beverage',type:'veg'},
+    {id:2111,name:'Chocolate Milkshake',price:100,cat:'beverage',type:'veg'},
+    {id:2112,name:'Butterscotch Milkshake',price:110,cat:'beverage',type:'veg'},
+    {id:2113,name:'Strawberry Milkshake',price:110,cat:'beverage',type:'veg'},
+    {id:2114,name:'Vanilla Milkshake',price:110,cat:'beverage',type:'veg'},
+    {id:2115,name:'Oreo Milkshake',price:110,cat:'beverage',type:'veg'},
+    {id:2116,name:'Virgin Mojito',price:90,cat:'mocktail',type:'veg'},
+    {id:2117,name:'Mint Mojito',price:90,cat:'mocktail',type:'veg'},
+    {id:2118,name:'Kiwi Mojito',price:90,cat:'mocktail',type:'veg'},
+    {id:2119,name:'Blue Lagoon Mocktail',price:100,cat:'mocktail',type:'veg'},
+    {id:2120,name:'Blueberry Mocktail',price:100,cat:'mocktail',type:'veg'},
+    {id:2121,name:'Pineapple Mocktail',price:100,cat:'mocktail',type:'veg'},
+    {id:2122,name:'Gulab Jamun',price:90,cat:'dessert',type:'veg'},
+    {id:2123,name:'Brownie with Ice Cream',price:130,cat:'dessert',type:'veg'},
+    {id:2124,name:'Fruit Custard',price:100,cat:'dessert',type:'veg'},
+    {id:2125,name:'Water Bottle 1 Litre',price:20,cat:'water',type:'veg'},
+    {id:2126,name:'Water Bottle 2 Litre',price:30,cat:'water',type:'veg'},
+    {id:3001,name:'Plain Tatte Idly',price:60,cat:'tiffin',type:'veg'},
+    {id:3002,name:'Ghee Tatte Idly',price:80,cat:'tiffin',type:'veg'},
+    {id:3003,name:'Ghee Masala Tatte Idly',price:105,cat:'tiffin',type:'veg'},
+    {id:3004,name:'Idly (2 pcs)',price:60,cat:'tiffin',type:'veg'},
+    {id:3005,name:'Rava Idly',price:75,cat:'tiffin',type:'veg'},
+    {id:3006,name:'Plain Dosa',price:90,cat:'tiffin',type:'veg'},
+    {id:3007,name:'Pudi Dosa',price:110,cat:'tiffin',type:'veg'},
+    {id:3008,name:'Masala Dosa',price:120,cat:'tiffin',type:'veg'},
+    {id:3009,name:'Ghee Plain Dosa',price:125,cat:'tiffin',type:'veg'},
+    {id:3010,name:'Butter Plain Dosa',price:125,cat:'tiffin',type:'veg'},
+    {id:3011,name:'Ghee Pudi Dosa',price:135,cat:'tiffin',type:'veg'},
+    {id:3012,name:'Butter Pudi Dosa',price:135,cat:'tiffin',type:'veg'},
+    {id:3013,name:'Ghee Masala Dosa',price:140,cat:'tiffin',type:'veg'},
+    {id:3014,name:'Butter Masala Dosa',price:140,cat:'tiffin',type:'veg'},
+    {id:3015,name:'Choice of Rice',price:90,cat:'tiffin',type:'veg'},
+    {id:3016,name:'Onion Uttappam',price:125,cat:'tiffin',type:'veg'},
+    {id:3017,name:'Tomato Uttappam',price:125,cat:'tiffin',type:'veg'},
+    {id:3018,name:'Set Dosa',price:130,cat:'tiffin',type:'veg'},
+    {id:3019,name:'Ghee Set Dosa',price:135,cat:'tiffin',type:'veg'},
+    {id:3020,name:'Open Butter Masala Dosa',price:135,cat:'tiffin',type:'veg'},
+    {id:3021,name:'Garlic Masala Dosa',price:100,cat:'tiffin',type:'veg'},
+    {id:3022,name:'Khali Dosa (1 pc)',price:60,cat:'tiffin',type:'veg'},
+    {id:3023,name:'Khali Dosa (2 pcs)',price:100,cat:'tiffin',type:'veg'},
+    {id:3024,name:'Ragi Dosa (1 pc)',price:60,cat:'tiffin',type:'veg'},
+    {id:3025,name:'Ragi Dosa (2 pcs)',price:100,cat:'tiffin',type:'veg'},
+    {id:3026,name:'Ghee Khali Dosa (1 pc)',price:90,cat:'tiffin',type:'veg'},
+    {id:3027,name:'Ghee Khali Dosa (2 pcs)',price:140,cat:'tiffin',type:'veg'},
+    {id:3028,name:'Filter Coffee',price:40,cat:'tiffin',type:'veg'},
+    {id:3029,name:'Milk Tea',price:30,cat:'tiffin',type:'veg'},
+    {id:3030,name:'Organic Jaggery Coffee',price:50,cat:'tiffin',type:'veg'},
+    {id:3031,name:'Horlicks',price:40,cat:'tiffin',type:'veg'},
+    {id:3032,name:'Boost',price:40,cat:'tiffin',type:'veg'},
+    {id:3033,name:'Badam Milk',price:40,cat:'tiffin',type:'veg'},
+    {id:3034,name:'Water Bottle (1 L)',price:20,cat:'tiffin',type:'veg'},
+    {id:3035,name:'Water Bottle (500 ml)',price:10,cat:'tiffin',type:'veg'},
+    {id:3036,name:'Lemon Rice',price:100,cat:'tiffin',type:'veg'},
+    {id:3037,name:'Curd Rice',price:75,cat:'tiffin',type:'veg'},
+    {id:3038,name:'Puliyogare',price:80,cat:'tiffin',type:'veg'},
+    {id:3039,name:'Bisibelebath',price:110,cat:'tiffin',type:'veg'},
+    {id:3040,name:'Mini Meals',price:120,cat:'tiffin',type:'veg'},
+    {id:3041,name:'Combo Rice',price:140,cat:'tiffin',type:'veg'},
+    {id:3042,name:'South Indian Meal',price:150,cat:'tiffin',type:'veg'},
+    {id:3043,name:'Rava Plain Dosa',price:120,cat:'tiffin',type:'veg'},
+    {id:3044,name:'Rava Masala Dosa',price:130,cat:'tiffin',type:'veg'},
+    {id:3045,name:'Rava Onion Dosa',price:130,cat:'tiffin',type:'veg'},
+    {id:3046,name:'Akki Rotti',price:110,cat:'tiffin',type:'veg'},
+    {id:3047,name:'Ragi Rotti',price:110,cat:'tiffin',type:'veg'},
+    {id:3048,name:'Masala Vada',price:40,cat:'tiffin',type:'veg'},
+    {id:3049,name:'Maddur Vada',price:40,cat:'tiffin',type:'veg'},
+    {id:3050,name:'Pudi Rice',price:130,cat:'tiffin',type:'veg'}
+  ]),
+
+  categories: getSavedModel('idc_menu_categories', {
+    all:'✨ All Menu',
+    tiffin:'🍽️ Tiffins',
+    soup:'🍲 Soups',
+    papad:'🥗 Papad & Salad',
+    raita:'🥛 Raita & Lassi',
+    starter:'🥡 Chinese Starters',
+    tandoor:'🔥 Tandoor',
+    noodles:'🍜 Noodles & Rice',
+    main:'🍛 Indian Main Course',
+    bread:'🫓 Roti & Naan',
+    rice:'🍚 Indian Rice',
+    beverage:'🥤 Creamy Classic',
+    mocktail:'🍹 Mocktails',
+    dessert:'🍨 Desserts',
+    water:'💧 Water Bottle'
+  }),
+
+  inventory: getSavedModel('idc_inventory', [
+    {name:'Premium Shahi Paneer Cheese', stock:42, max:50, unit:'kg'},
+    {name:'Fresh Poultry Chicken Cut', stock:8, max:40, unit:'kg'},
+    {name:'Dehradun Basmati Long Rice', stock:120, max:150, unit:'kg'},
+    {name:'Amul Pasteurized Cream Butter', stock:18, max:20, unit:'kg'},
+    {name:'Refined Fine Wheat Flour (Maida)', stock:85, max:100, unit:'kg'}
+  ]),
+
+  staff: getSavedModel('idc_staff', [
+    {id: 1, name: 'Rahul Sharma', role: 'Steward', status: 'Active', punchIn: '09:15 AM', punchOut: '-', totalHours: '6.5 hrs'},
+    {id: 2, name: 'Amit Patel', role: 'Steward', status: 'Active', punchIn: '10:00 AM', punchOut: '-', totalHours: '5.7 hrs'},
+    {id: 3, name: 'Priya Singh', role: 'Steward', status: 'Active', punchIn: '11:30 AM', punchOut: '-', totalHours: '4.2 hrs'},
+    {id: 4, name: 'Vikram Malhotra', role: 'Kitchen Chef', status: 'Active', punchIn: '08:00 AM', punchOut: '-', totalHours: '7.8 hrs'},
+    {id: 5, name: 'Suresh Kumar', role: 'Cashier Standby', status: 'Offline', punchIn: '-', punchOut: '-', totalHours: '0.0 hrs'}
+  ]),
+
+  kot: getSavedModel('idc_kot', [
+    { id: 'KOT-001', tableId: 'T-02', waiter: 'Rahul Sharma', status: 'prep', time: '02:14 PM', items: [{name:'Butter Chicken Loaded', qty:2},{name:'Garlic Butter Naan Flat', qty:4}] },
+    { id: 'KOT-002', tableId: 'T-03', waiter: 'Amit Patel', status: 'new', time: '02:21 PM', items: [{name:'Dal Makhani Slow Cook', qty:1},{name:'Mango Lassi Creamy Yogurt', qty:2}] },
+    { id: 'KOT-003', tableId: 'T-05', waiter: 'Priya Singh', status: 'ready', time: '02:08 PM', items: [{name:'Paneer Tikka Masala', qty:1},{name:'Tandoori Roti Whole', qty:3}] }
+  ]),
+  kotCounter: getSavedModel('idc_kot_counter', 4),
+  billCounter: getSavedModel('idc_bill_counter', 7),
+  onlineOrders: getSavedModel('idc_online_orders', [])
+};
+
+// ── TIFFIN MIGRATION: inject category + items if not already present ──
+(function patchTiffinData() {
+  // 1. Patch category
+  if (!DB.categories['tiffin']) {
+    const patched = { all: DB.categories['all'], tiffin: '🍽️ Tiffins' };
+    Object.keys(DB.categories).forEach(k => { if (k !== 'all') patched[k] = DB.categories[k]; });
+    DB.categories = patched;
+    saveModel('idc_menu_categories', DB.categories);
+  }
+
+  // 2. Patch menu items — only add ones not already there
+  const existingIds = new Set((DB.menu || []).map(i => i.id));
+  const tiffinItems = [
+    {id:3001,name:'Plain Tatte Idly',price:60,cat:'tiffin',type:'veg'},
+    {id:3002,name:'Ghee Tatte Idly',price:80,cat:'tiffin',type:'veg'},
+    {id:3003,name:'Ghee Masala Tatte Idly',price:105,cat:'tiffin',type:'veg'},
+    {id:3004,name:'Idly (2 pcs)',price:60,cat:'tiffin',type:'veg'},
+    {id:3005,name:'Rava Idly',price:75,cat:'tiffin',type:'veg'},
+    {id:3006,name:'Plain Dosa',price:90,cat:'tiffin',type:'veg'},
+    {id:3007,name:'Pudi Dosa',price:110,cat:'tiffin',type:'veg'},
+    {id:3008,name:'Masala Dosa',price:120,cat:'tiffin',type:'veg'},
+    {id:3009,name:'Ghee Plain Dosa',price:125,cat:'tiffin',type:'veg'},
+    {id:3010,name:'Butter Plain Dosa',price:125,cat:'tiffin',type:'veg'},
+    {id:3011,name:'Ghee Pudi Dosa',price:135,cat:'tiffin',type:'veg'},
+    {id:3012,name:'Butter Pudi Dosa',price:135,cat:'tiffin',type:'veg'},
+    {id:3013,name:'Ghee Masala Dosa',price:140,cat:'tiffin',type:'veg'},
+    {id:3014,name:'Butter Masala Dosa',price:140,cat:'tiffin',type:'veg'},
+    {id:3015,name:'Choice of Rice',price:90,cat:'tiffin',type:'veg'},
+    {id:3016,name:'Onion Uttappam',price:125,cat:'tiffin',type:'veg'},
+    {id:3017,name:'Tomato Uttappam',price:125,cat:'tiffin',type:'veg'},
+    {id:3018,name:'Set Dosa',price:130,cat:'tiffin',type:'veg'},
+    {id:3019,name:'Ghee Set Dosa',price:135,cat:'tiffin',type:'veg'},
+    {id:3020,name:'Open Butter Masala Dosa',price:135,cat:'tiffin',type:'veg'},
+    {id:3021,name:'Garlic Masala Dosa',price:100,cat:'tiffin',type:'veg'},
+    {id:3022,name:'Khali Dosa (1 pc)',price:60,cat:'tiffin',type:'veg'},
+    {id:3023,name:'Khali Dosa (2 pcs)',price:100,cat:'tiffin',type:'veg'},
+    {id:3024,name:'Ragi Dosa (1 pc)',price:60,cat:'tiffin',type:'veg'},
+    {id:3025,name:'Ragi Dosa (2 pcs)',price:100,cat:'tiffin',type:'veg'},
+    {id:3026,name:'Ghee Khali Dosa (1 pc)',price:90,cat:'tiffin',type:'veg'},
+    {id:3027,name:'Ghee Khali Dosa (2 pcs)',price:140,cat:'tiffin',type:'veg'},
+    {id:3028,name:'Filter Coffee',price:40,cat:'tiffin',type:'veg'},
+    {id:3029,name:'Milk Tea',price:30,cat:'tiffin',type:'veg'},
+    {id:3030,name:'Organic Jaggery Coffee',price:50,cat:'tiffin',type:'veg'},
+    {id:3031,name:'Horlicks',price:40,cat:'tiffin',type:'veg'},
+    {id:3032,name:'Boost',price:40,cat:'tiffin',type:'veg'},
+    {id:3033,name:'Badam Milk',price:40,cat:'tiffin',type:'veg'},
+    {id:3034,name:'Water Bottle (1 L)',price:20,cat:'tiffin',type:'veg'},
+    {id:3035,name:'Water Bottle (500 ml)',price:10,cat:'tiffin',type:'veg'},
+    {id:3036,name:'Lemon Rice',price:100,cat:'tiffin',type:'veg'},
+    {id:3037,name:'Curd Rice',price:75,cat:'tiffin',type:'veg'},
+    {id:3038,name:'Puliyogare',price:80,cat:'tiffin',type:'veg'},
+    {id:3039,name:'Bisibelebath',price:110,cat:'tiffin',type:'veg'},
+    {id:3040,name:'Mini Meals',price:120,cat:'tiffin',type:'veg'},
+    {id:3041,name:'Combo Rice',price:140,cat:'tiffin',type:'veg'},
+    {id:3042,name:'South Indian Meal',price:150,cat:'tiffin',type:'veg'},
+    {id:3043,name:'Rava Plain Dosa',price:120,cat:'tiffin',type:'veg'},
+    {id:3044,name:'Rava Masala Dosa',price:130,cat:'tiffin',type:'veg'},
+    {id:3045,name:'Rava Onion Dosa',price:130,cat:'tiffin',type:'veg'},
+    {id:3046,name:'Akki Rotti',price:110,cat:'tiffin',type:'veg'},
+    {id:3047,name:'Ragi Rotti',price:110,cat:'tiffin',type:'veg'},
+    {id:3048,name:'Masala Vada',price:40,cat:'tiffin',type:'veg'},
+    {id:3049,name:'Maddur Vada',price:40,cat:'tiffin',type:'veg'},
+    {id:3050,name:'Pudi Rice',price:130,cat:'tiffin',type:'veg'}
+  ];
+  const toAdd = tiffinItems.filter(i => !existingIds.has(i.id));
+  if (toAdd.length > 0) {
+    DB.menu = (DB.menu || []).concat(toAdd);
+    saveModel('idc_menu', DB.menu);
+  }
+})();
+
+let selectedMenuCategory = 'all';
+
+// ── ACCESS CONTROL: roles & sections blocked from Inventory Stock and Sales Reports ──
+const RESTRICTED_ROLES = ['Captain Geeta', 'Captain Lata', 'Kitchen'];
+const RESTRICTED_SECTIONS = ['inventory', 'reports', 'menu-manage'];
+
+// ── TOAST MESSAGES EMITTER SYSTEM ──
+function showToast(msg, type='info') {
+  const container = document.getElementById('toast-container');
+  const toast = document.createElement('div');
+  toast.className = `toast toast-${type}`;
+  toast.innerText = msg;
+  container.appendChild(toast);
+  setTimeout(() => {
+    toast.style.animation = 'slideIn 0.2s ease reverse';
+    setTimeout(() => toast.remove(), 200);
+  }, 3500);
+}
+
+// ── SECURITY SYSTEM TERMINAL AUTHENTICATION ──
+function setRole(role, element) {
+  DB.currentRole = role;
+  document.querySelectorAll('.role-option').forEach(el => el.classList.remove('active'));
+  element.classList.add('active');
+}
+
+function login() {
+  const pin = document.getElementById('auth-pass').value;
+  const accuratePassword = DB.passwords[DB.currentRole];
+  
+  if(pin === accuratePassword) {
+    document.getElementById('auth-screen').style.display = 'none';
+    document.getElementById('app').style.display = 'flex';
+    
+    const displayMap = {
+      'Owner':         { initials: 'OW', name: 'Admin' },
+      'Manager':       { initials: 'MG', name: 'Manager' },
+      'Captain Geeta': { initials: 'CG', name: 'Captain Geeta' },
+      'Captain Lata':  { initials: 'CL', name: 'Captain Lata' },
+      'Kitchen':       { initials: 'KT', name: 'Kitchen Staff' }
+    };
+    const displayInfo = displayMap[DB.currentRole] || { initials: 'CS', name: 'Staff Station' };
+    document.getElementById('user-initials').innerText = displayInfo.initials;
+    document.getElementById('user-display-name').innerText = displayInfo.name;
+    document.getElementById('user-display-role').innerText = `${DB.currentRole}  Mode`;
+    
+    const ownerNavSection = document.getElementById('sidebar-owner-controls');
+    const securityNavItem = document.getElementById('nav-security');
+    if (DB.currentRole === 'Owner' || DB.currentRole === 'Manager') {
+        ownerNavSection.style.display = 'block';
+    } else {
+        ownerNavSection.style.display = 'none';
+    }
+    // Manager cannot access Password Reset or Fresh Start
+    if (DB.currentRole === 'Manager') {
+        securityNavItem.style.display = 'none';
+    } else {
+        securityNavItem.style.display = '';
+    }
+    // Fresh Start is Owner-only
+    const freshStartCard = document.getElementById('card-fresh-start');
+    if (freshStartCard) {
+        freshStartCard.style.display = DB.currentRole === 'Owner' ? '' : 'none';
+    }
+
+    // Captains & Kitchen are blocked from Inventory Stock and Sales Reports
+    const isRestricted = RESTRICTED_ROLES.includes(DB.currentRole);
+    const navInventoryItem = document.getElementById('nav-inventory');
+    const navReportsItem = document.getElementById('nav-reports');
+    if (navInventoryItem) navInventoryItem.style.display = isRestricted ? 'none' : '';
+    if (navReportsItem) navReportsItem.style.display = isRestricted ? 'none' : '';
+    
+    showToast(`Terminal unlocked as ${DB.currentRole}! System ready.`, 'success');
+    navigate('dashboard');
+    initializeTerminalEngine();
+  } else {
+    showToast('Invalid system security passcode credentials!', 'error');
+  }
+}
+
+function logout() {
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('auth-screen').style.display = 'flex';
+  document.getElementById('auth-pass').value = '';
+  showToast('Terminal session logged out successfully.', 'info');
+}
+
+// ── NAVIGATION ENGINE CONTROL ──
+function navigate(secId) {
+  // Hard block: Captains & Kitchen cannot reach Inventory Stock or Sales Reports,
+  // even via direct calls/URL hacks — not just hidden sidebar links.
+  if (RESTRICTED_ROLES.includes(DB.currentRole) && RESTRICTED_SECTIONS.includes(secId)) {
+    showToast('🚫 Access denied. Your role does not have permission to view this section.', 'error');
+    secId = 'dashboard';
+  }
+
+  document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+  
+  const targetedSec = document.getElementById(`sec-${secId}`);
+  const targetedNavItem = document.getElementById(`nav-${secId}`);
+  
+  if(targetedSec) targetedSec.classList.add('active');
+  if(targetedNavItem) targetedNavItem.classList.add('active');
+  
+  const titleMap = {
+    dashboard: 'Dashboard Overview Monitoring ',
+    tables: 'Restaurant Floor & Layout Map',
+    orders: ' Menu Ordering  & Kitchen Tickets',
+    kot: 'Kitchen Order Ticket (KOT) ',
+    inventory: 'Raw Material Ingredient Inventory ',
+    online: 'Online Orders — Swiggy & Zomato',
+    reports: 'Weekly & Monthly Sales Reports',
+    staff: 'Employee Attendance & Configuration ',
+    'menu-manage': 'Manage Menu — Add / Remove Dishes',
+    security: 'Secure Terminal & Passcodes'
+  };
+  document.getElementById('topbar-title').innerText = titleMap[secId] || 'System Hub';
+  if (secId === 'kot') renderKOTBoard();
+  if (secId === 'reports') renderSalesReport();
+  if (secId === 'online') { populateOnlineItemDropdown(); renderOnlineOrdersList(); }
+  if (secId === 'menu-manage') { renderMenuManageCategorySelectors(); renderMenuManagementList(); }
+}
+
+// ── REALTIME CLOCK MODULE ──
+function updateClock() {
+  const now = new Date();
+  document.getElementById('clock').innerText = now.toLocaleDateString('en-US', {
+    weekday: 'long', hour: '2-digit', minute: '2-digit', second: '2-digit'
+  });
+}
+setInterval(updateClock, 1000);
+
+// ── INITIALIZE TERMINAL APPLICATION ──
+function initializeTerminalEngine() {
+  renderTablesGridLayout();
+  populateTableWaiterSelectionLists();
+  populateTableDropdownSelector();
+  renderMenuCategorySelectors();
+  renderPOSGridItems();
+  renderInventorySystemMatrix();
+  calculateDashboardMetrics();
+  renderStaffManagementDirectory();
+}
+
+// ── DASHBOARD COMPILER & REPORT SYNC ──
+function calculateDashboardMetrics() {
+  // Compute today's figures from billHistory (accurate — not the all-time cumulative)
+  const todayStr = new Date().toDateString();
+  const todayBills = DB.billHistory.filter(b => new Date(b.dateTime).toDateString() === todayStr);
+  const todayRevenue = todayBills.reduce((sum, b) => sum + b.total, 0);
+  const todayBillCount = todayBills.length;
+
+  document.getElementById('stat-revenue').innerText = `₹${todayRevenue}`;
+  document.getElementById('stat-bill-count').innerText = `${todayBillCount} Bills`;
+  
+  let activeServed = DB.tables.filter(t => t.status === 'occupied').length;
+  document.getElementById('stat-active-tables').innerText = `${activeServed} / ${DB.tables.length}`;
+  
+  let activeStaff = DB.staff.filter(s => s.status === 'Active').length;
+  document.getElementById('stat-staff-count').innerText = `${activeStaff} / ${DB.staff.length}`;
+
+  // Today's payment breakdown from billHistory
+  const todayCash = todayBills.filter(b => b.paymentMethod === 'Cash').reduce((s, b) => s + b.total, 0);
+  const todayCard = todayBills.filter(b => b.paymentMethod === 'Card').reduce((s, b) => s + b.total, 0);
+  const todayUPI  = todayBills.filter(b => b.paymentMethod === 'UPI').reduce((s, b) => s + b.total, 0);
+  document.getElementById('report-cash').innerText = `₹${todayCash}`;
+  document.getElementById('report-card').innerText = `₹${todayCard}`;
+  document.getElementById('report-upi').innerText  = `₹${todayUPI}`;
+}
+
+function clearHistoricalData() {
+  if(confirm("Are you sure you want to completely flush all historical report records?")) {
+    DB.reports = { totalRevenue: 0, billCount: 0, cashTotal: 0, cardTotal: 0, upiTotal: 0 };
+    DB.billHistory = [];
+    saveModel('idc_reports', DB.reports);
+    saveModel('idc_bill_history', DB.billHistory);
+    calculateDashboardMetrics();
+    renderSalesReport();
+    if (document.getElementById('recent-bills-table-body')) renderRecentBillHistory();
+    showToast("Historical data matrices purged completely.", "info");
+  }
+}
+
+// ── FRESH START: wipe billing, KOT, reports, reset tables ──
+function freshStartReset() {
+  if (DB.currentRole !== 'Owner') {
+    showToast('Access denied. Only Owner can perform a fresh start.', 'error');
+    return;
+  }
+  if (!confirm("This will permanently clear all bills, KOT tickets, sales reports and reset all tables.\n\nPasswords, staff and inventory are kept.\n\nAre you sure?")) return;
+  if (!confirm("Final confirmation: Delete all order & billing data and start fresh?")) return;
+
+  // Clear reports & bill history
+  DB.reports = { totalRevenue: 0, billCount: 0, cashTotal: 0, cardTotal: 0, upiTotal: 0 };
+  DB.billHistory = [];
+  DB.billCounter = 1;
+  saveModel('idc_reports', DB.reports);
+  saveModel('idc_bill_history', DB.billHistory);
+  saveModel('idc_bill_counter', DB.billCounter);
+
+  // Clear all KOT tickets
+  DB.kot = [];
+  DB.kotCounter = 1;
+  DB.onlineOrders = [];
+  saveModel('idc_kot', DB.kot);
+  saveModel('idc_kot_counter', DB.kotCounter);
+  saveModel('idc_online_orders', DB.onlineOrders);
+
+  // Reset all tables to available with no orders
+  DB.tables = DB.tables.map(t => ({ ...t, status: t.status === 'reserved' ? 'available' : (t.status === 'cleaning' ? 'available' : (t.status === 'occupied' ? 'available' : t.status)), waiter: '', amount: 0, items: [] }));
+  DB.tables = DB.tables.map(t => ({ ...t, status: 'available' }));
+  saveModel('idc_tables', DB.tables);
+
+  // Reset active order state
+  DB.orderItems = [];
+  DB.activeTable = '';
+
+  // Refresh all UI
+  calculateDashboardMetrics();
+  renderSalesReport();
+  renderKOTBoard();
+  renderTablesGridLayout();
+  populateTableDropdownSelector();
+  populateTableWaiterSelectionLists();
+  if (document.getElementById('recent-bills-table-body')) renderRecentBillHistory();
+
+  showToast('✅ Fresh start complete! All billing data cleared. Ready for a new day.', 'success');
+}
+
+// ── WEEKLY / MONTHLY SALES REPORT ──
+let activeReportPeriod = 'weekly';
+
+function setReportPeriod(period) {
+  activeReportPeriod = period;
+  document.getElementById('report-tab-weekly').className = period === 'weekly' ? 'btn btn-orange btn-sm' : 'btn btn-ghost btn-sm';
+  document.getElementById('report-tab-monthly').className = period === 'monthly' ? 'btn btn-orange btn-sm' : 'btn btn-ghost btn-sm';
+  renderSalesReport();
+}
+
+function renderSalesReport() {
+  const now = new Date();
+  let rangeStart;
+  let rangeLabel;
+
+  if (activeReportPeriod === 'weekly') {
+    // Last 7 days including today
+    rangeStart = new Date(now);
+    rangeStart.setDate(now.getDate() - 6);
+    rangeStart.setHours(0, 0, 0, 0);
+    rangeLabel = `Last 7 Days (${rangeStart.toLocaleDateString('en-IN')} – ${now.toLocaleDateString('en-IN')})`;
+  } else {
+    // Current calendar month
+    rangeStart = new Date(now.getFullYear(), now.getMonth(), 1);
+    rangeLabel = `${now.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })}`;
+  }
+
+  const billsInRange = DB.billHistory.filter(b => new Date(b.dateTime) >= rangeStart && new Date(b.dateTime) <= now);
+
+  let revenue = 0, gst = 0, subtotal = 0, cash = 0, card = 0, upi = 0;
+  const byDay = {};
+
+  billsInRange.forEach(b => {
+    revenue += b.total;
+    gst += b.gst;
+    subtotal += b.subtotal;
+    if (b.paymentMethod === 'Cash') cash += b.total;
+    if (b.paymentMethod === 'Card') card += b.total;
+    if (b.paymentMethod === 'UPI') upi += b.total;
+
+    const dayKey = new Date(b.dateTime).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+    if (!byDay[dayKey]) byDay[dayKey] = { bills: 0, subtotal: 0, gst: 0, total: 0, sortKey: new Date(b.dateTime).setHours(0,0,0,0) };
+    byDay[dayKey].bills += 1;
+    byDay[dayKey].subtotal += b.subtotal;
+    byDay[dayKey].gst += b.gst;
+    byDay[dayKey].total += b.total;
+  });
+
+  document.getElementById('report-range-label').innerText = rangeLabel;
+  document.getElementById('rep-revenue').innerText = `₹${revenue}`;
+  document.getElementById('rep-bill-count').innerText = `${billsInRange.length}`;
+  document.getElementById('rep-gst').innerText = `₹${gst}`;
+  document.getElementById('rep-subtotal').innerText = `₹${subtotal}`;
+  document.getElementById('rep-cash').innerText = `₹${cash}`;
+  document.getElementById('rep-card').innerText = `₹${card}`;
+  document.getElementById('rep-upi').innerText = `₹${upi}`;
+
+  const tbody = document.getElementById('report-daywise-body');
+  const emptyState = document.getElementById('report-empty-state');
+  tbody.innerHTML = '';
+
+  const sortedDays = Object.keys(byDay).sort((a, b) => byDay[b].sortKey - byDay[a].sortKey);
+
+  if (sortedDays.length === 0) {
+    emptyState.style.display = 'block';
+  } else {
+    emptyState.style.display = 'none';
+    sortedDays.forEach(dayKey => {
+      const d = byDay[dayKey];
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${dayKey}</td>
+        <td style="text-align:right;">${d.bills}</td>
+        <td style="text-align:right;">₹${d.subtotal}</td>
+        <td style="text-align:right;">₹${d.gst}</td>
+        <td style="text-align:right; font-weight:700;">₹${d.total}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+}
+
+// ── EXPORT SALES REPORT TO EXCEL ──
+function exportReportToExcel() {
+  // If XLSX not yet loaded, wait up to 8 seconds for it
+  if (!window.XLSX) {
+    showToast("📦 Loading Excel library, please wait...", "info");
+    var waited = 0;
+    var waitInterval = setInterval(function() {
+      waited += 500;
+      if (window.XLSX) {
+        clearInterval(waitInterval);
+        exportReportToExcel();
+      } else if (waited >= 8000) {
+        clearInterval(waitInterval);
+        showToast("❌ Excel library failed to load. Please check your internet connection and try again.", "error");
+      }
+    }, 500);
+    return;
+  }
+  try {
+    if (!window.XLSX) { return; } // safety check
+
+    const now = new Date();
+    let rangeStart;
+    let rangeLabel;
+
+    if (activeReportPeriod === 'weekly') {
+      rangeStart = new Date(now);
+      rangeStart.setDate(now.getDate() - 6);
+      rangeStart.setHours(0, 0, 0, 0);
+      rangeLabel = `Weekly Report (${rangeStart.toLocaleDateString('en-IN')} – ${now.toLocaleDateString('en-IN')})`;
+    } else {
+      rangeStart = new Date(now.getFullYear(), now.getMonth(), 1);
+      rangeLabel = `Monthly Report (${now.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })})`;
+    }
+
+    const billsInRange = DB.billHistory.filter(b => new Date(b.dateTime) >= rangeStart && new Date(b.dateTime) <= now);
+
+    let revenue = 0, gst = 0, subtotal = 0, cash = 0, card = 0, upi = 0;
+    const byDay = {};
+
+    billsInRange.forEach(b => {
+      revenue += b.total;
+      gst += b.gst;
+      subtotal += b.subtotal;
+      if (b.paymentMethod === 'Cash') cash += b.total;
+      if (b.paymentMethod === 'Card') card += b.total;
+      if (b.paymentMethod === 'UPI') upi += b.total;
+
+      const dayKey = new Date(b.dateTime).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+      if (!byDay[dayKey]) byDay[dayKey] = { bills: 0, subtotal: 0, gst: 0, total: 0, sortKey: new Date(b.dateTime).setHours(0,0,0,0) };
+      byDay[dayKey].bills += 1;
+      byDay[dayKey].subtotal += b.subtotal;
+      byDay[dayKey].gst += b.gst;
+      byDay[dayKey].total += b.total;
+    });
+
+    // Create workbook
+    const wb = XLSX.utils.book_new();
+    
+    // Summary Sheet
+    const summaryData = [
+      ['SHRI NIDHI RESTAURANT', ''],
+      ['Sales Report', ''],
+      [rangeLabel, ''],
+      ['', ''],
+      ['SUMMARY METRICS', 'Amount'],
+      ['Total Revenue (incl. GST)', `₹${revenue}`],
+      ['Total Bills Settled', billsInRange.length],
+      ['GST Collected (5%)', `₹${gst}`],
+      ['Net Sales (excl. GST)', `₹${subtotal}`],
+      ['', ''],
+      ['PAYMENT MODE SPLIT', 'Amount'],
+      ['Cash Settlements', `₹${cash}`],
+      ['Card Settlements', `₹${card}`],
+      ['UPI App Sales', `₹${upi}`],
+      ['', ''],
+      ['Report Generated', new Date().toLocaleString('en-IN')],
+    ];
+    
+    const summaryWs = XLSX.utils.aoa_to_sheet(summaryData);
+    summaryWs['!cols'] = [{ wch: 30 }, { wch: 18 }];
+    summaryWs['A1'].s = { font: { bold: true, size: 14 }, alignment: { horizontal: 'left' } };
+    XLSX.utils.book_append_sheet(wb, summaryWs, 'Summary');
+
+    // Day-wise Sheet
+    const daywiseData = [
+      ['Date', 'Bills Count', 'Subtotal', 'GST', 'Total Revenue'],
+    ];
+    
+    const sortedDays = Object.keys(byDay).sort((a, b) => byDay[b].sortKey - byDay[a].sortKey);
+    
+    if (sortedDays.length > 0) {
+      sortedDays.forEach(dayKey => {
+        const d = byDay[dayKey];
+        daywiseData.push([dayKey, d.bills, `₹${d.subtotal}`, `₹${d.gst}`, `₹${d.total}`]);
+      });
+    } else {
+      daywiseData.push(['No data available', '-', '-', '-', '-']);
+    }
+
+    const daywiseWs = XLSX.utils.aoa_to_sheet(daywiseData);
+    daywiseWs['!cols'] = [{ wch: 18 }, { wch: 15 }, { wch: 15 }, { wch: 12 }, { wch: 18 }];
+    XLSX.utils.book_append_sheet(wb, daywiseWs, 'Day-wise Breakdown');
+
+    // Generate filename with timestamp
+    const dateStr = now.getDate().toString().padStart(2, '0') + 
+                   (now.getMonth() + 1).toString().padStart(2, '0') + 
+                   now.getFullYear();
+    const period = activeReportPeriod.charAt(0).toUpperCase() + activeReportPeriod.slice(1);
+    const fileName = `SriNidhi_Report_${period}_${dateStr}.xlsx`;
+    
+    // Write file
+    XLSX.writeFile(wb, fileName);
+    
+    showToast(`✅ Report exported successfully: ${fileName}`, 'success');
+  } catch (error) {
+    console.error('Export error:', error);
+    showToast(`❌ Error exporting report: ${error.message}`, 'error');
+  }
+}
+
+// ── KITCHEN ORDER TICKET (KOT) PIPELINE ──
+function printKitchenOrderTicket() {
+  if(!DB.activeTable || DB.orderItems.length === 0) {
+    showToast("Cannot fire KOT! Cart is empty.", "error");
+    return;
+  }
+
+  // Only send items (or extra qty) that haven't been sent to kitchen yet
+  const newItems = DB.orderItems
+    .filter(i => i.qty > (i.kottedQty || 0))
+    .map(i => ({ name: i.name, qty: i.qty - (i.kottedQty || 0) }));
+
+  if(newItems.length === 0) {
+    showToast("All items already sent to kitchen! Add new items to fire another KOT.", "warning");
+    return;
+  }
+
+  const now = new Date();
+  const timeStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+  const table = DB.tables.find(t => t.id === DB.activeTable);
+  const waiterName = table ? (table.waiter || 'Unassigned') : 'Takeaway';
+  const kotId = `KOT-${String(DB.kotCounter).padStart(3, '0')}`;
+  DB.kotCounter++;
+
+  const newKot = {
+    id: kotId,
+    tableId: DB.activeTable,
+    waiter: waiterName,
+    status: 'new',
+    time: timeStr,
+    items: newItems
+  };
+
+  // Mark all current items as fully kotted
+  DB.orderItems.forEach(item => { item.kottedQty = item.qty; });
+
+  DB.kot.push(newKot);
+  saveModel('idc_kot', DB.kot);
+  saveModel('idc_kot_counter', DB.kotCounter);
+
+  // Print the kitchen ticket — opens the printer selection dialog every time
+  printKitchenTicket(newKot);
+
+  // Lock table as occupied and save updated items (with kottedQty)
+  if(DB.activeTable !== 'Takeaway') {
+    const tableObj = DB.tables.find(t => t.id === DB.activeTable);
+    if(tableObj) {
+      tableObj.items = [...DB.orderItems];
+      if(tableObj.status !== 'occupied') {
+        tableObj.status = 'occupied';
+        const defaultServer = DB.staff.find(s => s.role === 'Steward' && s.status === 'Active');
+        tableObj.waiter = defaultServer ? defaultServer.name : 'Unassigned';
+      }
+      saveModel('idc_tables', DB.tables);
+      renderTablesGridLayout();
+      calculateDashboardMetrics();
+    }
+  }
+
+  renderOrderCartUiPanel();
+  renderKOTBoard();
+  showToast(`🎫 ${kotId} fired to kitchen for ${DB.activeTable}!`, "success");
+}
+
+// ── KOT BOARD RENDERER ──
+function renderKOTBoard() {
+  const lanes = { new: [], prep: [], ready: [] };
+  DB.kot.forEach(k => { if(lanes[k.status]) lanes[k.status].push(k); });
+
+  // ── INCOMING: each item gets its own card ──
+  const newEl = document.getElementById('kot-lane-new');
+  const newCount = document.getElementById('kot-count-new');
+  if (newEl) {
+    const totalItems = lanes.new.reduce((sum, k) => sum + k.items.length, 0);
+    newCount.innerText = lanes.new.length;
+    if (lanes.new.length === 0) {
+      newEl.innerHTML = `<div class="kot-empty" style="width:100%;">No incoming orders</div>`;
+    } else {
+      newEl.innerHTML = lanes.new.map(kot => `
+        <div class="kot-card" style="min-width:200px;max-width:240px;flex:0 0 auto;">
+          <div class="kot-card-top">
+            <span class="kot-ticket-id">${kot.id}</span>
+            <span class="kot-table-tag">${kot.tableId}</span>
+          </div>
+          <div style="font-size:11px;color:var(--text-muted);margin-bottom:8px;">🕐 ${kot.time} · 👤 ${kot.waiter}</div>
+          <ul class="kot-items-list">
+            ${kot.items.map(i => `<li><span class="kot-qty">${i.qty}×</span> ${i.name}</li>`).join('')}
+          </ul>
+          <div class="kot-actions">
+            <button class="kot-btn kot-btn-advance" onclick="advanceKOT('${kot.id}','prep')">▶ Start Prep</button>
+            <button class="kot-btn kot-btn-cancel" onclick="cancelKOT('${kot.id}')">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+  }
+
+  // ── PREP & READY: full KOT card (all items together) ──
+  ['prep', 'ready'].forEach(status => {
+    const laneEl = document.getElementById(`kot-lane-${status}`);
+    const countEl = document.getElementById(`kot-count-${status}`);
+    if (!laneEl) return;
+    countEl.innerText = lanes[status].length;
+
+    if (lanes[status].length === 0) {
+      laneEl.innerHTML = `<div class="kot-empty">No tickets here</div>`;
+      return;
+    }
+
+    laneEl.innerHTML = lanes[status].map(kot => {
+      const advanceLabel = status === 'prep' ? '✓ Mark Ready' : null;
+      return `
+        <div class="kot-card">
+          <div class="kot-card-top">
+            <span class="kot-ticket-id">${kot.id}</span>
+            <span class="kot-table-tag">${kot.tableId}</span>
+          </div>
+          <div style="font-size:11px;color:var(--text-muted);margin-bottom:6px;">👤 ${kot.waiter} · 🕐 ${kot.time}</div>
+          <ul class="kot-items-list">
+            ${kot.items.map(i => `<li><span class="kot-qty">${i.qty}×</span> ${i.name}</li>`).join('')}
+          </ul>
+          <div class="kot-actions">
+            ${advanceLabel ? `<button class="kot-btn kot-btn-advance" onclick="advanceKOT('${kot.id}','ready')">${advanceLabel}</button>` : ''}
+            ${status === 'ready' ? `<button class="kot-btn kot-btn-done" onclick="servedKOT('${kot.id}')">🍽️ Served</button>` : ''}
+            <button class="kot-btn kot-btn-cancel" onclick="cancelKOT('${kot.id}')">✕</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  });
+
+  const ts = document.getElementById('kot-last-updated');
+  if (ts) ts.innerText = `Updated: ${new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
+}
+
+function advanceKOT(kotId, newStatus) {
+  const kot = DB.kot.find(k => k.id === kotId);
+  if (!kot) return;
+  kot.status = newStatus;
+  saveModel('idc_kot', DB.kot);
+  renderKOTBoard();
+  const labels = { prep: 'In Preparation 🟡', ready: 'Ready to Serve 🟢' };
+  showToast(`${kotId} → ${labels[newStatus]}`, 'success');
+}
+
+function servedKOT(kotId) {
+  const idx = DB.kot.findIndex(k => k.id === kotId);
+  if (idx === -1) return;
+  const kot = DB.kot[idx];
+  DB.kot.splice(idx, 1);
+  saveModel('idc_kot', DB.kot);
+  renderKOTBoard();
+  showToast(`✅ ${kotId} served & cleared from board!`, 'success');
+}
+
+function cancelKOT(kotId) {
+  if (!confirm(`Cancel ${kotId}? This cannot be undone.`)) return;
+  const idx = DB.kot.findIndex(k => k.id === kotId);
+  if (idx === -1) return;
+  DB.kot.splice(idx, 1);
+  saveModel('idc_kot', DB.kot);
+  renderKOTBoard();
+  showToast(`${kotId} cancelled and removed.`, 'info');
+}
+
+// ── DIGITAL TABLES VIEW COMPILER ──
+function renderTablesGridLayout() {
+  const container = document.getElementById('tables-container');
+  if(!container) return;
+  container.innerHTML = '';
+  
+  DB.tables.forEach(t => {
+    const card = document.createElement('div');
+    card.className = `restaurant-table ${t.status}`;
+    card.onclick = () => handleTableCardInteraction(t.id);
+    
+    card.innerHTML = `
+      <div class="table-number">${t.id}</div>
+      <div class="table-seats">Capacity: ${t.seats} PPL</div>
+      <div class="table-waiter">${t.waiter ? '👤 ' + t.waiter : 'No Server'}</div>
+      <div class="table-status-badge">${t.status.toUpperCase()}</div>
+      ${t.amount > 0 ? `<div class="table-amount">₹${t.amount}</div>` : ''}
+    `;
+    container.appendChild(card);
+  });
+}
+
+function populateTableDropdownSelector() {
+  const select = document.getElementById('table-select');
+  if(!select) return;
+  select.innerHTML = '<option value="">Select Table</option>';
+  
+  DB.tables.forEach(t => {
+    select.innerHTML += `<option value="${t.id}">${t.id} (${t.status})</option>`;
+  });
+}
+
+function populateTableWaiterSelectionLists() {
+  const dropdown = document.getElementById('control-waiter-select');
+  if(!dropdown) return;
+  dropdown.innerHTML = '';
+  
+  const activeWaiters = DB.staff.filter(s => s.role === 'Steward' && s.status === 'Active');
+  
+  if(activeWaiters.length === 0) {
+    dropdown.innerHTML = '<option value="No server available">No Attending Servers Clocked In</option>';
+    return;
+  }
+  
+  activeWaiters.forEach(waiter => {
+    dropdown.innerHTML += `<option value="${waiter.name}">${waiter.name}</option>`;
+  });
+}
+
+function handleTableCardInteraction(tableId) {
+  const table = DB.tables.find(t => t.id === tableId);
+  if(!table) return;
+  
+  DB.selectedControlTableId = tableId;
+  document.getElementById('control-modal-title').innerText = `Table ${tableId} Control Station`;
+  document.getElementById('control-modal-status').innerText = table.status.toUpperCase();
+  
+  const statusBox = document.getElementById('control-status-box');
+  statusBox.className = ''; 
+  statusBox.style.padding = '12px 0';
+  statusBox.style.borderRadius = '12px';
+  statusBox.style.marginBottom = '18px';
+  
+  if(table.status === 'available') {
+    statusBox.style.background = 'var(--green-bg)';
+    document.getElementById('control-modal-status').style.color = 'var(--green)';
+    document.getElementById('control-assign-section').style.display = 'block';
+    document.getElementById('control-manage-section').style.display = 'none';
+    populateTableWaiterSelectionLists();
+  } else {
+    statusBox.style.background = 'var(--saffron-glow)';
+    document.getElementById('control-modal-status').style.color = 'var(--saffron-light)';
+    document.getElementById('control-assign-section').style.display = 'none';
+    document.getElementById('control-manage-section').style.display = 'block';
+    document.getElementById('control-modal-waiter-name').innerText = table.waiter || 'Unassigned';
+  }
+  
+  openModal('modal-table-control');
+}
+
+function manualOccupyTable() {
+  const tableId = DB.selectedControlTableId;
+  const waiterName = document.getElementById('control-waiter-select').value;
+  
+  if(waiterName === "No server available") {
+    showToast('Staff deployment missing! Ensure floor waiters are punched-in to attendance roster.', 'error');
+    return;
+  }
+  
+  const table = DB.tables.find(t => t.id === tableId);
+  if(table) {
+    table.status = 'occupied';
+    table.waiter = waiterName;
+    saveModel('idc_tables', DB.tables);
+    showToast(`Table ${tableId} is now OCCUPIED under server ${waiterName}.`, 'success');
+    closeModal('modal-table-control');
+    renderTablesGridLayout();
+    populateTableDropdownSelector();
+    calculateDashboardMetrics();
+  }
+}
+
+function manualEmptyTable() {
+  const tableId = DB.selectedControlTableId;
+  const table = DB.tables.find(t => t.id === tableId);
+  
+  if(table) {
+    table.status = 'available';
+    table.waiter = '';
+    table.amount = 0;
+    table.items = []; 
+    
+    if(DB.activeTable === tableId) {
+      DB.orderItems = [];
+      document.getElementById('table-select').value = '';
+      document.getElementById('order-table-label').textContent = 'Select Table';
+      renderOrderCartUiPanel();
+    }
+    
+    saveModel('idc_tables', DB.tables);
+    showToast(`Table ${tableId} has been emptied and wiped clear.`, 'info');
+    closeModal('modal-table-control');
+    renderTablesGridLayout();
+    populateTableDropdownSelector();
+    calculateDashboardMetrics();
+  }
+}
+
+function manualOpenOrder() {
+  closeModal('modal-table-control');
+  assignTableDropdown(DB.selectedControlTableId);
+  navigate('orders');
+}
+
+function addTableCardSubmit() {
+  const idInput = document.getElementById('new-table-id').value.trim().toUpperCase();
+  const seatsInput = parseInt(document.getElementById('new-table-seats').value) || 4;
+  
+  if(!idInput) { showToast('Please type a valid Table code number!', 'error'); return; }
+  if(DB.tables.some(t => t.id === idInput)) { showToast('Table target ID already exists!', 'error'); return; }
+  
+  DB.tables.push({id: idInput, seats: seatsInput, status: 'available', waiter: '', amount: 0, items: []});
+  saveModel('idc_tables', DB.tables);
+  closeModal('modal-add-table');
+  showToast(`Table ${idInput} appended to floor configuration asset list!`, 'success');
+  
+  renderTablesGridLayout();
+  populateTableDropdownSelector();
+  calculateDashboardMetrics();
+}
+
+// ── POS MENU FUNCTIONS ──
+function renderMenuCategorySelectors() {
+  const container = document.getElementById('menu-cat-container');
+  if(!container) return;
+  container.innerHTML = '';
+  
+  Object.keys(DB.categories).forEach(key => {
+    const btn = document.createElement('div');
+    btn.className = `menu-cat-btn ${selectedMenuCategory === key ? 'active' : ''}`;
+    btn.innerText = DB.categories[key];
+    btn.onclick = () => {
+      selectedMenuCategory = key;
+      renderMenuCategorySelectors();
+      renderPOSGridItems();
+    };
+    container.appendChild(btn);
+  });
+}
+
+function renderPOSGridItems() {
+  const container = document.getElementById('menu-items-container');
+  if(!container) return;
+
+  container.innerHTML = '';
+
+  const searchText =
+    document.getElementById('menu-search')?.value.toLowerCase() || '';
+
+  const filtered = DB.menu.filter(item => {
+
+    const categoryMatch =
+      selectedMenuCategory === 'all' ||
+      item.cat === selectedMenuCategory;
+
+    const searchMatch =
+      item.name.toLowerCase().includes(searchText);
+
+    return categoryMatch && searchMatch;
+  });
+
+  filtered.forEach(item => {
+    const card = document.createElement('div');
+
+    card.className = 'menu-item-card';
+
+    card.innerHTML = `
+      <div class="menu-item-img"></div>
+      <div class="menu-item-body">
+        <div class="menu-item-name">
+          <span class="menu-item-name-text">${item.name}</span>
+          <span class="${item.type === 'veg' ? 'tag-veg' : 'tag-nonveg'}">
+            ${item.type === 'veg' ? 'VEG' : 'NON-VEG'}
+          </span>
+        </div>
+
+        <div class="menu-item-footer">
+          <div class="menu-item-price">₹${item.price}</div>
+
+          <button
+            class="add-btn"
+            onclick="addItemToOrderCart(${item.id})"
+          >
+            +
+          </button>
+        </div>
+      </div>
+    `;
+
+    container.appendChild(card);
+  });
+}
+
+function assignTableDropdown(val) {
+  DB.activeTable = val;
+  const select = document.getElementById('table-select');
+  if(select) select.value = val;
+  
+  const label = document.getElementById('order-table-label');
+  if(label) label.textContent = val ? `Order Cart: ${val}` : 'Select Table';
+  
+  if(val && val !== 'Takeaway') {
+    const tableObj = DB.tables.find(t => t.id === val);
+    if(tableObj) {
+      DB.orderItems = tableObj.items ? [...tableObj.items] : [];
+    } else {
+      DB.orderItems = [];
+    }
+  } else {
+    DB.orderItems = [];
+  }
+  
+  renderOrderCartUiPanel();
+}
+
+function startTakeawayMode() {
+  DB.orderType = 'takeaway';
+  assignTableDropdown('Takeaway');
+  navigate('orders');
+  showToast('🛍️ Fast Counter Takeaway Order Initialized', 'info');
+}
+
+function addItemToOrderCart(itemId) {
+  if(!DB.activeTable) {
+    showToast('Please pick a target server table ID before loading items into cart!', 'error');
+    return;
+  }
+
+  const item = DB.menu.find(m => m.id === itemId);
+  if(!item) return;
+  
+  const cacheItem = DB.orderItems.find(o => o.id === itemId);
+  if(cacheItem) {
+    cacheItem.qty++;
+  } else {
+    DB.orderItems.push({id: item.id, name: item.name, price: item.price, qty: 1, kottedQty: 0});
+  }
+  renderOrderCartUiPanel();
+}
+
+function modifyCartQty(itemId, delta) {
+  const cacheItem = DB.orderItems.find(o => o.id === itemId);
+  if(!cacheItem) return;
+  
+  cacheItem.qty += delta;
+  if(cacheItem.qty <= 0) {
+    DB.orderItems = DB.orderItems.filter(o => o.id !== itemId);
+  } else {
+    // Clamp kottedQty so it never exceeds current qty
+    if((cacheItem.kottedQty || 0) > cacheItem.qty) {
+      cacheItem.kottedQty = cacheItem.qty;
+    }
+  }
+  renderOrderCartUiPanel();
+}
+
+function clearOrder() {
+  DB.orderItems = [];
+  renderOrderCartUiPanel();
+}
+
+// ── RENDER CART PANEL ──
+function renderOrderCartUiPanel() {
+  const container = document.getElementById('order-items');
+  const footer = document.getElementById('order-footer');
+  
+  if(DB.activeTable && DB.activeTable !== 'Takeaway') {
+    const tObj = DB.tables.find(t => t.id === DB.activeTable);
+    if(tObj) {
+      tObj.items = [...DB.orderItems];
+    }
+  }
+
+  if(!DB.orderItems.length) {
+    container.innerHTML = `
+      <div id="order-empty" style="text-align:center; padding:40px 20px; color:var(--text-muted);">
+        <span style="font-size:40px; display:block; margin-bottom:10px;">🛒</span>
+        Cart is Empty.<br>Choose items from left menu grid layout.
+      </div>
+    `;
+    if(footer) footer.style.display = 'none';
+    
+    document.getElementById('bill-subtotal').innerText = '₹0';
+    document.getElementById('bill-gst').innerText = '₹0';
+    document.getElementById('bill-total').innerText = '₹0';
+    
+    if(DB.activeTable && DB.activeTable !== 'Takeaway') {
+      const tObj = DB.tables.find(t => t.id === DB.activeTable);
+      if(tObj) tObj.amount = 0;
+    }
+    saveModel('idc_tables', DB.tables);
+    renderTablesGridLayout();
+    return;
+  }
+  
+  if(footer) footer.style.display = 'block';
+  container.innerHTML = '';
+  let subtotal = 0;
+  
+  DB.orderItems.forEach(item => {
+    subtotal += item.price * item.qty;
+    const kottedQty = item.kottedQty || 0;
+    const pendingQty = item.qty - kottedQty;
+    const kotBadge = kottedQty >= item.qty
+      ? `<span style="font-size:10px;font-weight:700;color:var(--green);background:var(--green-bg);padding:2px 6px;border-radius:10px;">✓ KOT Sent</span>`
+      : kottedQty > 0
+        ? `<span style="font-size:10px;font-weight:700;color:var(--yellow);background:var(--yellow-bg);padding:2px 6px;border-radius:10px;">⚡ +${pendingQty} Pending</span>`
+        : `<span style="font-size:10px;font-weight:700;color:var(--red);background:var(--red-bg);padding:2px 6px;border-radius:10px;">● Not Sent</span>`;
+    const row = document.createElement('div');
+    row.className = 'order-item';
+    row.innerHTML = `
+      <div style="flex:1;">
+        <div class="order-item-name">${item.name}</div>
+        <div style="font-size:11px; color:var(--text-secondary); display:flex; align-items:center; gap:6px; margin-top:2px;">₹${item.price} each ${kotBadge}</div>
+      </div>
+      <div class="order-item-qty">
+        <button class="qty-btn" onclick="modifyCartQty(${item.id}, -1)">−</button>
+        <span class="qty-val">${item.qty}</span>
+        <button class="qty-btn" onclick="modifyCartQty(${item.id}, 1)">+</button>
+      </div>
+      <div class="order-item-price" style="margin-left:8px;">₹${item.price * item.qty}</div>
+    `;
+    container.appendChild(row);
+  });
+  
+  let tax = Math.round(subtotal * 0.05);
+  let total = subtotal + tax;
+  
+  document.getElementById('bill-subtotal').innerText = `₹${subtotal}`;
+  document.getElementById('bill-gst').innerText = `₹${tax}`;
+  document.getElementById('bill-total').innerText = `₹${total}`;
+  
+  if(DB.activeTable && DB.activeTable !== 'Takeaway') {
+    const tableObj = DB.tables.find(t => t.id === DB.activeTable);
+    if(tableObj) {
+      tableObj.amount = total;
+      tableObj.subtotal = subtotal;
+      tableObj.gst = tax;
+    }
+  }
+  saveModel('idc_tables', DB.tables);
+  renderTablesGridLayout();
+}
+
+function triggerPaymentModal() {
+  if(!DB.activeTable) {
+    showToast('Please select a target table number before charging billing total!', 'error');
+    return;
+  }
+  
+  const subtotalString = document.getElementById('bill-subtotal').innerText;
+  const gstString = document.getElementById('bill-gst').innerText;
+  const totalString = document.getElementById('bill-total').innerText;
+  document.getElementById('pay-modal-subtotal').innerText = subtotalString;
+  document.getElementById('pay-modal-gst').innerText = gstString;
+  document.getElementById('pay-modal-amount').innerText = totalString;
+  document.getElementById('pay-modal-table-label').innerText = `Unit ID: ${DB.activeTable}`;
+  
+  openModal('modal-payment');
+}
+
+function setPaymentMethod(method) {
+  DB.selectedPayment = method;
+  document.querySelectorAll('.pay-btn').forEach(btn => btn.classList.remove('active'));
+  document.getElementById(`pay-method-${method}`).classList.add('active');
+}
+
+function selectPaymentAndSettle(method) {
+  setPaymentMethod(method);
+  completePayment();
+}
+
+function completePayment() {
+  const paidTableId = DB.activeTable || document.getElementById('pay-modal-table-label').textContent.replace('Unit ID: ', '').trim();
+  const rawAmountText = document.getElementById('pay-modal-amount').innerText.replace('₹', '');
+  const grossBillTotal = parseInt(rawAmountText) || 0;
+  const subtotalAmt = parseInt(document.getElementById('pay-modal-subtotal').innerText.replace('₹', '')) || 0;
+  const gstAmt = parseInt(document.getElementById('pay-modal-gst').innerText.replace('₹', '')) || 0;
+
+  // Snapshot everything needed for the printed bill before the cart/table gets cleared
+  const tableForBill = DB.tables.find(t => t.id === paidTableId);
+  const billSnapshot = {
+    billId: `INV-${String(DB.billCounter).padStart(4, '0')}`,
+    tableId: paidTableId || 'Takeaway',
+    waiter: tableForBill ? (tableForBill.waiter || '-') : '-',
+    items: DB.orderItems.map(i => ({ name: i.name, qty: i.qty, price: i.price })),
+    subtotal: subtotalAmt,
+    gst: gstAmt,
+    total: grossBillTotal,
+    paymentMethod: DB.selectedPayment,
+    dateTime: new Date()
+  };
+  DB.billCounter++;
+  saveModel('idc_bill_counter', DB.billCounter);
+
+  // Log this bill into history so Weekly/Monthly reports can aggregate it
+  DB.billHistory.push({
+    billId: billSnapshot.billId,
+    dateTime: billSnapshot.dateTime.toISOString(),
+    tableId: billSnapshot.tableId,
+    waiter: billSnapshot.waiter,
+    items: billSnapshot.items,
+    subtotal: subtotalAmt,
+    gst: gstAmt,
+    total: grossBillTotal,
+    paymentMethod: DB.selectedPayment
+  });
+  saveModel('idc_bill_history', DB.billHistory);
+
+  // Track and write transactions directly to daily persistent reports data engine
+  DB.reports.totalRevenue += grossBillTotal;
+  DB.reports.billCount += 1;
+  if(DB.selectedPayment === 'Cash') DB.reports.cashTotal += grossBillTotal;
+  if(DB.selectedPayment === 'Card') DB.reports.cardTotal += grossBillTotal;
+  if(DB.selectedPayment === 'UPI')  DB.reports.upiTotal += grossBillTotal;
+
+  saveModel('idc_reports', DB.reports);
+
+  if (paidTableId && paidTableId !== 'Takeaway' && paidTableId !== 'Select Table') {
+    const tableObj = DB.tables.find(t => t.id === paidTableId);
+    if (tableObj) {
+      tableObj.status = 'available'; 
+      tableObj.amount = 0;          
+      tableObj.waiter = '';
+      tableObj.items = []; 
+    }
+  }
+
+  saveModel('idc_tables', DB.tables);
+  showToast(`✅ Settlement completed — paid via ${DB.selectedPayment}`, 'success');
+  
+  DB.orderItems = [];
+  DB.activeTable = '';
+  
+  const selectDropdown = document.getElementById('table-select');
+  if(selectDropdown) selectDropdown.value = '';
+  
+  const orderLabel = document.getElementById('order-table-label');
+  if(orderLabel) orderLabel.textContent = 'Select Table';
+  
+  closeModal('modal-payment');
+  renderOrderCartUiPanel();
+  renderTablesGridLayout();
+  populateTableDropdownSelector();
+  calculateDashboardMetrics();
+  navigate('dashboard');
+}
+
+// ── Shared printing helper: renders HTML into a hidden iframe and opens the
+// browser's print dialog, which lets you pick any printer connected to this
+// device every time it's used. ──
+function printHtmlDocument(html) {
+  const printFrame = document.createElement('iframe');
+  printFrame.style.position = 'fixed';
+  printFrame.style.right = '0';
+  printFrame.style.bottom = '0';
+  printFrame.style.width = '0';
+  printFrame.style.height = '0';
+  printFrame.style.border = '0';
+  document.body.appendChild(printFrame);
+
+  const frameDoc = printFrame.contentWindow.document;
+  frameDoc.open();
+  frameDoc.write(html);
+  frameDoc.close();
+
+  printFrame.onload = () => {
+    printFrame.contentWindow.focus();
+    printFrame.contentWindow.print();
+  };
+  // Fallback in case onload doesn't fire in some browsers
+  setTimeout(() => {
+    try {
+      printFrame.contentWindow.focus();
+      printFrame.contentWindow.print();
+    } catch(e) {}
+  }, 300);
+
+  // Clean up the hidden iframe after printing
+  setTimeout(() => {
+    document.body.removeChild(printFrame);
+  }, 5000);
+}
+
+// ── KITCHEN ORDER TICKET PRINTING ──
+function printKitchenTicket(kot) {
+  const itemRows = kot.items.map(i => `
+    <tr><td>${i.name}</td><td style="text-align:right;">${i.qty}x</td></tr>
+  `).join('');
+
+  const html = `
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="UTF-8">
+      <title>${kot.id}</title>
+      <style>
+        @page { size: 80mm auto; margin: 0; }
+        * { box-sizing: border-box; }
+        body { font-family: 'Courier New', monospace; width: 80mm; margin: 0; padding: 8px 10px; color: #000; font-size: 13px; }
+        .center { text-align: center; }
+        .bold { font-weight: 700; }
+        .line { border-top: 1px dashed #000; margin: 6px 0; }
+        h1 { font-size: 18px; margin: 0 0 4px; letter-spacing: 2px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 4px; }
+        td { padding: 4px 0; font-size: 14px; font-weight: 700; vertical-align: top; }
+      
+/* ── Mobile Responsive ── */
+.hamburger-btn {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  flex-direction: column;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+}
+.hamburger-btn:hover { background: var(--bg-elevated); }
+.hamburger-btn span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--text-primary);
+  border-radius: 2px;
+}
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(10,30,80,0.35);
+  backdrop-filter: blur(2px);
+  z-index: 90;
+}
+.sidebar-overlay.open { display: block; }
+
+@media (max-width: 900px) {
+  .hamburger-btn { display: flex; }
+  .sidebar {
+    position: fixed;
+    left: -260px;
+    transition: left 0.28s cubic-bezier(0.4,0,0.2,1);
+    z-index: 200;
+    width: 260px;
+  }
+  .sidebar.open {
+    left: 0;
+    box-shadow: 4px 0 32px rgba(10,40,120,0.18);
+  }
+  .main { margin-left: 0 !important; }
+  .content { padding: 14px 12px !important; }
+  .topbar { padding: 0 14px !important; }
+  .tables-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)) !important; }
+  .order-layout { flex-direction: column !important; }
+  .menu-panel { border-right: none !important; border-bottom: 1px solid var(--border); }
+  .order-panel { height: 420px; min-width: unset !important; width: 100% !important; max-width: 100% !important; }
+  .auth-card { width: 96vw; padding: 28px 18px; }
+  .role-select-grid { grid-template-columns: 1fr 1fr 1fr !important; }
+  .modal-card { width: 96vw !important; max-width: 96vw !important; }
+}
+@media (max-width: 480px) {
+  .role-select-grid { grid-template-columns: 1fr 1fr !important; }
+  .table-number { font-size: 18px !important; }
+}
+
+</style>
+    </head>
+    <body>
+      <div class="center"><h1>KOT</h1></div>
+      <div class="line"></div>
+      <div>${kot.id} &nbsp; <span style="float:right;">${kot.time}</span></div>
+      <div>Table: ${kot.tableId}</div>
+      <div>Waiter: ${kot.waiter}</div>
+      <div class="line"></div>
+      <table><tbody>${itemRows}</tbody></table>
+      <div class="line"></div>
+    
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js')
+      .then(reg => console.log('✓ PWA Service Worker registered:', reg.scope))
+      .catch(err => console.warn('SW registration failed:', err));
+  });
+}
+
+// PWA install prompt
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  // Show install banner after login
+  const banner = document.getElementById('pwa-install-banner');
+  if (banner) banner.style.display = 'flex';
+});
+window.addEventListener('appinstalled', () => {
+  const banner = document.getElementById('pwa-install-banner');
+  if (banner) banner.style.display = 'none';
+  deferredPrompt = null;
+});
+function installPWA() {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
+}
+</script>
+</body>
+    </html>
+  `;
+  printHtmlDocument(html);
+}
+
+// ── CUSTOMER BILL PRINTING ──
+function printCustomerBill(bill) {
+  const dateStr = bill.dateTime.toLocaleDateString('en-IN');
+  const timeStr = bill.dateTime.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+
+  const itemRows = bill.items.map(i => `
+    <tr>
+      <td>${i.name}</td>
+      <td style="text-align:center;">${i.qty}</td>
+      <td style="text-align:right;">₹${i.price}</td>
+      <td style="text-align:right;">₹${i.price * i.qty}</td>
+    </tr>
+  `).join('');
+
+  const paymentLine = bill.paymentMethod
+    ? `<div class="center">Paid via ${bill.paymentMethod}</div>`
+    : `<div class="center">Payment Pending</div>`;
+
+  const billHtml = `
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="UTF-8">
+      <title>${bill.billId}</title>
+      <style>
+        @page { size: 80mm auto; margin: 0; }
+        * { box-sizing: border-box; }
+        body { font-family: 'Courier New', monospace; width: 80mm; margin: 0; padding: 8px 10px; color: #000; font-size: 12px; }
+        .center { text-align: center; }
+        .bold { font-weight: 700; }
+        .line { border-top: 1px dashed #000; margin: 6px 0; }
+        h1 { font-size: 16px; margin: 0 0 2px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 4px; }
+        th { text-align: left; border-bottom: 1px dashed #000; padding-bottom: 4px; font-size: 11px; }
+        td { padding: 3px 0; font-size: 12px; vertical-align: top; }
+        .totals-row { display: flex; justify-content: space-between; font-size: 12px; padding: 2px 0; }
+        .grand-total { font-size: 14px; font-weight: 700; border-top: 1px dashed #000; margin-top: 4px; padding-top: 6px; }
+        .footer { margin-top: 10px; }
+      
+/* ── Mobile Responsive ── */
+.hamburger-btn {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  flex-direction: column;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+}
+.hamburger-btn:hover { background: var(--bg-elevated); }
+.hamburger-btn span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--text-primary);
+  border-radius: 2px;
+}
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(10,30,80,0.35);
+  backdrop-filter: blur(2px);
+  z-index: 90;
+}
+.sidebar-overlay.open { display: block; }
+
+@media (max-width: 900px) {
+  .hamburger-btn { display: flex; }
+  .sidebar {
+    position: fixed;
+    left: -260px;
+    transition: left 0.28s cubic-bezier(0.4,0,0.2,1);
+    z-index: 200;
+    width: 260px;
+  }
+  .sidebar.open {
+    left: 0;
+    box-shadow: 4px 0 32px rgba(10,40,120,0.18);
+  }
+  .main { margin-left: 0 !important; }
+  .content { padding: 14px 12px !important; }
+  .topbar { padding: 0 14px !important; }
+  .tables-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)) !important; }
+  .order-layout { flex-direction: column !important; }
+  .menu-panel { border-right: none !important; border-bottom: 1px solid var(--border); }
+  .order-panel { height: 420px; min-width: unset !important; width: 100% !important; max-width: 100% !important; }
+  .auth-card { width: 96vw; padding: 28px 18px; }
+  .role-select-grid { grid-template-columns: 1fr 1fr 1fr !important; }
+  .modal-card { width: 96vw !important; max-width: 96vw !important; }
+}
+@media (max-width: 480px) {
+  .role-select-grid { grid-template-columns: 1fr 1fr !important; }
+  .table-number { font-size: 18px !important; }
+}
+
+</style>
+    </head>
+    <body>
+      <div class="center">
+        <h1>SHRI NIDHI</h1>
+        <div>North Indian Restaurant</div>
+        <div>GSTIN: 27ABCDE1234F1Z5</div>
+      </div>
+      <div class="line"></div>
+      <div>Bill No: <span class="bold">${bill.billId}</span></div>
+      <div>Date: ${dateStr} &nbsp; Time: ${timeStr}</div>
+      <div>Table: ${bill.tableId} &nbsp; Waiter: ${bill.waiter}</div>
+      <div class="line"></div>
+      <table>
+        <thead>
+          <tr><th>Item</th><th style="text-align:center;">Qty</th><th style="text-align:right;">Rate</th><th style="text-align:right;">Amt</th></tr>
+        </thead>
+        <tbody>
+          ${itemRows}
+        </tbody>
+      </table>
+      <div class="line"></div>
+      <div class="totals-row"><span>Subtotal</span><span>₹${bill.subtotal}</span></div>
+      <div class="totals-row"><span>GST (5%)</span><span>₹${bill.gst}</span></div>
+      <div class="totals-row grand-total"><span>GRAND TOTAL</span><span>₹${bill.total}</span></div>
+      <div class="line"></div>
+      ${paymentLine}
+      <div class="footer center">Thank you for dining with us!<br>Visit again 🙏</div>
+    
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js')
+      .then(reg => console.log('✓ PWA Service Worker registered:', reg.scope))
+      .catch(err => console.warn('SW registration failed:', err));
+  });
+}
+
+// PWA install prompt
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  // Show install banner after login
+  const banner = document.getElementById('pwa-install-banner');
+  if (banner) banner.style.display = 'flex';
+});
+window.addEventListener('appinstalled', () => {
+  const banner = document.getElementById('pwa-install-banner');
+  if (banner) banner.style.display = 'none';
+  deferredPrompt = null;
+});
+function installPWA() {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
+}
+</script>
+</body>
+    </html>
+  `;
+
+  printHtmlDocument(billHtml);
+}
+
+// ── PRINT BILL (on-demand preview, before settlement) ──
+function printBillPreview() {
+  if (!DB.activeTable || DB.orderItems.length === 0) {
+    showToast("Cannot print bill! Cart is empty.", "error");
+    return;
+  }
+  const table = DB.tables.find(t => t.id === DB.activeTable);
+  const waiterName = table ? (table.waiter || 'Unassigned') : 'Takeaway';
+
+  let subtotal = 0;
+  const items = DB.orderItems.map(i => {
+    subtotal += i.price * i.qty;
+    return { name: i.name, qty: i.qty, price: i.price };
+  });
+  const gst = Math.round(subtotal * 0.05);
+  const total = subtotal + gst;
+
+  printCustomerBill({
+    billId: `INV-${String(DB.billCounter).padStart(4, '0')} (provisional)`,
+    tableId: DB.activeTable,
+    waiter: waiterName,
+    items,
+    subtotal,
+    gst,
+    total,
+    paymentMethod: null,
+    dateTime: new Date()
+  });
+}
+
+// ── INVENTORY LEDGER SYSTEM ──
+function renderInventorySystemMatrix() {
+  const container = document.getElementById('inventory-container');
+  if(!container) return;
+  container.innerHTML = '';
+
+  if (DB.inventory.length === 0) {
+    container.innerHTML = `<div style="text-align:center;padding:40px;color:var(--text-muted);">No inventory items yet. Click ➕ Add New Item to get started.</div>`;
+    return;
+  }
+  
+  DB.inventory.forEach((item, idx) => {
+    let pct = Math.round((item.stock / item.max) * 100);
+    let barColor = pct < 25 ? 'red' : '';
+    
+    const div = document.createElement('div');
+    div.className = 'inv-item';
+    div.style.cssText = 'align-items:center;';
+    div.innerHTML = `
+      <div class="inv-info" style="flex:1;">
+        <div class="inv-name">${item.name}</div>
+        <div class="progress-bar"><div class="progress-fill ${barColor}" style="width: ${Math.min(pct,100)}%"></div></div>
+      </div>
+      <div class="inv-stock" style="min-width:110px;">
+        <div style="display:flex;align-items:center;gap:6px;justify-content:flex-end;">
+          <button onclick="adjustInventoryStock(${idx}, -1)" style="width:22px;height:22px;border-radius:5px;background:var(--bg-hover);border:none;color:var(--text-primary);cursor:pointer;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;">−</button>
+          <span style="font-family:var(--mono);font-size:14px;min-width:52px;text-align:center;">${item.stock} / ${item.max}</span>
+          <button onclick="adjustInventoryStock(${idx}, 1)" style="width:22px;height:22px;border-radius:5px;background:var(--bg-hover);border:none;color:var(--text-primary);cursor:pointer;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;">+</button>
+        </div>
+        <span style="font-size:11px;color:var(--text-secondary);display:block;text-align:right;margin-top:3px;">${item.unit.toUpperCase()} (${pct}%)</span>
+      </div>
+      <button onclick="removeInventoryItem(${idx})" title="Remove item" style="margin-left:12px;width:30px;height:30px;border-radius:7px;background:var(--red-bg);border:1px solid rgba(255,75,110,0.25);color:var(--red);cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">✕</button>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function addInventoryItem() {
+  const name = document.getElementById('inv-new-name').value.trim();
+  const unit = document.getElementById('inv-new-unit').value;
+  const stock = parseInt(document.getElementById('inv-new-stock').value);
+  const max = parseInt(document.getElementById('inv-new-max').value);
+
+  if (!name) { showToast('Ingredient name is required!', 'error'); return; }
+  if (isNaN(stock) || stock < 0) { showToast('Enter a valid current stock value!', 'error'); return; }
+  if (isNaN(max) || max < 1) { showToast('Enter a valid max capacity!', 'error'); return; }
+  if (stock > max) { showToast('Current stock cannot exceed max capacity!', 'error'); return; }
+
+  DB.inventory.push({ name, unit, stock, max });
+  saveModel('idc_inventory', DB.inventory);
+
+  document.getElementById('inv-new-name').value = '';
+  document.getElementById('inv-new-stock').value = '';
+  document.getElementById('inv-new-max').value = '';
+  closeModal('modal-add-inventory-item');
+  showToast(`✅ ${name} added to inventory ledger.`, 'success');
+  renderInventorySystemMatrix();
+}
+
+function removeInventoryItem(idx) {
+  const item = DB.inventory[idx];
+  if (!item) return;
+  if (confirm(`Remove "${item.name}" from inventory?`)) {
+    DB.inventory.splice(idx, 1);
+    saveModel('idc_inventory', DB.inventory);
+    showToast(`🗑️ ${item.name} removed from ledger.`, 'info');
+    renderInventorySystemMatrix();
+  }
+}
+
+function adjustInventoryStock(idx, delta) {
+  const item = DB.inventory[idx];
+  if (!item) return;
+  const newStock = item.stock + delta;
+  if (newStock < 0) { showToast('Stock cannot go below 0!', 'error'); return; }
+  if (newStock > item.max) { showToast('Stock cannot exceed max capacity!', 'error'); return; }
+  item.stock = newStock;
+  saveModel('idc_inventory', DB.inventory);
+  renderInventorySystemMatrix();
+}
+
+// ── OWNER MODULE: MENU CATALOGUE MANAGEMENT ENGINE (ADD / EDIT / REMOVE) ──
+let selectedMenuManageCategory = 'all';
+
+function renderMenuManageCategorySelectors() {
+  const container = document.getElementById('menu-manage-cat-container');
+  if (!container) return;
+  container.innerHTML = '';
+
+  Object.keys(DB.categories).forEach(key => {
+    const btn = document.createElement('div');
+    btn.className = `menu-cat-btn ${selectedMenuManageCategory === key ? 'active' : ''}`;
+    btn.innerText = DB.categories[key];
+    btn.onclick = () => {
+      selectedMenuManageCategory = key;
+      renderMenuManageCategorySelectors();
+      renderMenuManagementList();
+    };
+    container.appendChild(btn);
+  });
+}
+
+function populateMenuItemCategoryDropdown(selectedCat) {
+  const select = document.getElementById('menu-item-cat');
+  if (!select) return;
+  select.innerHTML = '';
+  Object.keys(DB.categories).forEach(key => {
+    if (key === 'all') return;
+    const opt = document.createElement('option');
+    opt.value = key;
+    opt.innerText = DB.categories[key];
+    select.appendChild(opt);
+  });
+  if (selectedCat) select.value = selectedCat;
+}
+
+function renderMenuManagementList() {
+  const container = document.getElementById('menu-manage-container');
+  if (!container) return;
+  container.innerHTML = '';
+
+  const searchText = document.getElementById('menu-manage-search')?.value.toLowerCase() || '';
+
+  const filtered = DB.menu
+    .map((item, realIdx) => ({ item, realIdx }))
+    .filter(({ item }) => {
+      const categoryMatch = selectedMenuManageCategory === 'all' || item.cat === selectedMenuManageCategory;
+      const searchMatch = item.name.toLowerCase().includes(searchText);
+      return categoryMatch && searchMatch;
+    });
+
+  if (filtered.length === 0) {
+    container.innerHTML = `<div style="text-align:center;padding:40px;color:var(--text-muted);">No dishes found. Click ➕ Add New Dish to get started.</div>`;
+    return;
+  }
+
+  filtered.forEach(({ item, realIdx }) => {
+    const div = document.createElement('div');
+    div.className = 'inv-item';
+    div.style.cssText = 'align-items:center;';
+    div.innerHTML = `
+      <div class="inv-info" style="flex:1;display:flex;align-items:center;gap:10px;">
+        <span style="font-size:20px;"></span>
+        <div>
+          <div class="inv-name">${item.name}
+            <span class="${item.type === 'veg' ? 'tag-veg' : 'tag-nonveg'}" style="margin-left:6px;">${item.type === 'veg' ? 'VEG' : 'NON-VEG'}</span>
+          </div>
+          <div style="font-size:11px;color:var(--text-secondary);margin-top:2px;">${DB.categories[item.cat] || item.cat}</div>
+        </div>
+      </div>
+      <div style="font-family:var(--mono);font-size:15px;font-weight:600;min-width:70px;text-align:right;">₹${item.price}</div>
+      <button onclick="openEditMenuItemModal(${realIdx})" title="Edit item" style="margin-left:12px;width:30px;height:30px;border-radius:7px;background:var(--blue-bg);border:1px solid rgba(75,158,255,0.25);color:var(--blue);cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">✎</button>
+      <button onclick="removeMenuItem(${realIdx})" title="Remove item" style="margin-left:8px;width:30px;height:30px;border-radius:7px;background:var(--red-bg);border:1px solid rgba(255,75,110,0.25);color:var(--red);cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">✕</button>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function openAddMenuItemModal() {
+  document.getElementById('menu-item-modal-title').innerText = '➕ Add Menu Item';
+  document.getElementById('menu-item-save-btn').innerText = 'Add to Menu';
+  document.getElementById('menu-item-edit-idx').value = '';
+  document.getElementById('menu-item-name').value = '';
+  document.getElementById('menu-item-price').value = '';
+  document.getElementById('menu-item-type').value = 'veg';
+  populateMenuItemCategoryDropdown(selectedMenuManageCategory !== 'all' ? selectedMenuManageCategory : null);
+  openModal('modal-add-menu-item');
+}
+
+function openEditMenuItemModal(idx) {
+  const item = DB.menu[idx];
+  if (!item) return;
+  document.getElementById('menu-item-modal-title').innerText = '✎ Edit Menu Item';
+  document.getElementById('menu-item-save-btn').innerText = 'Save Changes';
+  document.getElementById('menu-item-edit-idx').value = idx;
+  document.getElementById('menu-item-name').value = item.name;
+  document.getElementById('menu-item-price').value = item.price;
+  document.getElementById('menu-item-type').value = item.type;
+  populateMenuItemCategoryDropdown(item.cat);
+  openModal('modal-add-menu-item');
+}
+
+function saveMenuItem() {
+  const idxRaw = document.getElementById('menu-item-edit-idx').value;
+  const name = document.getElementById('menu-item-name').value.trim();
+  const price = parseFloat(document.getElementById('menu-item-price').value);
+  const type = document.getElementById('menu-item-type').value;
+  const cat = document.getElementById('menu-item-cat').value;
+
+  if (!name) { showToast('Dish name is required!', 'error'); return; }
+  if (isNaN(price) || price < 0) { showToast('Enter a valid price!', 'error'); return; }
+  if (!cat) { showToast('Please select a category!', 'error'); return; }
+
+  if (idxRaw !== '') {
+    // Editing an existing item
+    const idx = parseInt(idxRaw);
+    const item = DB.menu[idx];
+    if (!item) return;
+    item.name = name;
+    item.price = price;
+    item.type = type;
+    item.cat = cat;
+    showToast(`✅ ${name} updated on the menu.`, 'success');
+  } else {
+    // Adding a brand new item
+    const newId = DB.menu.length ? Math.max(...DB.menu.map(m => m.id)) + 1 : 3001;
+    DB.menu.push({ id: newId, name, price, cat, type });
+    showToast(`✅ ${name} added to the menu.`, 'success');
+  }
+
+  saveModel('idc_menu', DB.menu);
+  closeModal('modal-add-menu-item');
+  renderMenuManagementList();
+  // Keep the live POS order screen in sync if it's already rendered
+  if (document.getElementById('menu-items-container')) {
+    renderMenuCategorySelectors();
+    renderPOSGridItems();
+  }
+}
+
+function removeMenuItem(idx) {
+  const item = DB.menu[idx];
+  if (!item) return;
+  if (confirm(`Remove "${item.name}" from the menu?`)) {
+    DB.menu.splice(idx, 1);
+    saveModel('idc_menu', DB.menu);
+    showToast(`🗑️ ${item.name} removed from the menu.`, 'info');
+    renderMenuManagementList();
+    if (document.getElementById('menu-items-container')) {
+      renderMenuCategorySelectors();
+      renderPOSGridItems();
+    }
+  }
+}
+
+// ── OWNER MODULE: STAFF & ATTENDANCE MANAGEMENT ENGINE ──
+function renderStaffManagementDirectory() {
+  const tbody = document.getElementById('staff-table-body');
+  if (!tbody) return;
+  tbody.innerHTML = '';
+  
+  DB.staff.forEach(member => {
+    let statusClass = 'offline';
+    if(member.status === 'Active') statusClass = 'active';
+    if(member.status === 'On Break') statusClass = 'break';
+    
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><strong>${member.name}</strong></td>
+      <td><span style="color:var(--text-secondary); font-size:13px;">${member.role}</span></td>
+      <td><span class="status-pill ${statusClass}">${member.status}</span></td>
+      <td>
+        <div class="timestamp-log">In:  <b>${member.punchIn}</b></div>
+        <div class="timestamp-log">Out: <b>${member.punchOut}</b></div>
+      </td>
+      <td><span style="font-family:var(--mono); font-size:13px; font-weight:600;">${member.totalHours}</span></td>
+      <td>
+        <div style="display:flex; gap:6px; justify-content: center;">
+          <button class="btn btn-ghost btn-sm" onclick="toggleAttendanceStatus(${member.id})">
+            ${member.status === 'Active' ? '⏸️ Go Break' : '▶️ Resume'}
+          </button>
+          <button class="btn btn-sm ${member.status === 'Offline' ? 'btn-orange' : 'btn-red'}" onclick="triggerPunchClock(${member.id})">
+            ${member.status === 'Offline' ? '📥 Punch In' : '📤 Punch Out'}
+          </button>
+          <button class="btn btn-red btn-sm" style="background: rgba(255,75,110,0.15); border: 1px solid rgba(255,75,110,0.3); color: var(--red);" onclick="removeStaffMember(${member.id})">
+            ❌ Remove
+          </button>
+        </div>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function toggleAttendanceStatus(id) {
+  const member = DB.staff.find(s => s.id === id);
+  if (!member) return;
+  
+  if (member.status === 'Offline') {
+    showToast('Cannot set state! Employee must check-in/punch-in first.', 'error');
+    return;
+  }
+  
+  member.status = member.status === 'Active' ? 'On Break' : 'Active';
+  saveModel('idc_staff', DB.staff);  // BUG FIX: was 'Shri Nidhi _staff' (typo from lost session)
+  showToast(`${member.name} marked as ${member.status.toUpperCase()}`, 'info');
+  renderStaffManagementDirectory();
+  calculateDashboardMetrics();
+}
+
+function triggerPunchClock(id) {
+  const member = DB.staff.find(s => s.id === id);
+  if (!member) return;
+  
+  const currentTimeString = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+  
+  if (member.status === 'Offline') {
+    member.status = 'Active';
+    member.punchIn = currentTimeString;
+    member.punchOut = '-';
+    member.totalHours = '0.0 hrs';
+    showToast(`🟢 Attendance Logged: ${member.name} Punched In at ${currentTimeString}`, 'success');
+  } else {
+    member.status = 'Offline';
+    member.punchOut = currentTimeString;
+    member.totalHours = (4.5 + Math.random() * 4).toFixed(1) + ' hrs';
+    showToast(`🛑 Attendance Logged: ${member.name} Punched Out at ${currentTimeString}`, 'info');
+  }
+  
+  saveModel('idc_staff', DB.staff);
+  renderStaffManagementDirectory();
+  calculateDashboardMetrics();
+  populateTableWaiterSelectionLists();
+}
+
+function addNewStaffMember() {
+  const nameVal = document.getElementById('new-staff-name').value.trim();
+  const roleVal = document.getElementById('new-staff-role').value;
+  
+  if (!nameVal) {
+    showToast('Staff registration data structural details missing!', 'error');
+    return;
+  }
+  
+  const nextId = DB.staff.length > 0 ? Math.max(...DB.staff.map(s => s.id)) + 1 : 1;
+  DB.staff.push({
+    id: nextId,
+    name: nameVal,
+    role: roleVal,
+    status: 'Offline',
+    punchIn: '-',
+    punchOut: '-',
+    totalHours: '0.0 hrs'
+  });
+  
+  saveModel('idc_staff', DB.staff);
+  document.getElementById('new-staff-name').value = '';
+  closeModal('modal-add-staff');
+  showToast(`${nameVal} appended onto digital directory database.`, 'success');
+  renderStaffManagementDirectory();
+  calculateDashboardMetrics();
+}
+
+function removeStaffMember(id) {
+  const index = DB.staff.findIndex(s => s.id === id);
+  if (index === -1) return;
+  
+  const staffName = DB.staff[index].name;
+  const isServing = DB.tables.some(t => t.waiter === staffName && t.status === 'occupied');
+  if (isServing) {
+    showToast(`Cannot remove ${staffName}! They are currently assigned to active tables on floor map.`, 'error');
+    return;
+  }
+  
+  if (confirm(`Are you sure you want to permanently delete ${staffName} from staff registry?`)) {
+    DB.staff.splice(index, 1);
+    saveModel('idc_staff', DB.staff);
+    showToast(`🗑️ ${staffName} removed from restaurant directory database matrix.`, 'info');
+    
+    renderStaffManagementDirectory();
+    calculateDashboardMetrics();
+    populateTableWaiterSelectionLists();
+  }
+}
+
+function executePasswordReset() {
+  const targetRole = document.getElementById('reset-target-role').value;
+  const newPass = document.getElementById('reset-new-pass').value;
+  const confirmPass = document.getElementById('reset-confirm-pass').value;
+  
+  if (!newPass || !confirmPass) {
+    showToast('Values inside password processing blocks are required!', 'error');
+    return;
+  }
+  
+  if (newPass !== confirmPass) {
+    showToast('Passcode verification fields failure. Data matrices mismatch!', 'error');
+    return;
+  }
+  
+  DB.passwords[targetRole] = newPass;
+  saveModel('idc_passwords', DB.passwords);
+  
+  document.getElementById('reset-new-pass').value = '';
+  document.getElementById('reset-confirm-pass').value = '';
+  
+  showToast(`🔒 Cryptographic Master Passcode for ${targetRole} updated successfully!`, 'success');
+  
+  if (targetRole === 'Owner') {
+    showToast('Owner security changed. Logging out for verification.', 'info');
+    setTimeout(() => { logout(); }, 1500);
+  }
+}
+
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+/* ═══ RECENT BILL HISTORY FUNCTIONS ═══ */
+
+// Function to render recent bill history with filtering
+function renderRecentBillHistory() {
+  const limit = parseInt(document.getElementById('bill-history-limit').value) || 10;
+  const paymentFilter = document.getElementById('bill-filter-payment').value;
+  const statusFilter = document.getElementById('bill-filter-status').value;
+  const sortOrder = document.getElementById('bill-sort-order').value;
+
+  // Use billHistory — the actual store where settled bills are saved
+  // Field names: billId, dateTime, subtotal, gst, total, paymentMethod, tableId, items
+  let bills = (DB.billHistory || []).slice();
+
+  // Apply filters — billHistory uses 'paymentMethod' (not 'paymentMode')
+  if (paymentFilter) {
+    bills = bills.filter(b => b.paymentMethod === paymentFilter);
+  }
+  // billHistory bills are always Settled; only filter if "Pending" chosen (won't match any)
+  if (statusFilter && statusFilter !== 'Settled') {
+    bills = bills.filter(b => (b.status || 'Settled') === statusFilter);
+  }
+
+  // Apply sorting — billHistory uses 'dateTime' and 'total'
+  switch(sortOrder) {
+    case 'newest':
+      bills.sort((a, b) => new Date(b.dateTime) - new Date(a.dateTime));
+      break;
+    case 'oldest':
+      bills.sort((a, b) => new Date(a.dateTime) - new Date(b.dateTime));
+      break;
+    case 'highest':
+      bills.sort((a, b) => (b.total || 0) - (a.total || 0));
+      break;
+    case 'lowest':
+      bills.sort((a, b) => (a.total || 0) - (b.total || 0));
+      break;
+  }
+
+  // Limit results
+  bills = bills.slice(0, limit);
+
+  const tbody = document.getElementById('recent-bills-table-body');
+  const emptyState = document.getElementById('recent-bills-empty');
+
+  if (bills.length === 0) {
+    tbody.innerHTML = '';
+    emptyState.style.display = 'block';
+    return;
+  }
+
+  emptyState.style.display = 'none';
+
+  tbody.innerHTML = bills.map(bill => {
+    const date = new Date(bill.dateTime);
+    const dateStr = date.toLocaleDateString('en-IN');
+    const timeStr = date.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+    const itemCount = (bill.items || []).length;
+    const subtotal = bill.subtotal || 0;
+    const gst = bill.gst || 0;
+    const total = bill.total || (subtotal + gst);
+
+    const paymentIcons = { 'Cash': '💵', 'Card': '💳', 'UPI': '📱' };
+    const paymentIcon = paymentIcons[bill.paymentMethod] || '💰';
+
+    return `
+      <tr class="bill-row-hover" onclick="showBillDetailModal('${bill.billId}')">
+        <td><strong>#${bill.billId}</strong></td>
+        <td><small style="color:var(--text-secondary);">${dateStr}<br>${timeStr}</small></td>
+        <td>${bill.tableId || 'Walk-in'}</td>
+        <td><small style="color:var(--text-secondary);">${itemCount > 0 ? itemCount + ' item' + (itemCount !== 1 ? 's' : '') : '—'}</small></td>
+        <td style="text-align:right;">₹${subtotal.toFixed(2)}</td>
+        <td style="text-align:right;">₹${gst.toFixed(2)}</td>
+        <td style="text-align:right;"><strong>₹${total.toFixed(2)}</strong></td>
+        <td>${paymentIcon} ${bill.paymentMethod || 'N/A'}</td>
+        <td style="text-align:center;">
+          <span class="bill-status-badge bill-status-settled">Settled</span>
+        </td>
+        <td style="text-align:center;">
+          <button class="bill-action-btn" onclick="event.stopPropagation(); showBillDetailModal('${bill.billId}')">View</button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+// Function to show bill detail modal
+function showBillDetailModal(billId) {
+  const bill = (DB.billHistory || []).find(b => b.billId === billId);
+  if (!bill) {
+    showToast('Bill not found!', 'error');
+    return;
+  }
+
+  const date = new Date(bill.dateTime);
+  const dateStr = date.toLocaleDateString('en-IN', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
+  const timeStr = date.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+
+  const itemsHTML = (bill.items || []).map(item => `
+    <div class="bill-item-row">
+      <span>${item.name || item.itemName}</span>
+      <span>${item.qty || 1}x @ ₹${(item.price || 0).toFixed(2)} = <strong>₹${((item.qty || 1) * (item.price || 0)).toFixed(2)}</strong></span>
+    </div>
+  `).join('');
+
+  const modalContent = `
+    <div style="margin-bottom:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:start; margin-bottom:12px;">
+        <div>
+          <div style="font-size:24px; font-weight:700; color:var(--saffron);">Bill #${bill.billId}</div>
+          <div style="font-size:12px; color:var(--text-secondary);">${dateStr} at ${timeStr}</div>
+        </div>
+        <button onclick="document.getElementById('bill-detail-overlay').classList.remove('active');" 
+          style="background:none; border:none; color:var(--text-secondary); font-size:24px; cursor:pointer;">✕</button>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px; padding:12px; background:var(--bg-elevated); border-radius:8px;">
+        <div>
+          <div style="font-size:11px; color:var(--text-secondary); text-transform:uppercase;">Table/Order</div>
+          <div style="font-size:16px; font-weight:700;">${bill.tableId || 'Walk-in'}</div>
+        </div>
+        <div>
+          <div style="font-size:11px; color:var(--text-secondary); text-transform:uppercase;">Payment Mode</div>
+          <div style="font-size:16px; font-weight:700;">${bill.paymentMethod || 'Cash'}</div>
+        </div>
+        <div>
+          <div style="font-size:11px; color:var(--text-secondary); text-transform:uppercase;">Status</div>
+          <div style="font-size:14px; font-weight:700;">
+            <span class="bill-status-badge bill-status-settled" style="padding:6px 12px;">Settled</span>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:11px; color:var(--text-secondary); text-transform:uppercase;">Items Count</div>
+          <div style="font-size:16px; font-weight:700;">${(bill.items || []).length || '—'}</div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:16px;">
+        <div style="font-size:13px; font-weight:700; margin-bottom:8px; color:var(--text-primary);">Bill Items</div>
+        <div class="bill-items-list">
+          ${itemsHTML || '<div style="text-align:center; color:var(--text-secondary); padding:20px;">No items recorded</div>'}
+        </div>
+      </div>
+
+      <div style="background:var(--bg-elevated); border-radius:8px; padding:12px;">
+        <div class="bill-summary-row">
+          <span>Subtotal:</span>
+          <span>₹${(bill.subtotal || 0).toFixed(2)}</span>
+        </div>
+        <div class="bill-summary-row" style="border:none; color:var(--yellow);">
+          <span>GST (5%):</span>
+          <span>₹${(bill.gst || 0).toFixed(2)}</span>
+        </div>
+        <div class="bill-summary-row" style="border:none; border-top:2px solid var(--border); font-size:16px; color:var(--green);">
+          <span>Grand Total:</span>
+          <span>₹${(bill.total || (bill.subtotal + bill.gst) || 0).toFixed(2)}</span>
+        </div>
+      </div>
+
+      <div style="margin-top:16px; display:flex; gap:8px;">
+        <button class="btn btn-orange" style="flex:1; padding:10px;" onclick="printBillReceipt('${bill.billId}')">🖨️ Print Receipt</button>
+        <button class="btn btn-ghost" style="flex:1; padding:10px;" onclick="document.getElementById('bill-detail-overlay').classList.remove('active');">Close</button>
+      </div>
+    </div>
+  `;
+
+  let overlay = document.getElementById('bill-detail-overlay');
+  if (!overlay) {
+    overlay = document.createElement('div');
+    overlay.id = 'bill-detail-overlay';
+    overlay.className = 'bill-detail-overlay';
+    document.body.appendChild(overlay);
+  }
+
+  overlay.innerHTML = `<div class="bill-detail-popup">${modalContent}</div>`;
+  overlay.classList.add('active');
+
+  // Close on overlay click
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) overlay.classList.remove('active');
+  });
+}
+
+// Function to print bill receipt
+function printBillReceipt(billId) {
+  const bill = (DB.billHistory || []).find(b => b.billId === billId);
+  if (!bill) return;
+
+  const printWindow = window.open('', '_blank');
+  const date = new Date(bill.dateTime);
+  
+  let itemsHTML = (bill.items || []).map(item => `
+    <tr>
+      <td>${item.name || item.itemName}</td>
+      <td style="text-align:center;">${item.qty || 1}</td>
+      <td style="text-align:right;">₹${(item.price || 0).toFixed(2)}</td>
+      <td style="text-align:right;">₹${((item.qty || 1) * (item.price || 0)).toFixed(2)}</td>
+    </tr>
+  `).join('') || '<tr><td colspan="4" style="text-align:center; color:#666;">No items recorded</td></tr>';
+
+  printWindow.document.write(`
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <title>Bill #${bill.billId}</title>
+      <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .header { text-align: center; margin-bottom: 20px; }
+        .header h2 { margin: 0; }
+        .header p { margin: 4px 0; color: #666; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        th, td { padding: 8px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #f5f5f5; font-weight: bold; }
+        .summary { margin-top: 15px; text-align: right; }
+        .summary div { margin: 5px 0; }
+        .total { font-weight: bold; font-size: 16px; border-top: 2px solid #000; padding-top: 10px; }
+      
+/* ── Mobile Responsive ── */
+.hamburger-btn {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  flex-direction: column;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+}
+.hamburger-btn:hover { background: var(--bg-elevated); }
+.hamburger-btn span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--text-primary);
+  border-radius: 2px;
+}
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(10,30,80,0.35);
+  backdrop-filter: blur(2px);
+  z-index: 90;
+}
+.sidebar-overlay.open { display: block; }
+
+@media (max-width: 900px) {
+  .hamburger-btn { display: flex; }
+  .sidebar {
+    position: fixed;
+    left: -260px;
+    transition: left 0.28s cubic-bezier(0.4,0,0.2,1);
+    z-index: 200;
+    width: 260px;
+  }
+  .sidebar.open {
+    left: 0;
+    box-shadow: 4px 0 32px rgba(10,40,120,0.18);
+  }
+  .main { margin-left: 0 !important; }
+  .content { padding: 14px 12px !important; }
+  .topbar { padding: 0 14px !important; }
+  .tables-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)) !important; }
+  .order-layout { flex-direction: column !important; }
+  .menu-panel { border-right: none !important; border-bottom: 1px solid var(--border); }
+  .order-panel { height: 420px; min-width: unset !important; width: 100% !important; max-width: 100% !important; }
+  .auth-card { width: 96vw; padding: 28px 18px; }
+  .role-select-grid { grid-template-columns: 1fr 1fr 1fr !important; }
+  .modal-card { width: 96vw !important; max-width: 96vw !important; }
+}
+@media (max-width: 480px) {
+  .role-select-grid { grid-template-columns: 1fr 1fr !important; }
+  .table-number { font-size: 18px !important; }
+}
+
+</style>
+    </head>
+    <body>
+      <div class="header">
+        <h2>SHRI NIDHI - North Indian Restaurant</h2>
+        <p>Bill Receipt</p>
+        <p>Bill #${bill.billId} | ${date.toLocaleDateString('en-IN')} ${date.toLocaleTimeString('en-IN')}</p>
+      </div>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>Item Name</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${itemsHTML}
+        </tbody>
+      </table>
+
+      <div class="summary">
+        <div>Subtotal: ₹${(bill.subtotal || 0).toFixed(2)}</div>
+        <div>GST (5%): ₹${(bill.gst || 0).toFixed(2)}</div>
+        <div class="total">Grand Total: ₹${(bill.total || 0).toFixed(2)}</div>
+        <div style="margin-top:10px; color:#666;">Payment: ${bill.paymentMethod || 'Cash'}</div>
+      </div>
+
+      <p style="text-align:center; margin-top:30px; color:#666; font-size:12px;">Thank you for your visit!</p>
+    
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js')
+      .then(reg => console.log('✓ PWA Service Worker registered:', reg.scope))
+      .catch(err => console.warn('SW registration failed:', err));
+  });
+}
+
+// PWA install prompt
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  // Show install banner after login
+  const banner = document.getElementById('pwa-install-banner');
+  if (banner) banner.style.display = 'flex';
+});
+window.addEventListener('appinstalled', () => {
+  const banner = document.getElementById('pwa-install-banner');
+  if (banner) banner.style.display = 'none';
+  deferredPrompt = null;
+});
+function installPWA() {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
+}
+</script>
+</body>
+    </html>
+  `);
+  printWindow.document.close();
+  setTimeout(() => printWindow.print(), 250);
+}
+
+
+// ══════════════════════════════════════════════════════
+// ONLINE ORDERS MODULE — Swiggy / Zomato Manual Entry
+// ══════════════════════════════════════════════════════
+
+// State for the online order form
+let onlineCart = [];
+let onlinePlatform = 'Swiggy';
+
+function setOnlinePlatform(platform) {
+  onlinePlatform = platform;
+  document.getElementById('online-platform-swiggy').style.background = platform === 'Swiggy' ? '#fc8019' : '';
+  document.getElementById('online-platform-swiggy').className = platform === 'Swiggy' ? 'btn btn-orange btn-sm' : 'btn btn-ghost btn-sm';
+  document.getElementById('online-platform-zomato').style.background = platform === 'Zomato' ? '#e23744' : '';
+  document.getElementById('online-platform-zomato').className = platform === 'Zomato' ? 'btn btn-orange btn-sm' : 'btn btn-ghost btn-sm';
+}
+
+function populateOnlineItemDropdown() {
+  const sel = document.getElementById('online-item-select');
+  if (!sel) return;
+  const current = sel.value;
+  sel.innerHTML = '<option value="">— Pick item from menu —</option>';
+  (DB.menuItems || []).forEach(item => {
+    const opt = document.createElement('option');
+    opt.value = JSON.stringify({ name: item.name, price: item.price });
+    opt.textContent = `${item.name} — ₹${item.price}`;
+    sel.appendChild(opt);
+  });
+  sel.value = current;
+}
+
+function addOnlineItem() {
+  const sel = document.getElementById('online-item-select');
+  const qtyInput = document.getElementById('online-item-qty');
+  if (!sel.value) { showToast('Please select an item first', 'warning'); return; }
+  const item = JSON.parse(sel.value);
+  const qty = parseInt(qtyInput.value) || 1;
+  const existing = onlineCart.find(i => i.name === item.name);
+  if (existing) {
+    existing.qty += qty;
+  } else {
+    onlineCart.push({ name: item.name, price: item.price, qty });
+  }
+  sel.value = '';
+  qtyInput.value = 1;
+  renderOnlineCart();
+}
+
+function removeOnlineItem(index) {
+  onlineCart.splice(index, 1);
+  renderOnlineCart();
+}
+
+function renderOnlineCart() {
+  const container = document.getElementById('online-cart-items');
+  if (!container) return;
+  if (onlineCart.length === 0) {
+    container.innerHTML = '<div style="text-align:center;padding:20px;color:var(--text-muted);font-size:13px;">No items added yet</div>';
+    document.getElementById('online-subtotal').textContent = '₹0.00';
+    document.getElementById('online-gst').textContent = '₹0.00';
+    document.getElementById('online-total').textContent = '₹0.00';
+    return;
+  }
+  let subtotal = 0;
+  container.innerHTML = onlineCart.map((item, i) => {
+    subtotal += item.price * item.qty;
+    return `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);">
+        <div>
+          <span style="font-weight:600;">${item.name}</span>
+          <span style="font-size:12px;color:var(--text-secondary);margin-left:8px;">${item.qty}× @ ₹${item.price.toFixed(2)}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-weight:700;">₹${(item.price * item.qty).toFixed(2)}</span>
+          <button onclick="removeOnlineItem(${i})" style="background:none;border:none;color:var(--red);cursor:pointer;font-size:16px;">✕</button>
+        </div>
+      </div>`;
+  }).join('');
+  const gst = subtotal * 0.05;
+  const total = subtotal + gst;
+  document.getElementById('online-subtotal').textContent = `₹${subtotal.toFixed(2)}`;
+  document.getElementById('online-gst').textContent = `₹${gst.toFixed(2)}`;
+  document.getElementById('online-total').textContent = `₹${total.toFixed(2)}`;
+}
+
+function placeOnlineOrder() {
+  const customerName = document.getElementById('online-customer-name').value.trim();
+  const orderRef = document.getElementById('online-order-ref').value.trim();
+  const paymentMethod = document.getElementById('online-payment').value;
+
+  if (!customerName) { showToast('Please enter customer name', 'warning'); return; }
+  if (onlineCart.length === 0) { showToast('Please add at least one item', 'warning'); return; }
+
+  const subtotal = onlineCart.reduce((s, i) => s + i.price * i.qty, 0);
+  const gst = subtotal * 0.05;
+  const total = subtotal + gst;
+  const now = new Date();
+  const timeStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+  const billId = `INV-${String(DB.billCounter).padStart(4, '0')}`;
+  const kotId = `KOT-${String(DB.kotCounter).padStart(3, '0')}`;
+  const tableId = `${onlinePlatform}-${orderRef || customerName}`;
+  const platformBadge = onlinePlatform === 'Swiggy' ? '🟠' : '🔴';
+
+  // 1. Push to KOT board
+  const newKot = {
+    id: kotId,
+    tableId: `${platformBadge} ${tableId}`,
+    waiter: `${onlinePlatform} · ${customerName}`,
+    status: 'new',
+    time: timeStr,
+    items: onlineCart.map(i => ({ name: i.name, qty: i.qty })),
+    isOnline: true,
+    platform: onlinePlatform
+  };
+  DB.kot.push(newKot);
+  DB.kotCounter++;
+  saveModel('idc_kot', DB.kot);
+  saveModel('idc_kot_counter', DB.kotCounter);
+
+  // 2. Push to billHistory (settled immediately — online orders are pre-paid or COD)
+  DB.billHistory.push({
+    billId,
+    dateTime: now.toISOString(),
+    tableId: `${platformBadge} ${onlinePlatform}${orderRef ? ' · ' + orderRef : ''}`,
+    waiter: customerName,
+    items: onlineCart.map(i => ({ name: i.name, qty: i.qty, price: i.price })),
+    subtotal: Math.round(subtotal),
+    gst: Math.round(gst),
+    total: Math.round(total),
+    paymentMethod,
+    platform: onlinePlatform,
+    customerName,
+    orderRef
+  });
+  DB.billCounter++;
+  saveModel('idc_bill_history', DB.billHistory);
+  saveModel('idc_bill_counter', DB.billCounter);
+
+  // 3. Update sales reports
+  DB.reports.totalRevenue += Math.round(total);
+  DB.reports.billCount += 1;
+  if (paymentMethod === 'Cash') DB.reports.cashTotal += Math.round(total);
+  if (paymentMethod === 'Card') DB.reports.cardTotal += Math.round(total);
+  if (paymentMethod === 'UPI')  DB.reports.upiTotal += Math.round(total);
+  saveModel('idc_reports', DB.reports);
+  calculateDashboardMetrics();
+
+  // 4. Add to active online orders list in DB
+  if (!DB.onlineOrders) DB.onlineOrders = [];
+  DB.onlineOrders.push({
+    id: billId,
+    kotId,
+    platform: onlinePlatform,
+    customerName,
+    orderRef,
+    items: [...onlineCart],
+    subtotal: Math.round(subtotal),
+    gst: Math.round(gst),
+    total: Math.round(total),
+    paymentMethod,
+    status: 'Preparing',
+    dateTime: now.toISOString(),
+    timeStr
+  });
+  saveModel('idc_online_orders', DB.onlineOrders);
+
+  showToast(`✅ ${onlinePlatform} order placed! KOT ${kotId} sent to kitchen.`, 'success');
+
+  // Reset form
+  onlineCart = [];
+  document.getElementById('online-customer-name').value = '';
+  document.getElementById('online-order-ref').value = '';
+  renderOnlineCart();
+  renderOnlineOrdersList();
+}
+
+function updateOnlineOrderStatus(orderId, newStatus) {
+  const order = (DB.onlineOrders || []).find(o => o.id === orderId);
+  if (!order) return;
+  order.status = newStatus;
+  saveModel('idc_online_orders', DB.onlineOrders);
+  renderOnlineOrdersList();
+  showToast(`Order ${orderId} marked as ${newStatus}`, 'success');
+}
+
+function renderOnlineOrdersList() {
+  const container = document.getElementById('online-orders-list');
+  const countEl = document.getElementById('online-active-count');
+  if (!container) return;
+
+  const activeOrders = (DB.onlineOrders || []).filter(o => o.status !== 'Delivered');
+  if (countEl) countEl.textContent = activeOrders.length;
+
+  if (activeOrders.length === 0) {
+    container.innerHTML = `<div style="text-align:center;padding:40px;color:var(--text-muted);"><div style="font-size:40px;margin-bottom:10px;">🛵</div>No active online orders</div>`;
+    return;
+  }
+
+  container.innerHTML = activeOrders.slice().reverse().map(order => {
+    const platformColor = order.platform === 'Swiggy' ? '#fc8019' : '#e23744';
+    const platformBadge = order.platform === 'Swiggy' ? '🟠' : '🔴';
+    const statusColors = { Preparing: 'var(--yellow)', 'Out for Delivery': 'var(--blue)', Delivered: 'var(--green)' };
+    const statusColor = statusColors[order.status] || 'var(--text-secondary)';
+    return `
+      <div style="border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:10px;border-left:4px solid ${platformColor};">
+        <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:8px;">
+          <div>
+            <span style="font-size:16px;font-weight:700;">${platformBadge} ${order.platform}</span>
+            ${order.orderRef ? `<span style="font-size:12px;color:var(--text-secondary);margin-left:8px;">${order.orderRef}</span>` : ''}
+            <div style="font-size:13px;margin-top:2px;">👤 ${order.customerName} · 🕐 ${order.timeStr}</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-weight:700;font-size:16px;color:var(--green);">₹${order.total}</div>
+            <div style="font-size:11px;color:${statusColor};font-weight:700;">${order.status}</div>
+          </div>
+        </div>
+        <div style="font-size:12px;color:var(--text-secondary);margin-bottom:10px;">
+          ${order.items.map(i => `${i.qty}× ${i.name}`).join(' · ')}
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          ${order.status === 'Preparing' ? `<button class="btn btn-sm" style="background:var(--blue);color:#fff;padding:5px 12px;border-radius:6px;border:none;cursor:pointer;" onclick="updateOnlineOrderStatus('${order.id}','Out for Delivery')">🛵 Out for Delivery</button>` : ''}
+          ${order.status === 'Out for Delivery' ? `<button class="btn btn-sm" style="background:var(--green);color:#fff;padding:5px 12px;border-radius:6px;border:none;cursor:pointer;" onclick="updateOnlineOrderStatus('${order.id}','Delivered')">✅ Delivered</button>` : ''}
+          <span style="font-size:11px;color:var(--text-muted);align-self:center;margin-left:4px;">KOT: ${order.kotId} · Bill: #${order.id}</span>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+setTimeout(() => {
+  if (document.getElementById('recent-bills-table-body')) {
+    renderRecentBillHistory();
+  }
+}, 1000);
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js')
+      .then(reg => console.log('✓ PWA Service Worker registered:', reg.scope))
+      .catch(err => console.warn('SW registration failed:', err));
+  });
+}
+
+// PWA install prompt
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  // Show install banner after login
+  const banner = document.getElementById('pwa-install-banner');
+  if (banner) banner.style.display = 'flex';
+});
+window.addEventListener('appinstalled', () => {
+  const banner = document.getElementById('pwa-install-banner');
+  if (banner) banner.style.display = 'none';
+  deferredPrompt = null;
+});
+function installPWA() {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
+}
+</script>
+</body>
+</html>

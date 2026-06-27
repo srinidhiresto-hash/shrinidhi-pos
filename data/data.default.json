@@ -1,0 +1,1733 @@
+{
+  "tables": [
+    {
+      "id": "T-01",
+      "seats": 2,
+      "status": "available",
+      "waiter": "",
+      "amount": 0,
+      "items": []
+    },
+    {
+      "id": "T-02",
+      "seats": 4,
+      "status": "occupied",
+      "waiter": "Rahul Sharma",
+      "amount": 966,
+      "items": [
+        {
+          "id": 102,
+          "name": "Butter Chicken Loaded",
+          "price": 340,
+          "qty": 2
+        },
+        {
+          "id": 104,
+          "name": "Garlic Butter Naan Flat",
+          "price": 60,
+          "qty": 4
+        }
+      ]
+    },
+    {
+      "id": "T-03",
+      "seats": 4,
+      "status": "occupied",
+      "waiter": "Amit Patel",
+      "amount": 441,
+      "items": [
+        {
+          "id": 103,
+          "name": "Dal Makhani Slow Cook",
+          "price": 240,
+          "qty": 1
+        },
+        {
+          "id": 109,
+          "name": "Mango Lassi Creamy Yogurt",
+          "price": 80,
+          "qty": 2
+        }
+      ]
+    },
+    {
+      "id": "T-04",
+      "seats": 6,
+      "status": "reserved",
+      "waiter": "",
+      "amount": 0,
+      "items": []
+    },
+    {
+      "id": "T-05",
+      "seats": 4,
+      "status": "occupied",
+      "waiter": "Priya Singh",
+      "amount": 389,
+      "items": [
+        {
+          "id": 101,
+          "name": "Paneer Tikka Masala",
+          "price": 280,
+          "qty": 1
+        },
+        {
+          "id": 105,
+          "name": "Tandoori Roti Whole",
+          "price": 30,
+          "qty": 3
+        }
+      ]
+    },
+    {
+      "id": "T-06",
+      "seats": 2,
+      "status": "available",
+      "waiter": "",
+      "amount": 0,
+      "items": []
+    },
+    {
+      "id": "T-07",
+      "seats": 4,
+      "status": "cleaning",
+      "waiter": "",
+      "amount": 0,
+      "items": []
+    },
+    {
+      "id": "T-08",
+      "seats": 8,
+      "status": "available",
+      "waiter": "",
+      "amount": 0,
+      "items": []
+    }
+  ],
+  "kot": [
+    {
+      "id": "KOT-001",
+      "tableId": "T-02",
+      "waiter": "Rahul Sharma",
+      "status": "prep",
+      "time": "02:14 PM",
+      "items": [
+        {
+          "name": "Butter Chicken Loaded",
+          "qty": 2
+        },
+        {
+          "name": "Garlic Butter Naan Flat",
+          "qty": 4
+        }
+      ]
+    },
+    {
+      "id": "KOT-002",
+      "tableId": "T-03",
+      "waiter": "Amit Patel",
+      "status": "new",
+      "time": "02:21 PM",
+      "items": [
+        {
+          "name": "Dal Makhani Slow Cook",
+          "qty": 1
+        },
+        {
+          "name": "Mango Lassi Creamy Yogurt",
+          "qty": 2
+        }
+      ]
+    },
+    {
+      "id": "KOT-003",
+      "tableId": "T-05",
+      "waiter": "Priya Singh",
+      "status": "ready",
+      "time": "02:08 PM",
+      "items": [
+        {
+          "name": "Paneer Tikka Masala",
+          "qty": 1
+        },
+        {
+          "name": "Tandoori Roti Whole",
+          "qty": 3
+        }
+      ]
+    }
+  ],
+  "staff": [
+    {
+      "id": 1,
+      "name": "Rahul Sharma",
+      "role": "Floor Waiter",
+      "status": "Active",
+      "punchIn": "09:15 AM",
+      "punchOut": "-",
+      "totalHours": "6.5 hrs"
+    },
+    {
+      "id": 2,
+      "name": "Amit Patel",
+      "role": "Floor Waiter",
+      "status": "Active",
+      "punchIn": "10:00 AM",
+      "punchOut": "-",
+      "totalHours": "5.7 hrs"
+    },
+    {
+      "id": 3,
+      "name": "Priya Singh",
+      "role": "Floor Waiter",
+      "status": "Active",
+      "punchIn": "11:30 AM",
+      "punchOut": "-",
+      "totalHours": "4.2 hrs"
+    },
+    {
+      "id": 4,
+      "name": "Vikram Malhotra",
+      "role": "Kitchen Chef",
+      "status": "Active",
+      "punchIn": "08:00 AM",
+      "punchOut": "-",
+      "totalHours": "7.8 hrs"
+    },
+    {
+      "id": 5,
+      "name": "Suresh Kumar",
+      "role": "Cashier Standby",
+      "status": "Offline",
+      "punchIn": "-",
+      "punchOut": "-",
+      "totalHours": "0.0 hrs"
+    }
+  ],
+  "inventory": [
+    {
+      "name": "Premium Shahi Paneer Cheese",
+      "stock": 42,
+      "max": 50,
+      "unit": "kg"
+    },
+    {
+      "name": "Fresh Poultry Chicken Cut",
+      "stock": 8,
+      "max": 40,
+      "unit": "kg"
+    },
+    {
+      "name": "Dehradun Basmati Long Rice",
+      "stock": 120,
+      "max": 150,
+      "unit": "kg"
+    },
+    {
+      "name": "Amul Pasteurized Cream Butter",
+      "stock": 18,
+      "max": 20,
+      "unit": "kg"
+    },
+    {
+      "name": "Refined Fine Wheat Flour (Maida)",
+      "stock": 85,
+      "max": 100,
+      "unit": "kg"
+    }
+  ],
+  "menu": [
+    {
+      "id": 2001,
+      "name": "Manchow Soup",
+      "price": 95,
+      "cat": "soup",
+      "type": "veg",
+      "emoji": "🍲"
+    },
+    {
+      "id": 2002,
+      "name": "Hot & Sour Soup",
+      "price": 95,
+      "cat": "soup",
+      "type": "veg",
+      "emoji": "🍲"
+    },
+    {
+      "id": 2003,
+      "name": "Sweet Corn Soup",
+      "price": 95,
+      "cat": "soup",
+      "type": "veg",
+      "emoji": "🍲"
+    },
+    {
+      "id": 2004,
+      "name": "Burnt Garlic Soup",
+      "price": 100,
+      "cat": "soup",
+      "type": "veg",
+      "emoji": "🍲"
+    },
+    {
+      "id": 2005,
+      "name": "Lemon Coriander Soup",
+      "price": 100,
+      "cat": "soup",
+      "type": "veg",
+      "emoji": "🍲"
+    },
+    {
+      "id": 2006,
+      "name": "Cream of Tomato",
+      "price": 90,
+      "cat": "soup",
+      "type": "veg",
+      "emoji": "🍲"
+    },
+    {
+      "id": 2007,
+      "name": "Cream of Spinach",
+      "price": 100,
+      "cat": "soup",
+      "type": "veg",
+      "emoji": "🍲"
+    },
+    {
+      "id": 2008,
+      "name": "Cream of Mushroom",
+      "price": 100,
+      "cat": "soup",
+      "type": "veg",
+      "emoji": "🍲"
+    },
+    {
+      "id": 2009,
+      "name": "Fry Papad",
+      "price": 30,
+      "cat": "papad",
+      "type": "veg",
+      "emoji": "🥗"
+    },
+    {
+      "id": 2010,
+      "name": "Roasted Papad",
+      "price": 30,
+      "cat": "papad",
+      "type": "veg",
+      "emoji": "🥗"
+    },
+    {
+      "id": 2011,
+      "name": "Masala Papad",
+      "price": 45,
+      "cat": "papad",
+      "type": "veg",
+      "emoji": "🥗"
+    },
+    {
+      "id": 2012,
+      "name": "Green Salad",
+      "price": 70,
+      "cat": "papad",
+      "type": "veg",
+      "emoji": "🥗"
+    },
+    {
+      "id": 2013,
+      "name": "Veg Raita",
+      "price": 70,
+      "cat": "raita",
+      "type": "veg",
+      "emoji": "🥛"
+    },
+    {
+      "id": 2014,
+      "name": "Bundi Raita",
+      "price": 80,
+      "cat": "raita",
+      "type": "veg",
+      "emoji": "🥛"
+    },
+    {
+      "id": 2015,
+      "name": "Pineapple Raita",
+      "price": 90,
+      "cat": "raita",
+      "type": "veg",
+      "emoji": "🥛"
+    },
+    {
+      "id": 2016,
+      "name": "Curd",
+      "price": 50,
+      "cat": "raita",
+      "type": "veg",
+      "emoji": "🥛"
+    },
+    {
+      "id": 2017,
+      "name": "Sweet Lassi",
+      "price": 60,
+      "cat": "raita",
+      "type": "veg",
+      "emoji": "🥛"
+    },
+    {
+      "id": 2018,
+      "name": "Salted Lassi",
+      "price": 60,
+      "cat": "raita",
+      "type": "veg",
+      "emoji": "🥛"
+    },
+    {
+      "id": 2019,
+      "name": "Butter Milk",
+      "price": 40,
+      "cat": "raita",
+      "type": "veg",
+      "emoji": "🥛"
+    },
+    {
+      "id": 2020,
+      "name": "Masala Butter Milk",
+      "price": 45,
+      "cat": "raita",
+      "type": "veg",
+      "emoji": "🥛"
+    },
+    {
+      "id": 2021,
+      "name": "Veg Crispy",
+      "price": 170,
+      "cat": "starter",
+      "type": "veg",
+      "emoji": "🥡"
+    },
+    {
+      "id": 2022,
+      "name": "Veg 65",
+      "price": 170,
+      "cat": "starter",
+      "type": "veg",
+      "emoji": "🥡"
+    },
+    {
+      "id": 2023,
+      "name": "Veg Manchurian",
+      "price": 170,
+      "cat": "starter",
+      "type": "veg",
+      "emoji": "🥡"
+    },
+    {
+      "id": 2024,
+      "name": "Paneer Chilly",
+      "price": 210,
+      "cat": "starter",
+      "type": "veg",
+      "emoji": "🥡"
+    },
+    {
+      "id": 2025,
+      "name": "Paneer Crispy",
+      "price": 210,
+      "cat": "starter",
+      "type": "veg",
+      "emoji": "🥡"
+    },
+    {
+      "id": 2026,
+      "name": "Paneer Manchurian",
+      "price": 200,
+      "cat": "starter",
+      "type": "veg",
+      "emoji": "🥡"
+    },
+    {
+      "id": 2027,
+      "name": "Paneer 65",
+      "price": 210,
+      "cat": "starter",
+      "type": "veg",
+      "emoji": "🥡"
+    },
+    {
+      "id": 2028,
+      "name": "Paneer Schezwan",
+      "price": 220,
+      "cat": "starter",
+      "type": "veg",
+      "emoji": "🥡"
+    },
+    {
+      "id": 2029,
+      "name": "Babycorn Chilly",
+      "price": 200,
+      "cat": "starter",
+      "type": "veg",
+      "emoji": "🥡"
+    },
+    {
+      "id": 2030,
+      "name": "Babycorn Manchurian",
+      "price": 190,
+      "cat": "starter",
+      "type": "veg",
+      "emoji": "🥡"
+    },
+    {
+      "id": 2031,
+      "name": "Gobi Manchurian",
+      "price": 170,
+      "cat": "starter",
+      "type": "veg",
+      "emoji": "🥡"
+    },
+    {
+      "id": 2032,
+      "name": "Gobi 65",
+      "price": 180,
+      "cat": "starter",
+      "type": "veg",
+      "emoji": "🥡"
+    },
+    {
+      "id": 2033,
+      "name": "Honey Chilly Potato",
+      "price": 190,
+      "cat": "starter",
+      "type": "veg",
+      "emoji": "🥡"
+    },
+    {
+      "id": 2034,
+      "name": "Chilli Garlic Potato",
+      "price": 190,
+      "cat": "starter",
+      "type": "veg",
+      "emoji": "🥡"
+    },
+    {
+      "id": 2035,
+      "name": "French Fries",
+      "price": 110,
+      "cat": "starter",
+      "type": "veg",
+      "emoji": "🥡"
+    },
+    {
+      "id": 2036,
+      "name": "Peri-Peri French Fries",
+      "price": 140,
+      "cat": "starter",
+      "type": "veg",
+      "emoji": "🥡"
+    },
+    {
+      "id": 2037,
+      "name": "Idly Chilly",
+      "price": 190,
+      "cat": "starter",
+      "type": "veg",
+      "emoji": "🥡"
+    },
+    {
+      "id": 2038,
+      "name": "Peri-Peri Bullet Idly",
+      "price": 200,
+      "cat": "starter",
+      "type": "veg",
+      "emoji": "🥡"
+    },
+    {
+      "id": 2039,
+      "name": "Paneer Tikka",
+      "price": 210,
+      "cat": "tandoor",
+      "type": "veg",
+      "emoji": "🔥"
+    },
+    {
+      "id": 2040,
+      "name": "Paneer Pahadi Tikka",
+      "price": 230,
+      "cat": "tandoor",
+      "type": "veg",
+      "emoji": "🔥"
+    },
+    {
+      "id": 2041,
+      "name": "Paneer Banjara Tikka",
+      "price": 220,
+      "cat": "tandoor",
+      "type": "veg",
+      "emoji": "🔥"
+    },
+    {
+      "id": 2042,
+      "name": "Hill Top Paneer",
+      "price": 220,
+      "cat": "tandoor",
+      "type": "veg",
+      "emoji": "🔥"
+    },
+    {
+      "id": 2043,
+      "name": "Tandoori Gobi",
+      "price": 190,
+      "cat": "tandoor",
+      "type": "veg",
+      "emoji": "🔥"
+    },
+    {
+      "id": 2044,
+      "name": "Tandoori Mushroom",
+      "price": 200,
+      "cat": "tandoor",
+      "type": "veg",
+      "emoji": "🔥"
+    },
+    {
+      "id": 2045,
+      "name": "Tandoori Aaloo",
+      "price": 180,
+      "cat": "tandoor",
+      "type": "veg",
+      "emoji": "🔥"
+    },
+    {
+      "id": 2046,
+      "name": "Stuffed Potato",
+      "price": 190,
+      "cat": "tandoor",
+      "type": "veg",
+      "emoji": "🔥"
+    },
+    {
+      "id": 2047,
+      "name": "Hara Bhara Kabab",
+      "price": 210,
+      "cat": "tandoor",
+      "type": "veg",
+      "emoji": "🔥"
+    },
+    {
+      "id": 2048,
+      "name": "Veg Hakka Noodles",
+      "price": 160,
+      "cat": "noodles",
+      "type": "veg",
+      "emoji": "🍜"
+    },
+    {
+      "id": 2049,
+      "name": "Veg Schezwan Noodles",
+      "price": 170,
+      "cat": "noodles",
+      "type": "veg",
+      "emoji": "🍜"
+    },
+    {
+      "id": 2050,
+      "name": "Burnt Garlic Noodles",
+      "price": 180,
+      "cat": "noodles",
+      "type": "veg",
+      "emoji": "🍜"
+    },
+    {
+      "id": 2051,
+      "name": "Chilli Garlic Noodles",
+      "price": 180,
+      "cat": "noodles",
+      "type": "veg",
+      "emoji": "🍜"
+    },
+    {
+      "id": 2052,
+      "name": "Triple Schezwan Noodles",
+      "price": 190,
+      "cat": "noodles",
+      "type": "veg",
+      "emoji": "🍜"
+    },
+    {
+      "id": 2053,
+      "name": "Veg Fried Rice",
+      "price": 160,
+      "cat": "noodles",
+      "type": "veg",
+      "emoji": "🍜"
+    },
+    {
+      "id": 2054,
+      "name": "Veg Schezwan Fried Rice",
+      "price": 170,
+      "cat": "noodles",
+      "type": "veg",
+      "emoji": "🍜"
+    },
+    {
+      "id": 2055,
+      "name": "Triple Schezwan Fried Rice",
+      "price": 190,
+      "cat": "noodles",
+      "type": "veg",
+      "emoji": "🍜"
+    },
+    {
+      "id": 2056,
+      "name": "Mix Fried Rice",
+      "price": 200,
+      "cat": "noodles",
+      "type": "veg",
+      "emoji": "🍜"
+    },
+    {
+      "id": 2057,
+      "name": "Paneer Fried Rice",
+      "price": 190,
+      "cat": "noodles",
+      "type": "veg",
+      "emoji": "🍜"
+    },
+    {
+      "id": 2058,
+      "name": "Mix Veg",
+      "price": 160,
+      "cat": "main",
+      "type": "veg",
+      "emoji": "🍛"
+    },
+    {
+      "id": 2059,
+      "name": "Veg Kadhai",
+      "price": 160,
+      "cat": "main",
+      "type": "veg",
+      "emoji": "🍛"
+    },
+    {
+      "id": 2060,
+      "name": "Veg Kolhapuri",
+      "price": 160,
+      "cat": "main",
+      "type": "veg",
+      "emoji": "🍛"
+    },
+    {
+      "id": 2061,
+      "name": "Veg Handi",
+      "price": 170,
+      "cat": "main",
+      "type": "veg",
+      "emoji": "🍛"
+    },
+    {
+      "id": 2062,
+      "name": "Veg Korma",
+      "price": 170,
+      "cat": "main",
+      "type": "veg",
+      "emoji": "🍛"
+    },
+    {
+      "id": 2063,
+      "name": "Veg Hyderabadi",
+      "price": 170,
+      "cat": "main",
+      "type": "veg",
+      "emoji": "🍛"
+    },
+    {
+      "id": 2064,
+      "name": "Veg Tiranga",
+      "price": 170,
+      "cat": "main",
+      "type": "veg",
+      "emoji": "🍛"
+    },
+    {
+      "id": 2065,
+      "name": "Paneer Butter Masala",
+      "price": 190,
+      "cat": "main",
+      "type": "veg",
+      "emoji": "🍛"
+    },
+    {
+      "id": 2066,
+      "name": "Paneer Kadhai",
+      "price": 190,
+      "cat": "main",
+      "type": "veg",
+      "emoji": "🍛"
+    },
+    {
+      "id": 2067,
+      "name": "Paneer Kolhapuri",
+      "price": 190,
+      "cat": "main",
+      "type": "veg",
+      "emoji": "🍛"
+    },
+    {
+      "id": 2068,
+      "name": "Paneer Matar",
+      "price": 180,
+      "cat": "main",
+      "type": "veg",
+      "emoji": "🍛"
+    },
+    {
+      "id": 2069,
+      "name": "Paneer Tikka Masala",
+      "price": 200,
+      "cat": "main",
+      "type": "veg",
+      "emoji": "🍛"
+    },
+    {
+      "id": 2070,
+      "name": "Paneer Handi",
+      "price": 190,
+      "cat": "main",
+      "type": "veg",
+      "emoji": "🍛"
+    },
+    {
+      "id": 2071,
+      "name": "Paneer Lababdar",
+      "price": 210,
+      "cat": "main",
+      "type": "veg",
+      "emoji": "🍛"
+    },
+    {
+      "id": 2072,
+      "name": "Palak Paneer",
+      "price": 200,
+      "cat": "main",
+      "type": "veg",
+      "emoji": "🍛"
+    },
+    {
+      "id": 2073,
+      "name": "Kaju Paneer",
+      "price": 200,
+      "cat": "main",
+      "type": "veg",
+      "emoji": "🍛"
+    },
+    {
+      "id": 2074,
+      "name": "Kaju Masala",
+      "price": 180,
+      "cat": "main",
+      "type": "veg",
+      "emoji": "🍛"
+    },
+    {
+      "id": 2075,
+      "name": "Kaju Kolhapuri",
+      "price": 180,
+      "cat": "main",
+      "type": "veg",
+      "emoji": "🍛"
+    },
+    {
+      "id": 2076,
+      "name": "Methi Masala",
+      "price": 160,
+      "cat": "main",
+      "type": "veg",
+      "emoji": "🍛"
+    },
+    {
+      "id": 2077,
+      "name": "Methi Lasooni",
+      "price": 160,
+      "cat": "main",
+      "type": "veg",
+      "emoji": "🍛"
+    },
+    {
+      "id": 2078,
+      "name": "Lasooni Palak",
+      "price": 180,
+      "cat": "main",
+      "type": "veg",
+      "emoji": "🍛"
+    },
+    {
+      "id": 2079,
+      "name": "Sabji Navratan",
+      "price": 200,
+      "cat": "main",
+      "type": "veg",
+      "emoji": "🍛"
+    },
+    {
+      "id": 2080,
+      "name": "Do Ratan",
+      "price": 200,
+      "cat": "main",
+      "type": "veg",
+      "emoji": "🍛"
+    },
+    {
+      "id": 2081,
+      "name": "Sev Bhaji",
+      "price": 160,
+      "cat": "main",
+      "type": "veg",
+      "emoji": "🍛"
+    },
+    {
+      "id": 2082,
+      "name": "Tawa Besan",
+      "price": 160,
+      "cat": "main",
+      "type": "veg",
+      "emoji": "🍛"
+    },
+    {
+      "id": 2083,
+      "name": "Tomato Chutney",
+      "price": 150,
+      "cat": "main",
+      "type": "veg",
+      "emoji": "🍛"
+    },
+    {
+      "id": 2084,
+      "name": "Thecha",
+      "price": 100,
+      "cat": "main",
+      "type": "veg",
+      "emoji": "🍛"
+    },
+    {
+      "id": 2085,
+      "name": "Singhdanadana Chutney",
+      "price": 120,
+      "cat": "main",
+      "type": "veg",
+      "emoji": "🍛"
+    },
+    {
+      "id": 2086,
+      "name": "Akkha Masoor",
+      "price": 160,
+      "cat": "main",
+      "type": "veg",
+      "emoji": "🍛"
+    },
+    {
+      "id": 2087,
+      "name": "Dal Fry",
+      "price": 130,
+      "cat": "main",
+      "type": "veg",
+      "emoji": "🍛"
+    },
+    {
+      "id": 2088,
+      "name": "Dal Tadka",
+      "price": 140,
+      "cat": "main",
+      "type": "veg",
+      "emoji": "🍛"
+    },
+    {
+      "id": 2089,
+      "name": "Dal Methi",
+      "price": 140,
+      "cat": "main",
+      "type": "veg",
+      "emoji": "🍛"
+    },
+    {
+      "id": 2090,
+      "name": "Dal Kolhapuri",
+      "price": 150,
+      "cat": "main",
+      "type": "veg",
+      "emoji": "🍛"
+    },
+    {
+      "id": 2091,
+      "name": "Tandoori Roti",
+      "price": 20,
+      "cat": "bread",
+      "type": "veg",
+      "emoji": "🫓"
+    },
+    {
+      "id": 2092,
+      "name": "Butter Roti",
+      "price": 25,
+      "cat": "bread",
+      "type": "veg",
+      "emoji": "🫓"
+    },
+    {
+      "id": 2093,
+      "name": "Naan",
+      "price": 35,
+      "cat": "bread",
+      "type": "veg",
+      "emoji": "🫓"
+    },
+    {
+      "id": 2094,
+      "name": "Butter Naan",
+      "price": 40,
+      "cat": "bread",
+      "type": "veg",
+      "emoji": "🫓"
+    },
+    {
+      "id": 2095,
+      "name": "Butter Garlic Naan",
+      "price": 55,
+      "cat": "bread",
+      "type": "veg",
+      "emoji": "🫓"
+    },
+    {
+      "id": 2096,
+      "name": "Kulcha",
+      "price": 30,
+      "cat": "bread",
+      "type": "veg",
+      "emoji": "🫓"
+    },
+    {
+      "id": 2097,
+      "name": "Butter Kulcha",
+      "price": 35,
+      "cat": "bread",
+      "type": "veg",
+      "emoji": "🫓"
+    },
+    {
+      "id": 2098,
+      "name": "Lachha Paratha",
+      "price": 40,
+      "cat": "bread",
+      "type": "veg",
+      "emoji": "🫓"
+    },
+    {
+      "id": 2099,
+      "name": "Aaloo Paratha",
+      "price": 80,
+      "cat": "bread",
+      "type": "veg",
+      "emoji": "🫓"
+    },
+    {
+      "id": 2100,
+      "name": "Paneer Paratha",
+      "price": 90,
+      "cat": "bread",
+      "type": "veg",
+      "emoji": "🫓"
+    },
+    {
+      "id": 2101,
+      "name": "Steam Rice",
+      "price": 90,
+      "cat": "rice",
+      "type": "veg",
+      "emoji": "🍚"
+    },
+    {
+      "id": 2102,
+      "name": "Jeera Rice",
+      "price": 140,
+      "cat": "rice",
+      "type": "veg",
+      "emoji": "🍚"
+    },
+    {
+      "id": 2103,
+      "name": "Masala Rice",
+      "price": 160,
+      "cat": "rice",
+      "type": "veg",
+      "emoji": "🍚"
+    },
+    {
+      "id": 2104,
+      "name": "Dal Khichdi",
+      "price": 150,
+      "cat": "rice",
+      "type": "veg",
+      "emoji": "🍚"
+    },
+    {
+      "id": 2105,
+      "name": "Veg Pulao",
+      "price": 160,
+      "cat": "rice",
+      "type": "veg",
+      "emoji": "🍚"
+    },
+    {
+      "id": 2106,
+      "name": "Ghee Rice",
+      "price": 160,
+      "cat": "rice",
+      "type": "veg",
+      "emoji": "🍚"
+    },
+    {
+      "id": 2107,
+      "name": "Curd Rice",
+      "price": 130,
+      "cat": "rice",
+      "type": "veg",
+      "emoji": "🍚"
+    },
+    {
+      "id": 2108,
+      "name": "Lemon Rice",
+      "price": 150,
+      "cat": "rice",
+      "type": "veg",
+      "emoji": "🍚"
+    },
+    {
+      "id": 2109,
+      "name": "Veg Biryani",
+      "price": 170,
+      "cat": "rice",
+      "type": "veg",
+      "emoji": "🍚"
+    },
+    {
+      "id": 2110,
+      "name": "Cold Coffee",
+      "price": 90,
+      "cat": "beverage",
+      "type": "veg",
+      "emoji": "🥤"
+    },
+    {
+      "id": 2111,
+      "name": "Chocolate Milkshake",
+      "price": 100,
+      "cat": "beverage",
+      "type": "veg",
+      "emoji": "🥤"
+    },
+    {
+      "id": 2112,
+      "name": "Butterscotch Milkshake",
+      "price": 110,
+      "cat": "beverage",
+      "type": "veg",
+      "emoji": "🥤"
+    },
+    {
+      "id": 2113,
+      "name": "Strawberry Milkshake",
+      "price": 110,
+      "cat": "beverage",
+      "type": "veg",
+      "emoji": "🥤"
+    },
+    {
+      "id": 2114,
+      "name": "Vanilla Milkshake",
+      "price": 110,
+      "cat": "beverage",
+      "type": "veg",
+      "emoji": "🥤"
+    },
+    {
+      "id": 2115,
+      "name": "Oreo Milkshake",
+      "price": 110,
+      "cat": "beverage",
+      "type": "veg",
+      "emoji": "🥤"
+    },
+    {
+      "id": 2116,
+      "name": "Virgin Mojito",
+      "price": 90,
+      "cat": "mocktail",
+      "type": "veg",
+      "emoji": "🍹"
+    },
+    {
+      "id": 2117,
+      "name": "Mint Mojito",
+      "price": 90,
+      "cat": "mocktail",
+      "type": "veg",
+      "emoji": "🍹"
+    },
+    {
+      "id": 2118,
+      "name": "Kiwi Mojito",
+      "price": 90,
+      "cat": "mocktail",
+      "type": "veg",
+      "emoji": "🍹"
+    },
+    {
+      "id": 2119,
+      "name": "Blue Lagoon Mocktail",
+      "price": 100,
+      "cat": "mocktail",
+      "type": "veg",
+      "emoji": "🍹"
+    },
+    {
+      "id": 2120,
+      "name": "Blueberry Mocktail",
+      "price": 100,
+      "cat": "mocktail",
+      "type": "veg",
+      "emoji": "🍹"
+    },
+    {
+      "id": 2121,
+      "name": "Pineapple Mocktail",
+      "price": 100,
+      "cat": "mocktail",
+      "type": "veg",
+      "emoji": "🍹"
+    },
+    {
+      "id": 2122,
+      "name": "Gulab Jamun",
+      "price": 90,
+      "cat": "dessert",
+      "type": "veg",
+      "emoji": "🍨"
+    },
+    {
+      "id": 2123,
+      "name": "Brownie with Ice Cream",
+      "price": 130,
+      "cat": "dessert",
+      "type": "veg",
+      "emoji": "🍨"
+    },
+    {
+      "id": 2124,
+      "name": "Fruit Custard",
+      "price": 100,
+      "cat": "dessert",
+      "type": "veg",
+      "emoji": "🍨"
+    },
+    {
+      "id": 2125,
+      "name": "Water Bottle 1 Litre",
+      "price": 20,
+      "cat": "water",
+      "type": "veg",
+      "emoji": "💧"
+    },
+    {
+      "id": 2126,
+      "name": "Water Bottle 2 Litre",
+      "price": 30,
+      "cat": "water",
+      "type": "veg",
+      "emoji": "💧"
+    },
+    {
+      "id": 3001,
+      "name": "Plain Tatte Idly",
+      "price": 60,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3002,
+      "name": "Ghee Tatte Idly",
+      "price": 80,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3003,
+      "name": "Ghee Masala Tatte Idly",
+      "price": 105,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3004,
+      "name": "Idly (2 pcs)",
+      "price": 60,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3005,
+      "name": "Rava Idly",
+      "price": 75,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3006,
+      "name": "Plain Dosa",
+      "price": 90,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3007,
+      "name": "Pudi Dosa",
+      "price": 110,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3008,
+      "name": "Masala Dosa",
+      "price": 120,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3009,
+      "name": "Ghee Plain Dosa",
+      "price": 125,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3010,
+      "name": "Butter Plain Dosa",
+      "price": 125,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3011,
+      "name": "Ghee Pudi Dosa",
+      "price": 135,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3012,
+      "name": "Butter Pudi Dosa",
+      "price": 135,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3013,
+      "name": "Ghee Masala Dosa",
+      "price": 140,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3014,
+      "name": "Butter Masala Dosa",
+      "price": 140,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3015,
+      "name": "Choice of Rice",
+      "price": 90,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3016,
+      "name": "Onion Uttappam",
+      "price": 125,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3017,
+      "name": "Tomato Uttappam",
+      "price": 125,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3018,
+      "name": "Set Dosa",
+      "price": 130,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3019,
+      "name": "Ghee Set Dosa",
+      "price": 135,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3020,
+      "name": "Open Butter Masala Dosa",
+      "price": 135,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3021,
+      "name": "Garlic Masala Dosa",
+      "price": 100,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3022,
+      "name": "Khali Dosa (1 pc)",
+      "price": 60,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3023,
+      "name": "Khali Dosa (2 pcs)",
+      "price": 100,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3024,
+      "name": "Ragi Dosa (1 pc)",
+      "price": 60,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3025,
+      "name": "Ragi Dosa (2 pcs)",
+      "price": 100,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3026,
+      "name": "Ghee Khali Dosa (1 pc)",
+      "price": 90,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3027,
+      "name": "Ghee Khali Dosa (2 pcs)",
+      "price": 140,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3028,
+      "name": "Filter Coffee",
+      "price": 40,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3029,
+      "name": "Milk Tea",
+      "price": 30,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3030,
+      "name": "Organic Jaggery Coffee",
+      "price": 50,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3031,
+      "name": "Horlicks",
+      "price": 40,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3032,
+      "name": "Boost",
+      "price": 40,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3033,
+      "name": "Badam Milk",
+      "price": 40,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3034,
+      "name": "Water Bottle (1 L)",
+      "price": 20,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3035,
+      "name": "Water Bottle (500 ml)",
+      "price": 10,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3036,
+      "name": "Lemon Rice",
+      "price": 100,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3037,
+      "name": "Curd Rice",
+      "price": 75,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3038,
+      "name": "Puliyogare",
+      "price": 80,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3039,
+      "name": "Bisibelebath",
+      "price": 110,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3040,
+      "name": "Mini Meals",
+      "price": 120,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3041,
+      "name": "Combo Rice",
+      "price": 140,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3042,
+      "name": "South Indian Meal",
+      "price": 150,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3043,
+      "name": "Rava Plain Dosa",
+      "price": 120,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3044,
+      "name": "Rava Masala Dosa",
+      "price": 130,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3045,
+      "name": "Rava Onion Dosa",
+      "price": 130,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3046,
+      "name": "Akki Rotti",
+      "price": 110,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3047,
+      "name": "Ragi Rotti",
+      "price": 110,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3048,
+      "name": "Masala Vada",
+      "price": 40,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3049,
+      "name": "Maddur Vada",
+      "price": 40,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    },
+    {
+      "id": 3050,
+      "name": "Pudi Rice",
+      "price": 130,
+      "cat": "tiffins",
+      "type": "veg",
+      "emoji": "🥣"
+    }
+  ],
+  "categories": {
+    "all": "✨ All Menu",
+    "tiffins": "🥣 Tiffins",
+    "soup": "🍲 Soups",
+    "papad": "🥗 Papad & Salad",
+    "raita": "🥛 Raita & Lassi",
+    "starter": "🥡 Chinese Starters",
+    "tandoor": "🔥 Tandoor",
+    "noodles": "🍜 Noodles & Rice",
+    "main": "🍛 Indian Main Course",
+    "bread": "🫓 Roti & Naan",
+    "rice": "🍚 Indian Rice",
+    "beverage": "🥤 Creamy Classic",
+    "mocktail": "🍹 Mocktails",
+    "dessert": "🍨 Desserts",
+    "water": "💧 Water Bottle"
+  },
+  "billHistory": [
+    {
+      "billId": "INV-0001",
+      "dateTime": "2026-06-19T13:10:00.000Z",
+      "subtotal": 620,
+      "gst": 31,
+      "total": 651,
+      "paymentMethod": "Cash"
+    },
+    {
+      "billId": "INV-0002",
+      "dateTime": "2026-06-19T19:45:00.000Z",
+      "subtotal": 980,
+      "gst": 49,
+      "total": 1029,
+      "paymentMethod": "UPI"
+    },
+    {
+      "billId": "INV-0003",
+      "dateTime": "2026-06-18T13:30:00.000Z",
+      "subtotal": 540,
+      "gst": 27,
+      "total": 567,
+      "paymentMethod": "Card"
+    },
+    {
+      "billId": "INV-0004",
+      "dateTime": "2026-06-17T20:05:00.000Z",
+      "subtotal": 1150,
+      "gst": 58,
+      "total": 1208,
+      "paymentMethod": "Cash"
+    },
+    {
+      "billId": "INV-0005",
+      "dateTime": "2026-06-14T12:50:00.000Z",
+      "subtotal": 760,
+      "gst": 38,
+      "total": 798,
+      "paymentMethod": "UPI"
+    },
+    {
+      "billId": "INV-0006",
+      "dateTime": "2026-06-10T19:20:00.000Z",
+      "subtotal": 890,
+      "gst": 45,
+      "total": 935,
+      "paymentMethod": "Card"
+    }
+  ],
+  "reports": {
+    "totalRevenue": 0,
+    "billCount": 0,
+    "cashTotal": 0,
+    "cardTotal": 0,
+    "upiTotal": 0
+  },
+  "passwords": {
+    "Owner": "1234",
+    "Cashier": "5555",
+    "Manager": "7777",
+    "Captain Geeta": "1111",
+    "Captain Lata": "2222",
+    "Kitchen": "3333"
+  },
+  "kotCounter": 4,
+  "billCounter": 7
+}
